@@ -98,6 +98,24 @@ button:hover {
   margin: -0.25rem 0 0.75rem;
 }
 
+/* 空欄で検索したときに入力欄を左右へ揺らす */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+/* 動きを減らす設定では揺らさない（onAnimationEnd は発火させるため 1ms にする） */
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation-duration: 1ms;
+  }
+}
+
 .examples {
   display: flex;
   flex-wrap: wrap;
