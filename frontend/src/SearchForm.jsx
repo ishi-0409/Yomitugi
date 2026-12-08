@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { getQueryLengthError } from './searchQuery'
 
 // 例文チップ
 const EXAMPLES = [
@@ -7,36 +8,20 @@ const EXAMPLES = [
   '生きる意味',
 ]
 
-// 検索文の最大文字数（REQUIREMENTS.md「検索入力」の異常系に準拠）
-const MAX_LENGTH = 200
-
 /**
  * 悩みやテーマを入力して検索を実行する検索窓。
- * 入力値は親が持ち、空欄で送信されたら入力欄を揺らし、文字数超過なら入力欄の下にエラーを表示する。
+ * 入力値とエラー文言は親が持つ（URL の検索語に合わせて親が書き換えるため）。
+ * 空欄で送信されたら入力欄を揺らし、文字数超過なら入力欄の下にエラーを表示する。
  * @param {object} props
  * @param {(text: string) => void} props.onSearch 検索を実行する関数（前後の空白を除いた文を渡す）
  * @param {string} props.value 現在の入力文
  * @param {(text: string) => void} props.onChange 入力文を更新する関数
+ * @param {string} props.error 入力欄の下に表示するエラー文言（なければ空文字）
+ * @param {(message: string) => void} props.onErrorChange エラー文言を更新する関数
  */
-function SearchForm({ onSearch, value, onChange }) {
-  // 入力チェックで見つかった問題を利用者へ伝える文言（問題がなければ空文字）
-  const [error, setError] = useState('')
+function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
   // 空欄で送信されたときに入力欄を揺らしている最中かどうか
   const [shaking, setShaking] = useState(false)
-
-  /**
-   * 検索文の文字数が上限以内かを確認する。
-   * 空欄はメッセージではなく揺れで知らせるため、ここでは扱わない。
-   * @param {string} text 利用者の入力文
-   * @returns {string} 上限を超えていればエラー文言、なければ空文字
-   */
-  const validate = (text) => {
-    const trimmed = text.trim()
-    if (trimmed.length > MAX_LENGTH) {
-      return `${MAX_LENGTH}文字以内で入力してください（現在 ${trimmed.length} 文字）`
-    }
-    return ''
-  }
 
   /**
    * 検索ボタンや Enter での送信時に、入力を確認してから検索を実行する。
@@ -47,13 +32,13 @@ function SearchForm({ onSearch, value, onChange }) {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!value.trim()) {
-      setError('')
+      onErrorChange('')
       onChange('')
       setShaking(true)
       return
     }
-    const message = validate(value)
-    setError(message)
+    const message = getQueryLengthError(value)
+    onErrorChange(message)
     if (message) return
     onSearch(value.trim())
   }
@@ -64,7 +49,7 @@ function SearchForm({ onSearch, value, onChange }) {
    */
   const handleInputChange = (text) => {
     onChange(text)
-    if (error) setError('')
+    if (error) onErrorChange('')
   }
 
   /**
