@@ -28,6 +28,12 @@ body {
   letter-spacing: 0.05em;
 }
 
+/* タイトルはトップへ戻るリンクだが、見た目は見出しのままにする */
+.title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
 .add-book-btn {
   padding: 0.5rem 1.1rem;
   font-size: 0.9rem;
