@@ -24,6 +24,8 @@ def merge_book(csv_book: dict, existing: dict | None, supplement: dict) -> dict:
       確かめた表紙が知らない版に入れ替わるのを防ぐため。
     - ただし紹介文は、旧ツールが途中で切ったもの（末尾が「...」）と仮の一文なら、
       Google の全文に置き換える。どこにも無ければ仮の一文を入れる。
+    - CSV の「紹介文」列に文が書いてあれば、上のルールより優先してそれを使う
+      （Google が販売用の文章や別の本の紹介を返す場合に、手で直せるようにするため）。
     - CSV にも Google にも無い項目が DB にあれば、そのまま残す。
     """
     item = dict(existing or {})
@@ -32,6 +34,8 @@ def merge_book(csv_book: dict, existing: dict | None, supplement: dict) -> dict:
 
     placeholder = f"『{csv_book['title']}』の古典名著。"
     for field in SUPPLEMENT_FIELDS:
+        if field in csv_book:
+            continue
         current = item.get(field) or ""
         if field == "author_message" and is_replaceable_message(current, placeholder):
             current = ""
