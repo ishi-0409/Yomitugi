@@ -1,5 +1,4 @@
-// 検索APIの基点URL（未設定ならデプロイ済みの API Gateway を使う）
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://9lkbaom8zg.execute-api.ap-northeast-1.amazonaws.com'
+import { API_BASE_URL } from './apiBaseUrl'
 
 /**
  * 検索文に合う本の一覧を API から取得する。

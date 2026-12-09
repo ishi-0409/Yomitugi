@@ -1,0 +1,202 @@
+{
+  "_note": "docs/relations_draft.md の下書きから、確認済みとして公開するつながりだけを載せる。「罪と罰 → 人間失格（影響）」は出典を本文で確かめるまで載せない。",
+  "works": {
+    "book_3": {
+      "title": "罪と罰",
+      "author": "ドストエフスキー",
+      "work_type": "literature"
+    },
+    "book_10": {
+      "title": "地下室の手記",
+      "author": "ドストエフスキー",
+      "work_type": "literature"
+    },
+    "book_7": {
+      "title": "カラマーゾフの兄弟",
+      "author": "ドストエフスキー",
+      "work_type": "literature"
+    },
+    "book_17": {
+      "title": "異邦人",
+      "author": "カミュ",
+      "work_type": "literature"
+    },
+    "book_25": {
+      "title": "ツァラトゥストラはこう語った",
+      "author": "ニーチェ",
+      "work_type": "philosophy"
+    },
+    "book_16": {
+      "title": "シーシュポスの神話",
+      "author": "カミュ",
+      "work_type": "philosophy"
+    },
+    "book_15": {
+      "title": "ペスト",
+      "author": "カミュ",
+      "work_type": "literature"
+    },
+    "book_18": {
+      "title": "変身",
+      "author": "カフカ",
+      "work_type": "literature"
+    },
+    "book_19": {
+      "title": "1984年",
+      "author": "オーウェル",
+      "work_type": "literature"
+    },
+    "book_20": {
+      "title": "動物農場",
+      "author": "オーウェル",
+      "work_type": "literature"
+    },
+    "isbn_9784105067090": {
+      "title": "監獄の誕生",
+      "author": "ミシェル・フーコー",
+      "work_type": "social_science"
+    },
+    "book_23": {
+      "title": "自由論",
+      "author": "ミル",
+      "work_type": "thought"
+    },
+    "book_1": {
+      "title": "人間失格",
+      "author": "太宰治",
+      "work_type": "literature"
+    }
+  },
+  "relations": [
+    {
+      "id": "rel_1",
+      "source_work_id": "book_3",
+      "target_work_id": "book_10",
+      "relation_type": "shared_theme",
+      "relevance_score": 5,
+      "rationale": "同じ作者が『罪と罰』の直前（1864年）に書いた作品で、頭の中の理屈にとらわれて周りから孤立していく人物を描いている。",
+      "common_points": "自意識が強く、世間から自分を切り離した主人公。理性で人間を割り切れるという考えへの疑い。",
+      "differences": "『地下室の手記』の主人公は考え続けるだけで行動しない。『罪と罰』の主人公は理屈を実行に移し（殺人）、その結果に苦しみ、最後は償いへ向かう。"
+    },
+    {
+      "id": "rel_2",
+      "source_work_id": "book_3",
+      "target_work_id": "book_7",
+      "relation_type": "next_read",
+      "relevance_score": 4,
+      "rationale": "同じ作者の最後の長編で、『罪と罰』で扱った「罪」「信仰」「自由」の問いを、さらに大きな規模で描いている。『罪と罰』を読み切れた人なら、同じ作者の文体に慣れているので、長さに構えずに進める。",
+      "common_points": "殺人と罪の意識。「神がいなければ人は何をしてもよいのか」という問い。",
+      "differences": "『罪と罰』は一人の青年の内面に集中する。『カラマーゾフの兄弟』は父と兄弟たちの複数の視点から、信仰と不信を対話の形でぶつけ合う。"
+    },
+    {
+      "id": "rel_3",
+      "source_work_id": "book_3",
+      "target_work_id": "book_17",
+      "relation_type": "contrast",
+      "relevance_score": 4,
+      "rationale": "どちらも、若い主人公が人を殺し、裁かれる物語。",
+      "common_points": "殺人を犯した主人公の内面と、社会や宗教が主人公に罪の意識を求める場面。",
+      "differences": "ラスコーリニコフは罪の意識に苦しみ、信仰と愛を通じて生まれ変わりへ向かう。ムルソーは後悔を見せず、司祭のなぐさめも拒み、世界の無関心をそのまま受け入れる。"
+    },
+    {
+      "id": "rel_4",
+      "source_work_id": "book_3",
+      "target_work_id": "book_25",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも「普通の道徳を超えてよい、特別な人間」という考えを扱っている。",
+      "common_points": "ラスコーリニコフの「非凡人は法を踏み越えてよい」という理論と、ニーチェの「超人」「価値の転換」。",
+      "differences": "ドストエフスキーは、その考えを実行した人間が苦しみ破れていく姿を描く。ニーチェは、古い価値を乗り越えることを肯定的に語る。"
+    },
+    {
+      "id": "rel_5",
+      "source_work_id": "book_17",
+      "target_work_id": "book_16",
+      "relation_type": "shared_theme",
+      "relevance_score": 5,
+      "rationale": "同じ作者が同じ年（1942年）に出した随筆で、『異邦人』と同じ「不条理」を哲学の言葉で論じている。カミュ自身が、この2作と戯曲『カリギュラ』を「不条理」の連作としてまとめている。",
+      "common_points": "生きることに意味を求める人間と、何も答えない世界とのずれ（不条理）。それでも生きることを選ぶ姿勢。",
+      "differences": "『異邦人』は一人の男の行動を物語として見せる。『シーシュポスの神話』は、不条理の中でどう生きるかを理屈で論じ、「シーシュポスは幸福だと想像しなければならない」と結ぶ。"
+    },
+    {
+      "id": "rel_6",
+      "source_work_id": "book_17",
+      "target_work_id": "book_15",
+      "relation_type": "next_read",
+      "relevance_score": 5,
+      "rationale": "同じ作者が、「不条理」の次の段階として「反抗」を主題に書いた長編（1947年）。『異邦人』で「世界に意味はない」と突きつけられた人が、「では、どう生きるか」という次の問いへ進める。",
+      "common_points": "意味のない死や災いが、理由もなく人を襲う世界。",
+      "differences": "『異邦人』の主人公は世界の無関心を一人で受け入れる。『ペスト』の人物たちは、勝ち目がなくても疫病に立ち向かい、他人と連帯する。"
+    },
+    {
+      "id": "rel_7",
+      "source_work_id": "book_17",
+      "target_work_id": "book_18",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも、理由の説明されない出来事によって主人公が周囲から切り離されていく物語。",
+      "common_points": "家族や社会が主人公を理解しない、または排除していく過程。淡々とした語り口。",
+      "differences": "『変身』は虫になるという非現実の出来事から始まる。『異邦人』は現実の出来事（母の死、殺人、裁判）だけで不条理を描く。"
+    },
+    {
+      "id": "rel_8",
+      "source_work_id": "book_19",
+      "target_work_id": "book_20",
+      "relation_type": "next_read",
+      "relevance_score": 5,
+      "rationale": "同じ作者が4年前（1945年）に書いた、全体主義を主題にした作品。短い寓話なので、『1984年』の重さを読み終えた人でも気軽に読め、同じ問題を別の角度（笑いと風刺）から見直せる。",
+      "common_points": "理想を掲げた革命が独裁へ変わること。権力者が言葉や記録を書き換えて、人々の考えを支配すること。",
+      "differences": "『動物農場』は動物たちの寓話として、短く風刺的に描く。『1984年』は監視社会の中で生きる一人の人間の内面を、重く具体的に描く。"
+    },
+    {
+      "id": "rel_9",
+      "source_work_id": "book_19",
+      "target_work_id": "isbn_9784105067090",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも「見られているかもしれない」という意識によって人が自分を縛るしくみを扱っている。",
+      "common_points": "監視による支配。『1984年』のテレスクリーンと、フーコーが論じたパノプティコン（一望監視の監獄）。",
+      "differences": "『1984年』は国家による露骨な監視を物語で描く。フーコーは、学校・病院・工場など近代社会全体に広がる、目立たない規律の力を歴史の研究として分析する。"
+    },
+    {
+      "id": "rel_10",
+      "source_work_id": "book_19",
+      "target_work_id": "book_23",
+      "relation_type": "contrast",
+      "relevance_score": 3,
+      "rationale": "『自由論』が守ろうとした個人の思想・言論の自由が、『1984年』では完全に奪われている。",
+      "common_points": "社会や権力が、個人の考え方にどこまで口を出してよいかという問い。",
+      "differences": "ミルは、他人に害を与えない限り個人の自由は守られるべきだと論じる。オーウェルは、その自由がすべて奪われた社会を描き、失われたときの恐ろしさを見せる。"
+    },
+    {
+      "id": "rel_11",
+      "source_work_id": "book_1",
+      "target_work_id": "book_10",
+      "relation_type": "next_read",
+      "relevance_score": 4,
+      "rationale": "どちらも、社会になじめない男が自分の醜さや弱さを告白する「手記」の形をとっている。『人間失格』に共感した人が、同じ語り口のまま海外の古典へ広がる入り口になる。中編で短めなのも、次の一冊にしやすい。",
+      "common_points": "強い自己嫌悪と、他人への不信。自分を笑いものにしながら語る語り口。",
+      "differences": "『地下室の手記』の主人公は世間に悪態をつき、理屈で反発する。『人間失格』の主人公は「道化」を演じて周りに合わせようとし、そのことに疲れ果てていく。"
+    },
+    {
+      "id": "rel_12",
+      "source_work_id": "book_1",
+      "target_work_id": "book_18",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも、家族や社会の中で「普通の人間」でいられなくなった主人公を描いている。",
+      "common_points": "家族からの疎外。役に立たなくなった人間が、周りから見捨てられていく過程。",
+      "differences": "『変身』では体が虫に変わるという目に見える形で起きる。『人間失格』では、心の中で自分を人間の資格がないと感じる形で起きる。"
+    },
+    {
+      "id": "rel_13",
+      "source_work_id": "book_1",
+      "target_work_id": "book_17",
+      "relation_type": "contrast",
+      "relevance_score": 3,
+      "rationale": "どちらも、社会の決まりごとや感情の表し方に合わせられない主人公の物語。",
+      "common_points": "周りが「当たり前」と思う感じ方ができない主人公と、それを責める社会。",
+      "differences": "『人間失格』の主人公は、道化を演じて無理に周りに合わせようとする。『異邦人』の主人公は、母の葬儀で泣かないなど、周りに合わせる演技そのものをしない。"
+    }
+  ]
+}

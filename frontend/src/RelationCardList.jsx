@@ -1,0 +1,90 @@
+import { Link } from 'react-router'
+
+// 関係の種別ごとの表示名（REQUIREMENTS.md の5種類）
+const RELATION_TYPE_LABELS = {
+  influence: '影響',
+  shared_theme: '共通テーマ',
+  contrast: '対照',
+  historical_context: '同時代・時代背景',
+  next_read: '次に読む',
+}
+
+// 作品種別ごとの表示名（REQUIREMENTS.md の作品種別）
+const WORK_TYPE_LABELS = {
+  literature: '文学作品',
+  philosophy: '哲学',
+  thought: '思想',
+  social_science: '社会科学',
+  essay: '随筆',
+}
+
+/**
+ * 向きのある関係（影響・次に読む）について、どちらからどちらへの関係かを文で表す。
+ * 色や矢印だけに頼らず、向きを文章でも伝えるために使う。
+ * @param {string} relationType 関係の種別
+ * @param {'outgoing' | 'incoming'} direction この本が関係の起点なら outgoing
+ * @param {string} otherTitle つながる先の本の書名
+ * @returns {string} 向きを説明する文。向きのない関係なら空文字
+ */
+function describeDirection(relationType, direction, otherTitle) {
+  if (relationType === 'next_read') {
+    return direction === 'outgoing'
+      ? `この本を読んだら、次に『${otherTitle}』`
+      : `『${otherTitle}』を読んだら、次にこの本`
+  }
+  if (relationType === 'influence') {
+    return direction === 'outgoing'
+      ? `この本が『${otherTitle}』に影響を与えた`
+      : `『${otherTitle}』がこの本に影響を与えた`
+  }
+  return ''
+}
+
+/**
+ * 本の詳細ページで、その本とつながる本をカードの一覧で表示する。
+ * 各カードには関係の種別・向き・根拠・共通点・相違点を出し、書名からつながる先の本の詳細ページへ移れる。
+ * @param {object} props
+ * @param {ReturnType<typeof import('./workRelationLookup').getRelationsForWork>} props.relations 表示するつながり
+ */
+function RelationCardList({ relations }) {
+  return (
+    <ul className="relation-list">
+      {relations.map((relation) => {
+        const directionText = describeDirection(
+          relation.relationType,
+          relation.direction,
+          relation.otherWork.title,
+        )
+        return (
+          <li key={relation.id} className="relation-card">
+            <div className="relation-card-header">
+              <span className={`relation-type relation-type-${relation.relationType}`}>
+                {RELATION_TYPE_LABELS[relation.relationType]}
+              </span>
+              <span className="work-type-label">
+                {WORK_TYPE_LABELS[relation.otherWork.work_type]}
+              </span>
+            </div>
+            <h3>
+              <Link to={`/books/${encodeURIComponent(relation.otherWorkId)}`}>
+                『{relation.otherWork.title}』
+              </Link>
+              <span className="relation-author">{relation.otherWork.author}</span>
+            </h3>
+            {directionText && <p className="relation-direction">{directionText}</p>}
+            <dl className="relation-details">
+              <dt>つながりの根拠</dt>
+              <dd>{relation.rationale}</dd>
+              <dt>共通点</dt>
+              <dd>{relation.commonPoints}</dd>
+              <dt>相違点</dt>
+              <dd>{relation.differences}</dd>
+            </dl>
+          </li>
+        )
+      })}
+    </ul>
+  )
+}
+
+export default RelationCardList

@@ -517,3 +517,176 @@ button:hover {
   font-size: 0.85rem;
   margin-bottom: 1rem;
 }
+
+/* ===== 本の詳細ページ ===== */
+
+/* 紹介文やつながりの説明は長い文章なので、読みやすいよう左揃えにする */
+.detail-back,
+.book-detail,
+.relations-section {
+  text-align: left;
+}
+
+/* 前のページ・検索トップへ戻る導線 */
+.detail-back {
+  margin: -1rem 0 1.25rem;
+}
+
+.back-link {
+  padding: 0;
+  background: none;
+  border: none;
+  color: #4A90E2;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-link:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+/* 本の情報（表紙と文章を横に並べる） */
+.book-detail {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  margin-bottom: 2rem;
+}
+
+.book-detail .cover-image,
+.book-detail .cover-placeholder {
+  width: 110px;
+  height: 150px;
+}
+
+.book-detail-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.book-detail-info h2 {
+  font-size: 1.35rem;
+  margin: 0.5rem 0 0.25rem;
+  color: #1a1a1a;
+}
+
+/* 詳細ページでは紹介文を途中で切らずに全部見せる */
+.book-detail-message {
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.7;
+  margin: 0 0 0.75rem;
+}
+
+.external-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: #16a34a;
+}
+
+/* つながる本の一覧 */
+.relations-section h2 {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
+  color: #1a1a1a;
+}
+
+.relation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.relation-card {
+  padding: 1.25rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+
+.relation-card-header {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+/* 関係の種別は文字のラベルで示し、色は補助として使う */
+.relation-type {
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border: 1px solid currentColor;
+}
+
+.relation-type-next_read { color: #15803d; }
+.relation-type-shared_theme { color: #1d4ed8; }
+.relation-type-contrast { color: #b45309; }
+.relation-type-influence { color: #7c3aed; }
+.relation-type-historical_context { color: #475569; }
+
+.work-type-label {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.relation-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.25rem;
+}
+
+.relation-card h3 a {
+  color: #1a1a1a;
+}
+
+.relation-author {
+  margin-left: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: #888;
+}
+
+.relation-direction {
+  font-size: 0.85rem;
+  color: #15803d;
+  margin: 0 0 0.5rem;
+}
+
+.relation-details {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.relation-details dt {
+  font-weight: bold;
+  color: #555;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+.relation-details dd {
+  margin: 0.1rem 0 0;
+  color: #333;
+}
+
+.no-relations a {
+  margin-left: 0.5rem;
+}
+
+/* 狭い画面では表紙を上、文章を下に並べる */
+@media (max-width: 560px) {
+  .book-detail {
+    flex-direction: column;
+  }
+}
