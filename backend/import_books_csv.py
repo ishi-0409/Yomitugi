@@ -1,127 +1,123 @@
-# CSVファイルから本データを一括取得・DynamoDBへ自動登録するツール
+# books.csv の本を DynamoDB に取り込む管理者用ツール（既定では書き込まずに差分だけ表示する）
+#
+# 使い方:
+#   python backend/import_books_csv.py                 # 何がどう変わるかを表示するだけ
+#   python backend/import_books_csv.py --apply         # 表示のあと、確認して書き込む
+#   python backend/import_books_csv.py --no-google     # Google Books を使わずに比べる
 
 import os
 import sys
-import csv
 import argparse
-import requests
 import boto3
 from dotenv import load_dotenv
 
-sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-load_dotenv()
+from book_csv_reader import read_books_csv, BookCsvError
+from book_import_plan import build_import_plan
+from google_books_lookup import fetch_google_book_info
 
-TABLE_NAME = os.getenv("TABLE_NAME")
-AWS_REGION = os.getenv("AWS_REGION")
-API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY")
+DEFAULT_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books.csv")
 
-GENRE_COLORS = {
-    '哲学':     '#7C3AED',
-    '文学':     '#DC2626',
-    'ビジネス': '#2563EB',
-    '心理学':   '#059669',
-    '歴史':     '#D97706',
-    '社会学':   '#0891B2',
-    '経済学':   '#65A30D',
-    '政治':     '#B91C1C',
-    '宗教':     '#92400E'
-}
 
-def fetch_google_book_info(title: str, author: str):
-    url = "https://www.googleapis.com/books/v1/volumes"
-    query = f"intitle:{title} inauthor:{author}"
-    params = {"q": query, "maxResults": 1}
-    if API_KEY:
-        params["key"] = API_KEY
+def scan_all_items(table) -> list[dict]:
+    """テーブルの全件を、ページを追って読み出す（読み取りだけ）。"""
+    items, kwargs = [], {}
+    while True:
+        res = table.scan(**kwargs)
+        items.extend(res.get("Items", []))
+        if "LastEvaluatedKey" not in res:
+            return items
+        kwargs["ExclusiveStartKey"] = res["LastEvaluatedKey"]
 
-    try:
-        res = requests.get(url, params=params, timeout=5).json()
-        items = res.get("items", [])
-        if items:
-            info = items[0].get("volumeInfo", {})
-            desc = info.get("description", "")
-            isbn = title
-            for identifier in info.get("industryIdentifiers", []):
-                if identifier.get("type") == "ISBN_13":
-                    isbn = identifier.get("identifier")
-                    break
 
-            return {
-                "title": info.get("title", title),
-                "author": ", ".join(info.get("authors", [author])),
-                "cover_image_url": info.get("imageLinks", {}).get("thumbnail", ""),
-                "preview_url": info.get("previewLink", ""),
-                "author_message": desc[:100] + "..." if desc else f"『{title}』の古典名著。",
-                "isbn": isbn
-            }
-    except Exception as e:
-        print(f"  ⚠️ APIエラー ({title}): {e}")
+def describe_value(field: str, value) -> str:
+    """差分の表示用に、値を短い文字列にする。紹介文は長いので文字数だけにする。"""
+    if field == "author_message":
+        return f"{len(value or '')}字"
+    if isinstance(value, list):
+        return ",".join(value)
+    return str(value or "（空）")
 
-    return {
-        "title": title,
-        "author": author,
-        "cover_image_url": "",
-        "preview_url": "",
-        "author_message": f"『{title}』の古典名著。",
-        "isbn": title
-    }
 
-def import_from_csv(csv_filepath: str):
-    if not os.path.exists(csv_filepath):
-        print(f"❌ ファイルが見つかりません: {csv_filepath}")
-        return
+def print_plan(plan: dict) -> None:
+    """取り込みの計画（新規・更新・変更なし・CSVに無い本）を人が読める形で表示する。"""
+    print(f"\n■ 新しく足す本: {len(plan['new'])}冊")
+    for item in plan["new"]:
+        cover = "表紙あり" if item["cover_image_url"] else "表紙なし"
+        print(f"  + {item['id']} 『{item['title']}』 {item['work_type']} / {cover} / 紹介文 {len(item['author_message'])}字")
 
-    print("=" * 60)
-    print(f" 📚 CSVファイルからの本一括登録ツール ({csv_filepath})")
-    print("=" * 60)
+    print(f"\n■ 内容が変わる本: {len(plan['updated'])}冊")
+    for before, after, changes in plan["updated"]:
+        print(f"  ~ {after['id']} 『{after['title']}』")
+        for field in changes:
+            print(f"      {field}: {describe_value(field, before.get(field))} → {describe_value(field, after.get(field))}")
 
-    dynamodb = boto3.resource("dynamodb", region_name=AWS_REGION)
-    table = dynamodb.Table(TABLE_NAME)
+    print(f"\n■ 変わらない本: {len(plan['unchanged'])}冊")
 
-    books_to_insert = []
-    with open(csv_filepath, "r", encoding="utf-8-sig") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            title = row.get("タイトル", "").strip()
-            author = row.get("著者", "").strip()
-            genre = row.get("ジャンル", "哲学").strip()
-            raw_keywords = row.get("キーワード", "").strip()
+    print(f"\n■ DB にあって CSV に無い本（消さずに残します）: {len(plan['db_only'])}冊")
+    for item in plan["db_only"]:
+        print(f"  ? {item['id']} 『{item.get('title', '')}』")
 
-            if not title:
-                continue
 
-            # キーワードをカンマで分割
-            keywords = [k.strip() for k in raw_keywords.replace("、", ",").split(",") if k.strip()]
-            books_to_insert.append((title, author, genre, keywords))
-
-    print(f"全 {len(books_to_insert)} 冊の本を登録処理開始します...\n")
-
-    success_count = 0
+def write_plan(table, plan: dict) -> int:
+    """計画のうち、新規と更新の本だけを DB に書き込み、書き込んだ冊数を返す。"""
+    items = plan["new"] + [after for _, after, _ in plan["updated"]]
     with table.batch_writer() as batch:
-        for idx, (title, author, genre, keywords) in enumerate(books_to_insert, 1):
-            info = fetch_google_book_info(title, author)
-            item = {
-                "id": f"isbn_{info['isbn']}",
-                "title": info["title"],
-                "author": info["author"],
-                "genre_name": genre,
-                "color_code": GENRE_COLORS.get(genre, "#7C3AED"),
-                "ideology_keywords": keywords,
-                "author_message": info["author_message"],
-                "cover_image_url": info["cover_image_url"],
-                "preview_url": info["preview_url"]
-            }
+        for item in items:
             batch.put_item(Item=item)
-            success_count += 1
-            print(f"[{idx}/{len(books_to_insert)}] ✨ 登録成功: 『{item['title']}』 ({item['author']}) - キーワード: {len(keywords)}個")
+    return len(items)
 
-    print("\n" + "=" * 60)
-    print(f" 🎉 一括登録完了! 合計 {success_count} 冊の本がDynamoDBに保存されました。")
-    print("=" * 60)
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="CSVファイルから本データを読み込んでDynamoDBに一括登録する")
-    parser.add_argument("csv_file", nargs="?", default="backend/sample_books.csv", help="CSVファイルのパス (デフォルト: backend/sample_books.csv)")
+def main() -> int:
+    """
+    CSV を読み、今の DB と比べた計画を表示する。--apply のときだけ、
+    「yes」と入力されたら書き込む。CSV に誤りがあれば何もせずに終わる。
+    戻り値は終了コード（0 は正常）。
+    """
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    load_dotenv()
+
+    parser = argparse.ArgumentParser(description="books.csv の本を DynamoDB に取り込む")
+    parser.add_argument("csv_file", nargs="?", default=DEFAULT_CSV, help="CSV のパス（既定: backend/books.csv）")
+    parser.add_argument("--apply", action="store_true", help="差分を表示したあと、確認して DB に書き込む")
+    parser.add_argument("--no-google", action="store_true", help="Google Books を使わず、表紙・紹介文は今の DB の値のままにする")
     args = parser.parse_args()
 
-    import_from_csv(args.csv_file)
+    try:
+        csv_books = read_books_csv(args.csv_file)
+    except (OSError, BookCsvError) as e:
+        print(f"❌ CSV を読めませんでした。DB には何もしていません。\n{e}")
+        return 1
+
+    table = boto3.resource("dynamodb", region_name=os.getenv("AWS_REGION", "ap-northeast-1")).Table(
+        os.getenv("TABLE_NAME", "library-books"))
+    existing_items = scan_all_items(table)
+    print(f"CSV: {len(csv_books)}冊 / 今の DB: {len(existing_items)}冊")
+
+    api_key = os.getenv("GOOGLE_BOOKS_API_KEY")
+    if args.no_google:
+        fetch = lambda book: {}
+    else:
+        print("Google Books から表紙と紹介文を取得しています...")
+        fetch = lambda book: fetch_google_book_info(book["title"], book["author"], api_key)
+
+    plan = build_import_plan(csv_books, existing_items, fetch)
+    print_plan(plan)
+
+    if not args.apply:
+        print("\n（確認だけです。DB には書き込んでいません。書き込むには --apply を付けてください）")
+        return 0
+    if not plan["new"] and not plan["updated"]:
+        print("\n書き込む変更はありません。")
+        return 0
+
+    answer = input(f"\n{len(plan['new'])}冊を追加し、{len(plan['updated'])}冊を更新します。よければ yes と入力してください: ")
+    if answer.strip() != "yes":
+        print("書き込みをやめました。")
+        return 0
+    count = write_plan(table, plan)
+    print(f"🎉 {count}冊を書き込みました。")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
