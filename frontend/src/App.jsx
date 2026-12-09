@@ -20,18 +20,24 @@ function App() {
   const queryLengthError = getQueryLengthError(query)
   // 「似た本を見る」で検索したときの元の本の書名（普通の検索なら空文字）
   const similarTitle = (searchParams.get('similar') ?? '').trim()
+  // 似た本の見出しを出すか（元の書名と、文字数超過でない検索語がそろったときだけ）
+  const showSimilarHeading = Boolean(similarTitle && query && !queryLengthError)
+  // URL に合わせて検索欄へ入れる文。似た本の表示中は、打っていない言葉が入らないよう空にする
+  const inputFromUrl = showSimilarHeading ? '' : query
+  // 検索欄を URL に合わせ直すかの判定に使う、URL の検索語と元の書名の組
+  const urlKey = JSON.stringify([query, similarTitle])
 
   // 検索欄に入力中の文（URL とは別に、打っている途中の文を持つ）
-  const [searchInput, setSearchInput] = useState(query)
+  const [searchInput, setSearchInput] = useState(inputFromUrl)
   // 検索欄の下に表示する入力エラー
   const [inputError, setInputError] = useState(queryLengthError)
-  // 検索欄を最後に合わせた URL の検索語
-  const [syncedQuery, setSyncedQuery] = useState(query)
+  // 検索欄を最後に合わせた URL の検索語と元の書名の組
+  const [syncedUrlKey, setSyncedUrlKey] = useState(urlKey)
 
-  // 「戻る」「進む」などで URL の検索語が変わったら、検索欄とエラー表示をそれに合わせる
-  if (query !== syncedQuery) {
-    setSyncedQuery(query)
-    setSearchInput(query)
+  // 「戻る」「進む」などで URL の検索語か元の書名が変わったら、検索欄とエラー表示をそれに合わせる
+  if (urlKey !== syncedUrlKey) {
+    setSyncedUrlKey(urlKey)
+    setSearchInput(inputFromUrl)
     setInputError(queryLengthError)
   }
 
@@ -93,7 +99,7 @@ function App() {
         onErrorChange={setInputError}
       />
 
-      {similarTitle && query && !queryLengthError && (
+      {showSimilarHeading && (
         <SimilarHeading title={similarTitle} query={query} />
       )}
 
