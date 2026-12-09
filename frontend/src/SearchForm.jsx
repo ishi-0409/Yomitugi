@@ -76,7 +76,7 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
           type="text"
           value={value}
           onChange={(e) => handleInputChange(e.target.value)}
-          placeholder="キーワード"
+          placeholder="気になることは？"
           autoFocus
           className={shaking ? 'shake' : undefined}
           onAnimationEnd={handleShakeEnd}
