@@ -41,7 +41,20 @@ jobs:
           CF_DIST_ID="E2YZ3BGG2EI1JE"
 
           echo "Deploying frontend to S3 bucket: $S3_BUCKET"
-          aws s3 sync frontend/dist s3://$S3_BUCKET --delete
+
+          # 1. ファイル名に中身のハッシュが入る JS・CSS は、中身が変われば名前も変わるため長期保存させる。
+          #    新しい index.html が参照する前にそろえておくため、先にアップロードする。
+          aws s3 sync frontend/dist/assets s3://$S3_BUCKET/assets \
+            --cache-control "public, max-age=31536000, immutable"
+
+          # 2. index.html などは、ブラウザが古い版を使い続けないよう毎回サーバーに最新か確かめさせる。
+          #    --exclude した assets/ は --delete の対象外になる。
+          aws s3 sync frontend/dist s3://$S3_BUCKET --delete \
+            --exclude "assets/*" \
+            --cache-control "no-cache"
+
+          # 3. 新しい index.html に切り替わった後で、参照されなくなった古い JS・CSS を消す。
+          aws s3 sync frontend/dist/assets s3://$S3_BUCKET/assets --delete
 
           echo "Invalidating CloudFront cache..."
           aws cloudfront create-invalidation --distribution-id $CF_DIST_ID --paths "/*"
