@@ -1,5 +1,5 @@
 {
-  "_note": "docs/relations_draft.md の下書きから、確認済みとして公開するつながりだけを載せる。「罪と罰 → 人間失格（影響）」は出典を本文で確かめるまで載せない。",
+  "_note": "docs/relations_draft.md と docs/books_expansion_draft.md の確定済みのつながりを載せる。「影響」の3件（罪と罰 → 人間失格、われら → 1984年、エセー → パンセ）は、出典を確かめるまで載せない。",
   "works": {
     "book_3": {
       "title": "罪と罰",
@@ -65,6 +65,126 @@
       "title": "人間失格",
       "author": "太宰治",
       "work_type": "literature"
+    },
+    "book_102": {
+      "title": "すばらしい新世界",
+      "author": "ハクスリー",
+      "work_type": "literature"
+    },
+    "book_103": {
+      "title": "華氏451度",
+      "author": "ブラッドベリ",
+      "work_type": "literature"
+    },
+    "book_104": {
+      "title": "全体主義の起源",
+      "author": "アーレント",
+      "work_type": "social_science"
+    },
+    "book_105": {
+      "title": "斜陽",
+      "author": "太宰治",
+      "work_type": "literature"
+    },
+    "book_106": {
+      "title": "歯車",
+      "author": "芥川龍之介",
+      "work_type": "literature"
+    },
+    "book_107": {
+      "title": "こころ",
+      "author": "夏目漱石",
+      "work_type": "literature"
+    },
+    "book_108": {
+      "title": "死に至る病",
+      "author": "キルケゴール",
+      "work_type": "philosophy"
+    },
+    "book_109": {
+      "title": "嘔吐",
+      "author": "サルトル",
+      "work_type": "literature"
+    },
+    "book_110": {
+      "title": "転落",
+      "author": "カミュ",
+      "work_type": "literature"
+    },
+    "book_111": {
+      "title": "反抗的人間",
+      "author": "カミュ",
+      "work_type": "philosophy"
+    },
+    "book_112": {
+      "title": "審判",
+      "author": "カフカ",
+      "work_type": "literature"
+    },
+    "book_113": {
+      "title": "外套",
+      "author": "ゴーゴリ",
+      "work_type": "literature"
+    },
+    "book_114": {
+      "title": "復活",
+      "author": "トルストイ",
+      "work_type": "literature"
+    },
+    "book_11": {
+      "title": "桜の園",
+      "author": "チェーホフ",
+      "work_type": "literature"
+    },
+    "book_115": {
+      "title": "かもめ",
+      "author": "チェーホフ",
+      "work_type": "literature"
+    },
+    "book_116": {
+      "title": "三人姉妹",
+      "author": "チェーホフ",
+      "work_type": "literature"
+    },
+    "book_13": {
+      "title": "武器よさらば",
+      "author": "ヘミングウェイ",
+      "work_type": "literature"
+    },
+    "book_117": {
+      "title": "日はまた昇る",
+      "author": "ヘミングウェイ",
+      "work_type": "literature"
+    },
+    "book_14": {
+      "title": "グレート・ギャツビー",
+      "author": "フィッツジェラルド",
+      "work_type": "literature"
+    },
+    "book_12": {
+      "title": "老人と海",
+      "author": "ヘミングウェイ",
+      "work_type": "literature"
+    },
+    "book_118": {
+      "title": "白鯨",
+      "author": "メルヴィル",
+      "work_type": "literature"
+    },
+    "book_119": {
+      "title": "夜と霧",
+      "author": "フランクル",
+      "work_type": "essay"
+    },
+    "book_6": {
+      "title": "イワン・イリイチの死",
+      "author": "トルストイ",
+      "work_type": "literature"
+    },
+    "book_120": {
+      "title": "生の短さについて",
+      "author": "セネカ",
+      "work_type": "philosophy"
     }
   },
   "relations": [
@@ -197,6 +317,266 @@
       "rationale": "どちらも、社会の決まりごとや感情の表し方に合わせられない主人公の物語。",
       "common_points": "周りが「当たり前」と思う感じ方ができない主人公と、それを責める社会。",
       "differences": "『人間失格』の主人公は、道化を演じて無理に周りに合わせようとする。『異邦人』の主人公は、母の葬儀で泣かないなど、周りに合わせる演技そのものをしない。"
+    },
+    {
+      "id": "rel_14",
+      "source_work_id": "book_19",
+      "target_work_id": "book_102",
+      "relation_type": "contrast",
+      "relevance_score": 5,
+      "rationale": "どちらも20世紀を代表するディストピア小説だが、人々を支配する方法が正反対になっている。",
+      "common_points": "個人の自由が失われ、国家が人々の考え方まで管理する社会。",
+      "differences": "『1984年』は恐怖と監視で人を従わせる。『すばらしい新世界』は快楽と薬で人を満足させ、人々が自ら自由を手放す。"
+    },
+    {
+      "id": "rel_15",
+      "source_work_id": "book_19",
+      "target_work_id": "book_103",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、記録や本を消すことで人々の考えを支配する社会を描いている。",
+      "common_points": "過去の記録や本が消され、人々が自分の頭で考えられなくなっていく社会。",
+      "differences": "『1984年』では国家が上から記録を書き換える。『華氏451度』では、人々が娯楽に夢中になって自分から本を読まなくなったことが始まりになっている。"
+    },
+    {
+      "id": "rel_16",
+      "source_work_id": "book_19",
+      "target_work_id": "book_104",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "『1984年』が物語で描いた全体主義の社会を、アーレントは実際の歴史（ナチス・ドイツとスターリン体制）から分析している。",
+      "common_points": "国家が人々の私生活と考え方まで支配すること。プロパガンダと恐怖による支配。",
+      "differences": "『1984年』は架空の国を舞台にした小説。『全体主義の起源』は、全体主義がどのような社会の条件から生まれたのかを歴史として論じる。人々が互いに切り離された「孤独」を、全体主義の土台として重く見ている点も特徴。"
+    },
+    {
+      "id": "rel_17",
+      "source_work_id": "book_20",
+      "target_work_id": "book_104",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "『動物農場』が寓話として描いた「革命が独裁に変わる過程」を、歴史の分析として読める。",
+      "common_points": "理想を掲げた運動が、一部の指導者による支配へ変わること。",
+      "differences": "『動物農場』は短い寓話で風刺する。『全体主義の起源』は大部の研究書として、その仕組みを分析する。"
+    },
+    {
+      "id": "rel_18",
+      "source_work_id": "book_1",
+      "target_work_id": "book_105",
+      "relation_type": "next_read",
+      "relevance_score": 4,
+      "rationale": "同じ作者が『人間失格』の前年に書いた長編。『人間失格』で太宰に惹かれた人が、同じ作者の別の面（没落していく家族と、それでも生きようとする女性）に出会える。",
+      "common_points": "社会になじめず自分を責める男性（弟・直治）の苦しみ。戦後の価値観の崩れ。",
+      "differences": "『人間失格』は一人の男の手記で救いがない。『斜陽』は姉・かず子の視点で語られ、古い時代が終わる中で新しく生きようとする意志も描かれる。"
+    },
+    {
+      "id": "rel_19",
+      "source_work_id": "book_1",
+      "target_work_id": "book_106",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、作者自身の姿を重ねた主人公が、追い詰められていく内面を一人称で描いている。",
+      "common_points": "生きることへの強い不安と、死へ引き寄せられていく心。自分を語り続ける語り口。",
+      "differences": "『人間失格』は幼い頃からの人生全体を手記として振り返る。『歯車』は短い期間の不安と幻覚を、断片的な場面の連なりで描く。"
+    },
+    {
+      "id": "rel_20",
+      "source_work_id": "book_1",
+      "target_work_id": "book_107",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、他人を信じられない男が、自分の人生を書き残した文章（手記・遺書）を中心にした小説。",
+      "common_points": "人間への不信と孤独。最後に自分のことを文章で打ち明ける形。",
+      "differences": "『人間失格』の主人公は、生まれつき人と同じように感じられないことに苦しむ。『こころ』の「先生」は、友人を裏切ったという一つの出来事の罪を、一生背負い続ける。"
+    },
+    {
+      "id": "rel_21",
+      "source_work_id": "book_3",
+      "target_work_id": "book_107",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも、取り返しのつかない行いをした人間が、罪の意識とどう向き合うかを描いている。",
+      "common_points": "罪の意識に苦しみ続ける主人公。誰かに打ち明けることの意味。",
+      "differences": "『罪と罰』の主人公は罪を告白し、償いと再生へ向かう。『こころ』の先生は罪を誰にも明かせないまま年を重ね、最後に遺書で打ち明けて自ら命を絶つ。"
+    },
+    {
+      "id": "rel_22",
+      "source_work_id": "book_1",
+      "target_work_id": "book_108",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "『死に至る病』は「絶望」を、自分自身であろうとしない（またはなれない）ことだと論じている。『人間失格』の主人公の苦しみを考える手がかりになる。",
+      "common_points": "自分が自分であることへの絶望。",
+      "differences": "『人間失格』は絶望した人間の姿を物語として見せる。キルケゴールは絶望を段階に分けて論じ、信仰による乗り越えを示す。"
+    },
+    {
+      "id": "rel_23",
+      "source_work_id": "book_17",
+      "target_work_id": "book_109",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、世界や存在に意味がないことに気づいた人物を描いた、同じ時代のフランスの小説。",
+      "common_points": "理由もなくそこに「ある」世界への違和感。社会の約束事から浮いた主人公。",
+      "differences": "『嘔吐』の主人公は、存在の無意味さに吐き気を覚え、それを日記に書きつけて考え続ける。『異邦人』の主人公は、深く考え込まず、世界の無関心をそのまま受け入れる。"
+    },
+    {
+      "id": "rel_24",
+      "source_work_id": "book_17",
+      "target_work_id": "book_110",
+      "relation_type": "next_read",
+      "relevance_score": 3,
+      "rationale": "同じ作者の後期の小説。『異邦人』では罪の意識を持たない主人公を描いたカミュが、『転落』では罪の意識にとりつかれた男を描いている。対になる一冊として読める。",
+      "common_points": "一人の男を通して、人を裁くこと・裁かれることを問う。",
+      "differences": "『異邦人』の主人公は後悔を見せない。『転落』の主人公は、自分の偽善と罪を聞き手に延々と語り続ける。"
+    },
+    {
+      "id": "rel_25",
+      "source_work_id": "book_10",
+      "target_work_id": "book_110",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも、一人の男が聞き手に向かって自分の醜さを語り続ける独白の形をとっている。",
+      "common_points": "自分をさらけ出しながら、同時に聞き手を挑発する語り口。",
+      "differences": "『地下室の手記』の男は世間に背を向けて引きこもる。『転落』の男は、かつて成功した弁護士で、自分の偽善に気づいて「転落」した過去を語る。"
+    },
+    {
+      "id": "rel_26",
+      "source_work_id": "book_16",
+      "target_work_id": "book_111",
+      "relation_type": "next_read",
+      "relevance_score": 4,
+      "rationale": "『シーシュポスの神話』で「不条理」を論じたカミュが、次の問い「では、どう反抗するか」を論じた本。",
+      "common_points": "意味のない世界の中で、人間がどう生きるかという問い。",
+      "differences": "『シーシュポスの神話』は一人の人間が不条理と向き合う姿勢を論じる。『反抗的人間』は、他人とともに反抗することと、反抗が暴力や独裁に変わってしまう危うさを論じる。"
+    },
+    {
+      "id": "rel_27",
+      "source_work_id": "book_15",
+      "target_work_id": "book_111",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "同じ作者が「反抗」を主題に、小説（『ペスト』）と論考（『反抗的人間』）の両方で書いている。",
+      "common_points": "理不尽な災いや悪に、他人と連帯して立ち向かうこと。",
+      "differences": "『ペスト』は疫病と闘う人々の物語。『反抗的人間』は、革命の歴史や思想をたどりながら、反抗のあるべき形を論じる。"
+    },
+    {
+      "id": "rel_28",
+      "source_work_id": "book_18",
+      "target_work_id": "book_112",
+      "relation_type": "next_read",
+      "relevance_score": 4,
+      "rationale": "同じ作者の長編。『変身』と同じく、ある朝突然、理由の分からない出来事が主人公を襲う。",
+      "common_points": "説明のない出来事によって、普通の生活から切り離されていく主人公。",
+      "differences": "『変身』は家族の中での疎外を描く。『審判』は、何の罪かも分からないまま逮捕され、姿の見えない裁判の仕組みに追い詰められていく。"
+    },
+    {
+      "id": "rel_29",
+      "source_work_id": "book_17",
+      "target_work_id": "book_112",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも、主人公が裁かれる物語で、裁判が主人公にとって理解できないものとして描かれる。",
+      "common_points": "社会の仕組みが一人の人間を一方的に裁くこと。",
+      "differences": "『異邦人』の主人公は実際に人を殺しているが、裁かれるのは殺人そのものより「母の葬儀で泣かなかった」ことのように見える。『審判』の主人公は、自分が何の罪に問われているのかさえ最後まで分からない。"
+    },
+    {
+      "id": "rel_30",
+      "source_work_id": "book_18",
+      "target_work_id": "book_113",
+      "relation_type": "shared_theme",
+      "relevance_score": 3,
+      "rationale": "どちらも、勤め人として生きる平凡な男が、周りから顧みられずに消えていく物語。",
+      "common_points": "組織や家族の中で「役に立つかどうか」で扱われる人間の孤独。",
+      "differences": "『外套』は、新しい外套という小さな希望を奪われた下級役人の悲劇を、笑いと幻想を交えて描く。『変身』は、虫になるという出来事で、家族からの疎外を突き放した語り口で描く。"
+    },
+    {
+      "id": "rel_31",
+      "source_work_id": "book_3",
+      "target_work_id": "book_114",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、罪を負った人間がシベリアへ向かい、そこで精神的な生まれ変わりを目指す物語。",
+      "common_points": "罪の自覚から始まる魂の再生。シベリアの流刑地という舞台。",
+      "differences": "『罪と罰』は殺人を犯した青年の内面を描く。『復活』は、昔自分が人生を狂わせた女性の裁判に偶然立ち会った貴族が、罪を償おうとして社会の不正にも目を向けていく。"
+    },
+    {
+      "id": "rel_32",
+      "source_work_id": "book_11",
+      "target_work_id": "book_115",
+      "relation_type": "next_read",
+      "relevance_score": 4,
+      "rationale": "同じ作者の四大戯曲の一つ。『桜の園』で戯曲に親しんだ人が、チェーホフの劇作の出発点に戻って読める。",
+      "common_points": "人々がすれ違い、望みどおりに生きられないまま時間が過ぎていく姿。",
+      "differences": "『桜の園』は、一家が領地を失う「時代の終わり」を描く。『かもめ』は、作家や女優を志す若者たちの夢と挫折を描く。"
+    },
+    {
+      "id": "rel_33",
+      "source_work_id": "book_11",
+      "target_work_id": "book_116",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "同じ作者の晩年の戯曲で、どちらも、変わっていく時代の中で、望む暮らしに手が届かない一家を描いている。",
+      "common_points": "過去への郷愁と、変化に対する無力感。",
+      "differences": "『桜の園』では領地という「過去」が失われる。『三人姉妹』では「モスクワへ行く」という「未来」の夢が、いつまでもかなわない。"
+    },
+    {
+      "id": "rel_34",
+      "source_work_id": "book_13",
+      "target_work_id": "book_117",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "同じ作者が、第一次世界大戦とその後を生きる若者を描いた長編。",
+      "common_points": "戦争で傷ついた人間と、満たされない愛。",
+      "differences": "『武器よさらば』は戦場とそこからの逃避を描く。『日はまた昇る』は戦後のパリやスペインで、目的を失って過ごす若者たち（「失われた世代」）を描く。"
+    },
+    {
+      "id": "rel_35",
+      "source_work_id": "book_14",
+      "target_work_id": "book_117",
+      "relation_type": "historical_context",
+      "relevance_score": 3,
+      "rationale": "どちらも1920年代半ばに出版された、第一次世界大戦後のアメリカの若者を描く小説。作者の二人は交流があった。",
+      "common_points": "戦後の繁栄の裏にある空虚さと幻滅。",
+      "differences": "『グレート・ギャツビー』は、アメリカの富と夢の行き着く先を描く。『日はまた昇る』は、ヨーロッパを放浪する若者たちの、目的のない日々を描く。"
+    },
+    {
+      "id": "rel_36",
+      "source_work_id": "book_12",
+      "target_work_id": "book_118",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、海の上で巨大な生き物と闘う人間を描いた、アメリカ文学の代表作。",
+      "common_points": "人間と自然の闘い。一つの獲物に全てを懸ける主人公。",
+      "differences": "『老人と海』の老人は、敗れても誇りを失わず、カジキに敬意を払う。『白鯨』のエイハブ船長は、白い鯨への復讐に取りつかれ、船員を巻き込んで破滅へ向かう。"
+    },
+    {
+      "id": "rel_37",
+      "source_work_id": "book_15",
+      "target_work_id": "book_119",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、逃げ場のない極限状況の中で、人間がどう生き、どう他人に向き合うかを描いている。",
+      "common_points": "理不尽な苦しみの中でも、人としての尊厳を保とうとする人々。",
+      "differences": "『ペスト』は疫病に襲われた町を舞台にした小説。『夜と霧』は、作者自身の強制収容所での体験をもとにした記録。"
+    },
+    {
+      "id": "rel_38",
+      "source_work_id": "book_16",
+      "target_work_id": "book_119",
+      "relation_type": "contrast",
+      "relevance_score": 3,
+      "rationale": "どちらも「人生に意味はあるのか」という問いに答えようとしているが、答え方が対照的。",
+      "common_points": "苦しみに満ちた世界で、それでも生きることを選ぶ姿勢。",
+      "differences": "カミュは、世界に意味はないと認めたうえで生きることを説く。フランクルは、どんな状況でも人は生きる意味を見いだせると説く。"
+    },
+    {
+      "id": "rel_39",
+      "source_work_id": "book_6",
+      "target_work_id": "book_120",
+      "relation_type": "shared_theme",
+      "relevance_score": 4,
+      "rationale": "どちらも、死を前にして初めて「本当に生きていたのか」と問う人間を扱っている。",
+      "common_points": "世間の評価や仕事に追われ、自分の人生を生きないまま時間を失うこと。",
+      "differences": "『イワン・イリイチの死』は、死の床で人生の偽りに気づく男の物語。『生の短さについて』は、人生は短いのではなく、使い方を誤っているのだと論じ、今をどう生きるかを説く。"
     }
   ]
 }
