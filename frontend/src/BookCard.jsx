@@ -1,6 +1,9 @@
-
-
-// ほんのカードの描画の関数
+/**
+ * 検索結果の本1冊を、表紙・ジャンル・マッチ度・キーワード・操作ボタン付きのカードで表示する。
+ * @param {object} props
+ * @param {object} props.book 表示する本（API の検索結果1件）
+ * @param {(book: object) => void} props.onSimilar 「似た本を見る」を押したときに、その本を渡して呼ぶ関数
+ */
 function BookCard({ book, onSimilar }) {
   
   const maxScore = 5
@@ -60,7 +63,7 @@ function BookCard({ book, onSimilar }) {
           <button
             type="button"
             className="similar-btn"
-            onClick={() => onSimilar(book.ideology_keywords)}
+            onClick={() => onSimilar(book)}
           >
             似た本を見る
           </button>
