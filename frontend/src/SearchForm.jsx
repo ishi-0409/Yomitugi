@@ -72,18 +72,30 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
   return (
     <div className="search-wrapper">
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => handleInputChange(e.target.value)}
-          placeholder="気になることは？"
-          autoFocus
-          className={shaking ? 'shake' : undefined}
-          onAnimationEnd={handleShakeEnd}
-          aria-invalid={Boolean(error) || shaking}
-          aria-describedby={error ? 'search-error' : undefined}
-        />
-        {value && <button type="button" onClick={() => handleInputChange('')}>×</button>}
+        {/* ×ボタンを入力欄の右端に重ねるための囲み */}
+        <div className="search-field">
+          <input
+            type="text"
+            value={value}
+            onChange={(e) => handleInputChange(e.target.value)}
+            placeholder="気になることは？"
+            autoFocus
+            className={shaking ? 'shake' : undefined}
+            onAnimationEnd={handleShakeEnd}
+            aria-invalid={Boolean(error) || shaking}
+            aria-describedby={error ? 'search-error' : undefined}
+          />
+          {value && (
+            <button
+              type="button"
+              className="search-clear"
+              onClick={() => handleInputChange('')}
+              aria-label="入力を消す"
+            >
+              ×
+            </button>
+          )}
+        </div>
         <button type="submit">検索</button>
       </form>
       {error && (
