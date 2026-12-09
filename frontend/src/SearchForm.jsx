@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { getQueryLengthError } from './searchQuery'
 
 // 例文チップ
@@ -22,6 +22,8 @@ const EXAMPLES = [
 function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
   // 空欄で送信されたときに入力欄を揺らしている最中かどうか
   const [shaking, setShaking] = useState(false)
+  // ×で消した後にカーソルを戻すための入力欄への参照
+  const inputRef = useRef(null)
 
   /**
    * 検索ボタンや Enter での送信時に、入力を確認してから検索を実行する。
@@ -53,6 +55,16 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
   }
 
   /**
+   * ×ボタンで入力を消し、カーソルを入力欄へ戻す。
+   * ×を押すと×自体が消えてフォーカスの行き先がなくなるため、
+   * 入力欄へ戻して、クリックし直さなくてもすぐ打ち直せるようにする。
+   */
+  const handleClear = () => {
+    handleInputChange('')
+    inputRef.current?.focus()
+  }
+
+  /**
    * 揺れのアニメーションが1回終わったら揺れ状態を戻し、次の空欄送信で再び揺らせるようにする。
    */
   const handleShakeEnd = () => {
@@ -75,6 +87,7 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
         {/* ×ボタンを入力欄の右端に重ねるための囲み */}
         <div className="search-field">
           <input
+            ref={inputRef}
             type="text"
             value={value}
             onChange={(e) => handleInputChange(e.target.value)}
@@ -89,7 +102,7 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
             <button
               type="button"
               className="search-clear"
-              onClick={() => handleInputChange('')}
+              onClick={handleClear}
               aria-label="入力を消す"
             >
               ×
