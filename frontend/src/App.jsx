@@ -43,6 +43,11 @@ function App() {
 
   // 長すぎる検索語は API に送らない
   const { books, loading, error, searched, reload } = useBookSearch(queryLengthError ? '' : query)
+  // 画面に出す本。似た本の表示中は、元の本が自分のキーワードに全部一致して必ず上位に来るため、
+  // API が本の ID を返さないので書名で判定して取り除く
+  const visibleBooks = showSimilarHeading
+    ? books.filter((book) => (book.title ?? '').trim() !== similarTitle)
+    : books
 
   /**
    * 検索語を URL の ?q= に入れて検索する（ブラウザ履歴に1件積む）。
@@ -107,12 +112,12 @@ function App() {
 
       {!loading && error && <p className="error">{error}</p>}
 
-      {!loading && !error && searched && books.length === 0 && (
+      {!loading && !error && searched && visibleBooks.length === 0 && (
         <p className="no-results">マッチする本が見つかりませんでした。別のキーワードで試してみてください。</p>
       )}
 
       <div className="book-list">
-        {books.map((book, i) => (
+        {visibleBooks.map((book, i) => (
           <BookCard key={i} book={book} onSimilar={handleSimilar} />
         ))}
       </div>
