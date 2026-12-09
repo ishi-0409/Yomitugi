@@ -84,8 +84,35 @@ def get_dynamodb_table():
     return dynamodb.Table(TABLE_NAME)
 
 
+def genre_color_of(item: dict) -> str:
+    """本のジャンルバッジに使う色を決める。
+
+    DB に色が登録されていればそれを使い、なければジャンル名から既定の色を選ぶ。
+    検索結果と本1冊の取得の両方で同じ色にするために共通化している。
+
+    Args:
+        item: DynamoDB から読み出した本1冊分のデータ。
+
+    Returns:
+        色コード（例: "#7C3AED"）。
+    """
+    return item.get("color_code") or GENRE_COLORS.get(item.get("genre_name", ""), '#7C3AED')
+
+
 # データベースにある本とマッチングさせる機能 (DynamoDB)
 def match_books(user_input: str):
+    """入力文に含まれるキーワードの数で、DB の全ての本に点数を付けて並べる。
+
+    入力文を類語で広げたうえで、本ごとに「本のキーワードが入力文に含まれる数」を点数とする。
+    点数が0の本も含めて返すので、絞り込みは呼び出し側で行う。
+
+    Args:
+        user_input: 利用者が入力した検索文。
+
+    Returns:
+        本ごとのタプルのリスト（点数の高い順）。並びは
+        (書名, 著者, キーワード, 表紙URL, 紹介文, ジャンル名, ジャンル色, 点数, Google BooksのURL, id)。
+    """
     expanded = expand_input(user_input)
     table = get_dynamodb_table()
 
@@ -107,7 +134,7 @@ def match_books(user_input: str):
                 score += 1
 
         genre_name = item.get("genre_name", "")
-        genre_color = item.get("color_code") or GENRE_COLORS.get(genre_name, '#7C3AED')
+        genre_color = genre_color_of(item)
 
         results.append((
             item.get("title", ""),
@@ -119,6 +146,7 @@ def match_books(user_input: str):
             genre_color,
             score,
             item.get("preview_url", ""),
+            item.get("id", ""),
         ))
 
     results.sort(key=lambda x: x[7], reverse=True)

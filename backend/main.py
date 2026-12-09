@@ -1,7 +1,8 @@
-from fastapi import FastAPI, Body
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 from matching import match_books
+from book_lookup import get_book
 
 app = FastAPI()
 
@@ -14,9 +15,21 @@ app.add_middleware(
 
 @app.get("/match")
 def match(input: str):
+    """検索文に合う本を、点数の高い順に返す。
+
+    キーワードが1つも一致しなかった本（点数0）は返さない。
+    本の詳細ページへ移れるよう、各本の id も含める。
+
+    Args:
+        input: 利用者が入力した検索文。
+
+    Returns:
+        本の情報の辞書のリスト。
+    """
     results = match_books(input)
     return [
         {
+            "id":                row[9],
             "title":             row[0],
             "author":            row[1],
             "ideology_keywords": row[2],
@@ -30,5 +43,23 @@ def match(input: str):
         for row in results
         if row[7] > 0
     ]
+
+@app.get("/books/{book_id}")
+def book(book_id: str):
+    """id を指定して本を1冊返す（本の詳細ページ用）。
+
+    Args:
+        book_id: 本の id。
+
+    Returns:
+        本の情報の辞書。
+
+    Raises:
+        HTTPException: 該当する本がないとき（404）。
+    """
+    found = get_book(book_id)
+    if found is None:
+        raise HTTPException(status_code=404, detail="book not found")
+    return found
 
 handler = Mangum(app)

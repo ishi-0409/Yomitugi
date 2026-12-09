@@ -1,0 +1,115 @@
+import { useEffect } from 'react'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import AppHeader from './AppHeader'
+import RelationCardList from './RelationCardList'
+import { useBook } from './useBook'
+import { getRelationsForWork } from './workRelationLookup'
+import './App.css'
+
+/**
+ * 本の詳細ページ（URL は /books/:bookId）。
+ * 本の情報と、その本とつながる本のカード一覧を表示し、つながる先の本の詳細ページへ移れるようにする。
+ * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
+ */
+function BookDetailPage() {
+  const { bookId } = useParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const { book, loading, notFound, error, reload } = useBook(bookId)
+  const relations = getRelationsForWork(bookId)
+  // このサイトの中から移ってきたか（URL を直接開いたときは key が 'default' になる）
+  const cameFromThisSite = location.key !== 'default'
+
+  // つながる先の本へ移ったとき、前の本のスクロール位置のままにならないよう先頭へ戻す
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [bookId])
+
+  return (
+    <div className="container">
+      <AppHeader />
+
+      <nav className="detail-back">
+        {cameFromThisSite ? (
+          <button type="button" className="back-link" onClick={() => navigate(-1)}>
+            ← 前のページに戻る
+          </button>
+        ) : (
+          <Link to="/" className="back-link">← 検索トップへ</Link>
+        )}
+      </nav>
+
+      {loading && <p className="loading">読み込み中...</p>}
+
+      {!loading && error && (
+        <div className="error">
+          <p>{error}</p>
+          <button type="button" onClick={reload}>もう一度読み込む</button>
+        </div>
+      )}
+
+      {!loading && notFound && (
+        <div className="no-results">
+          <p>この本は見つかりませんでした。削除されたか、URL が間違っている可能性があります。</p>
+          <Link to="/">検索トップへ</Link>
+        </div>
+      )}
+
+      {!loading && book && (
+        <>
+          <article className="book-detail">
+            {book.cover_image_url ? (
+              <img src={book.cover_image_url} alt={book.title} className="cover-image" />
+            ) : (
+              <div className="cover-placeholder" />
+            )}
+            <div className="book-detail-info">
+              {book.genre && (
+                <span
+                  className="genre-badge"
+                  style={{ backgroundColor: book.genre_color || '#999' }}
+                >
+                  {book.genre}
+                </span>
+              )}
+              <h2>{book.title}</h2>
+              <p className="author">{book.author}</p>
+              {book.author_message && (
+                <p className="book-detail-message">{book.author_message}</p>
+              )}
+              <div className="keywords">
+                {book.ideology_keywords.map((keyword) => (
+                  <span key={keyword} className="tag">{keyword}</span>
+                ))}
+              </div>
+              {book.preview_url && (
+                <a
+                  href={book.preview_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="external-link"
+                >
+                  Google Books で見る（外部サイト）
+                </a>
+              )}
+            </div>
+          </article>
+
+          <section className="relations-section" aria-labelledby="relations-heading">
+            <h2 id="relations-heading">この本とつながる本</h2>
+            {relations.length > 0 ? (
+              <RelationCardList relations={relations} />
+            ) : (
+              <p className="no-relations">
+                この本のつながりは、まだ登録されていません。
+                <Link to="/">検索に戻る</Link>
+              </p>
+            )}
+          </section>
+        </>
+      )}
+    </div>
+  )
+}
+
+export default BookDetailPage

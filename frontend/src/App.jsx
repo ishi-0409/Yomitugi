@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
+import AppHeader from './AppHeader'
 import SearchForm from './SearchForm'
 import BookCard from './BookCard'
 import SimilarHeading from './SimilarHeading'
@@ -88,13 +89,7 @@ function App() {
 
   return (
     <div className="container">
-      <header className="app-header">
-        <h1>
-          <Link to="/" className="title-link" onClick={handleTitleClick}>
-            思想で本を探そう
-          </Link>
-        </h1>
-      </header>
+      <AppHeader onTitleClick={handleTitleClick} />
 
       <SearchForm
         onSearch={handleSearch}
