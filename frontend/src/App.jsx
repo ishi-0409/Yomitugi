@@ -113,7 +113,12 @@ function App() {
       {!loading && error && <p className="error">{error}</p>}
 
       {!loading && !error && searched && visibleBooks.length === 0 && (
-        <p className="no-results">マッチする本が見つかりませんでした。別のキーワードで試してみてください。</p>
+        <p className="no-results">
+          {/* 似た本では利用者がキーワードを打っていないので、「別のキーワードで」ではなく検索窓へ誘う */}
+          {showSimilarHeading
+            ? `『${similarTitle}』に似た本は見つかりませんでした。検索窓に気になることを入れて探してみてください。`
+            : 'マッチする本が見つかりませんでした。別のキーワードで試してみてください。'}
+        </p>
       )}
 
       <div className="book-list">
