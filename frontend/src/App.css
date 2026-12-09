@@ -190,6 +190,23 @@ button:hover {
   padding: 2rem;
 }
 
+/* 「似た本を見る」で検索したときに、どの本に似た本かを示す見出し */
+.similar-heading {
+  margin: 0 0 1rem;
+}
+
+.similar-heading h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.25rem;
+  color: #1a1a1a;
+}
+
+.similar-heading p {
+  font-size: 0.85rem;
+  margin: 0;
+  color: #555;
+}
+
 .no-results {
   text-align: center;
   color: #888;

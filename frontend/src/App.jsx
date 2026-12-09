@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import SearchForm from './SearchForm'
 import BookCard from './BookCard'
+import SimilarHeading from './SimilarHeading'
 import { getQueryLengthError } from './searchQuery'
 import { useBookSearch } from './useBookSearch'
 import './App.css'
@@ -17,6 +18,8 @@ function App() {
   const query = (searchParams.get('q') ?? '').trim()
   // URL の検索語が長すぎるときのエラー文言（問題なければ空文字）
   const queryLengthError = getQueryLengthError(query)
+  // 「似た本を見る」で検索したときの元の本の書名（普通の検索なら空文字）
+  const similarTitle = (searchParams.get('similar') ?? '').trim()
 
   // 検索欄に入力中の文（URL とは別に、打っている途中の文を持つ）
   const [searchInput, setSearchInput] = useState(query)
@@ -37,25 +40,29 @@ function App() {
 
   /**
    * 検索語を URL の ?q= に入れて検索する（ブラウザ履歴に1件積む）。
-   * 今の URL と同じ検索語なら、履歴を増やさずに検索だけやり直す。
+   * 似た本の検索なら元の書名も ?similar= に入れ、結果の上に見出しを出せるようにする。
+   * 今の URL と検索語・元の書名がどちらも同じなら、履歴を増やさずに検索だけやり直す。
    * @param {string} input 検索語（空や空白だけなら何もしない）
+   * @param {string} [sourceTitle] 似た本の元の書名。普通の検索では省略し、?similar= を外す
    */
-  const handleSearch = (input) => {
+  const handleSearch = (input, sourceTitle = '') => {
     const nextQuery = input.trim()
     if (!nextQuery) return
-    if (nextQuery === query) {
+    const nextSimilar = sourceTitle.trim()
+    if (nextQuery === query && nextSimilar === similarTitle) {
       reload()
       return
     }
-    setSearchParams({ q: nextQuery })
+    setSearchParams(nextSimilar ? { q: nextQuery, similar: nextSimilar } : { q: nextQuery })
   }
 
   /**
    * 「似た本を見る」で、その本のキーワードを並べた文で検索し、結果の先頭が見えるよう上へ戻す。
-   * @param {string[]} keywords 本の思想キーワード
+   * 元の書名も URL に残し、どの本に似た本を探しているのかを見出しで示す。
+   * @param {{ title: string, ideology_keywords: string[] }} book 「似た本を見る」を押した本
    */
-  const handleSimilar = (keywords) => {
-    handleSearch(keywords.join(' '))
+  const handleSimilar = (book) => {
+    handleSearch(book.ideology_keywords.join(' '), book.title)
     window.scrollTo(0, 0)
   }
 
@@ -85,6 +92,10 @@ function App() {
         error={inputError}
         onErrorChange={setInputError}
       />
+
+      {similarTitle && query && !queryLengthError && (
+        <SimilarHeading title={similarTitle} query={query} />
+      )}
 
       {loading && <p className="loading">検索中...</p>}
 
