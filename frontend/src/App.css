@@ -690,3 +690,44 @@ button:hover {
     flex-direction: column;
   }
 }
+
+/* Google ブックスの帰属表示（目立ちすぎない小さな文字とロゴ） */
+.google-attribution {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* ロゴは縮めると読めなくなるため、配布されている元の大きさ（62×30）のまま出す */
+.google-attribution img {
+  display: block;
+  width: 62px;
+  height: 30px;
+}
+
+/* どのページにも出すフッター（削除依頼・問い合わせ先） */
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e5e7eb;
+  font-size: 0.8rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* 検索結果のカードの、Google ブックスへの外部リンク（ボタンより控えめに右端へ。狭い画面では次の行へ回る） */
+.google-books-link {
+  margin-left: auto;
+  align-self: center;
+  font-size: 0.85rem;
+  color: #16a34a;
+}
