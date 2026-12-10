@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import AppHeader from './AppHeader'
+import BookCover from './BookCover'
 import RelationCardList from './RelationCardList'
 import EditionsSection from './EditionsSection'
 import GoogleBooksAttribution from './GoogleBooksAttribution'
@@ -62,11 +63,12 @@ function BookDetailPage() {
       {!loading && book && (
         <>
           <article className="book-detail">
-            {book.cover_image_url ? (
-              <img src={book.cover_image_url} alt={book.title} className="cover-image" />
-            ) : (
-              <div className="cover-placeholder" />
-            )}
+            <BookCover
+              title={book.title}
+              author={book.author}
+              coverUrl={book.cover_image_url}
+              accentColor={book.genre_color}
+            />
             <div className="book-detail-info">
               {book.genre && (
                 <span

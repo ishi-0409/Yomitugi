@@ -1,7 +1,9 @@
 import { Link } from 'react-router'
+import BookCover from './BookCover'
 
 /**
  * 検索結果の本1冊を、表紙・ジャンル・マッチ度・キーワード・操作ボタン付きのカードで表示する。
+ * 表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
  * Google ブックスのページがある本には、そこへの外部リンクも添える。
  * @param {object} props
  * @param {object} props.book 表示する本（API の検索結果1件）。id があれば「詳細を見る」から本の詳細ページへ移れる
@@ -16,11 +18,12 @@ function BookCard({ book, onSimilar }) {
     <div className="book-card">
       
       {/*本の表紙画像 */}
-      {book.cover_image_url ? (
-        <img src={book.cover_image_url} alt={book.title} className="cover-image" />
-      ) : (
-        <div className="cover-placeholder" />
-      )}
+      <BookCover
+        title={book.title}
+        author={book.author}
+        coverUrl={book.cover_image_url}
+        accentColor={book.genre_color}
+      />
 
       {/*本の情報 */}
       <div className="book-info">
