@@ -4,6 +4,8 @@ import AppHeader from './AppHeader'
 import SearchForm from './SearchForm'
 import BookCard from './BookCard'
 import SimilarHeading from './SimilarHeading'
+import GoogleBooksAttribution from './GoogleBooksAttribution'
+import SiteFooter from './SiteFooter'
 import { getQueryLengthError } from './searchQuery'
 import { useBookSearch } from './useBookSearch'
 import './App.css'
@@ -116,12 +118,16 @@ function App() {
         </p>
       )}
 
+      {/* 検索結果を出しているときだけ、結果のすぐ上に Google ブックスの帰属表示を出す */}
+      {!loading && !error && visibleBooks.length > 0 && <GoogleBooksAttribution />}
+
       <div className="book-list">
         {visibleBooks.map((book, i) => (
           <BookCard key={i} book={book} onSimilar={handleSimilar} />
         ))}
       </div>
 
+      <SiteFooter />
     </div>
   )
 }

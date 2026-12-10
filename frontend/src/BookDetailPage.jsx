@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import AppHeader from './AppHeader'
 import RelationCardList from './RelationCardList'
+import GoogleBooksAttribution from './GoogleBooksAttribution'
+import SiteFooter from './SiteFooter'
 import { useBook } from './useBook'
 import { getRelationsForWork } from './workRelationLookup'
 import './App.css'
@@ -89,9 +91,10 @@ function BookDetailPage() {
                   rel="noopener noreferrer"
                   className="external-link"
                 >
-                  Google Books で見る（外部サイト）
+                  Google ブックスで見る ↗
                 </a>
               )}
+              <GoogleBooksAttribution />
             </div>
           </article>
 
@@ -108,6 +111,8 @@ function BookDetailPage() {
           </section>
         </>
       )}
+
+      <SiteFooter />
     </div>
   )
 }
