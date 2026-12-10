@@ -3,6 +3,7 @@
 # 使い方:
 #   python backend/import_editions_csv.py             # 何がどう変わるかを表示するだけ
 #   python backend/import_editions_csv.py --apply     # 表示のあと、確認して書き込む
+#   python backend/import_editions_csv.py --no-google # Google Books を使わずに比べる
 
 import os
 import sys
@@ -13,6 +14,7 @@ from dotenv import load_dotenv
 from book_csv_reader import read_books_csv, BookCsvError
 from edition_csv_reader import read_editions_csv, EditionCsvError
 from edition_import_plan import build_edition_import_plan
+from google_books_isbn_lookup import fetch_cover_by_isbn
 from import_books_csv import scan_all_items
 
 BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -21,14 +23,22 @@ BOOKS_CSV = os.path.join(BACKEND_DIR, "books.csv")
 
 
 def describe_edition(edition: dict) -> str:
-    """一覧表示用に、1版を「出版社 / 訳者 / 刊行年 / ISBN」の1行にする。"""
+    """一覧表示用に、1版を「出版社 / 訳者 / 刊行年 / ISBN / 表紙の有無」の1行にする。"""
     parts = [
         edition.get("publisher", "出版社なし"),
         edition.get("translator", "訳者なし"),
         str(edition.get("publication_year", "刊行年なし")),
         edition.get("isbn", "ISBNなし"),
+        "表紙あり" if edition.get("cover_image_url") else "表紙なし",
     ]
     return " / ".join(parts)
+
+
+def describe_value(field: str, value) -> str:
+    """差分の表示用に、値を短い文字列にする。URL は長いので、あるかないかだけにする。"""
+    if field in ("cover_image_url", "preview_url"):
+        return "あり" if value else "（空）"
+    return str(value or "（空）")
 
 
 def print_plan(plan: dict) -> None:
@@ -41,7 +51,7 @@ def print_plan(plan: dict) -> None:
     for before, after, changes in plan["updated"]:
         print(f"  ~ {after['id']}（作品 {after['work_id']}）")
         for field in changes:
-            print(f"      {field}: {before.get(field, '（空）')} → {after.get(field, '（空）')}")
+            print(f"      {field}: {describe_value(field, before.get(field))} → {describe_value(field, after.get(field))}")
 
     print(f"\n■ 変わらない版: {len(plan['unchanged'])}件")
 
@@ -61,8 +71,8 @@ def write_plan(table, plan: dict) -> int:
 
 def main() -> int:
     """
-    books.csv で作品 id を確かめながら editions.csv を読み、今の DB と比べた計画を表示する。
-    --apply のときだけ、「yes」と入力されたら書き込む。CSV に誤りがあれば何もせずに終わる。
+    books.csv で作品 id を確かめながら editions.csv を読み、表紙の無い版は ISBN で
+    Google Books から表紙を補って、今の DB と比べた計画を表示する。--apply のときだけ、「yes」と入力されたら書き込む。CSV に誤りがあれば何もせずに終わる。
     戻り値は終了コード（0 は正常）。
     """
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -71,6 +81,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="editions.csv の出版版を DynamoDB に取り込む")
     parser.add_argument("csv_file", nargs="?", default=DEFAULT_CSV, help="CSV のパス（既定: backend/editions.csv）")
     parser.add_argument("--apply", action="store_true", help="差分を表示したあと、確認して DB に書き込む")
+    parser.add_argument("--no-google", action="store_true", help="Google Books を使わず、表紙は今の DB の値のままにする")
     args = parser.parse_args()
 
     try:
@@ -85,7 +96,14 @@ def main() -> int:
     existing_items = scan_all_items(table)
     print(f"CSV: {len(csv_editions)}件 / 今の DB: {len(existing_items)}件")
 
-    plan = build_edition_import_plan(csv_editions, existing_items)
+    api_key = os.getenv("GOOGLE_BOOKS_API_KEY")
+    if args.no_google:
+        fetch = lambda edition: None
+    else:
+        print("表紙の無い版を、ISBN で Google Books から探しています...")
+        fetch = lambda edition: fetch_cover_by_isbn(edition["isbn"], api_key)
+
+    plan = build_edition_import_plan(csv_editions, existing_items, fetch)
     print_plan(plan)
 
     if not args.apply:
