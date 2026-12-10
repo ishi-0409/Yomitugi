@@ -360,6 +360,19 @@ button:hover {
   color: #444;
 }
 
+/* 似た本の表示中に、元の本と共通のキーワード */
+.tag-shared {
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.shared-keywords {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: #1e40af;
+}
+
 .similar-btn {
   margin-top: 0.75rem;
   padding: 0.35rem 0.9rem;
