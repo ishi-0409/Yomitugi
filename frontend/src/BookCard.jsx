@@ -5,23 +5,19 @@ import BookCover from './BookCover'
  * 検索結果の本1冊を、表紙・ジャンル・マッチ度・キーワード・操作ボタン付きのカードで表示する。
  * 表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
  * Google ブックスのページがある本には、そこへの外部リンクも添える。
- * 「似た本を見る」の結果では、元の本と共通のキーワードを目立たせ、「『元の本』と共通：…」と添えて、
- * どこが似ているのかを示す（#11）。
+ * 「似た本を見る」の結果では、元の本と共通のキーワードのタグの色を変え、どこが似ているのかを示す（#11）。
+ * どの本に似た本かは結果の上の見出しで分かるので、カードには共通のタグの色だけを出す。
  * @param {object} props
  * @param {object} props.book 表示する本（API の検索結果1件）。id があれば「詳細を見る」から本の詳細ページへ移れる
  * @param {(book: object) => void} props.onSimilar 「似た本を見る」を押したときに、その本を渡して呼ぶ関数
- * @param {{ title: string, query: string } | null} [props.similarSource] 似た本の表示中なら、元の本の書名と、
- *   検索に使った元の本のキーワードの文。普通の検索では null
+ * @param {string} [props.similarQuery] 似た本の表示中なら、検索に使った元の本のキーワードの文。普通の検索では空文字
  */
-function BookCard({ book, onSimilar, similarSource = null }) {
+function BookCard({ book, onSimilar, similarQuery = '' }) {
   
   const maxScore = 5
   const score = book.score
   // 元の本と共通のキーワード（似た本の表示中だけ）
-  const sharedKeywords = similarSource
-    ? findSharedKeywords(book.ideology_keywords, similarSource.query)
-    : []
-  const sharedSet = new Set(sharedKeywords)
+  const sharedSet = new Set(similarQuery ? findSharedKeywords(book.ideology_keywords, similarQuery) : [])
 
   return (
     <div className="book-card">
@@ -63,13 +59,6 @@ function BookCard({ book, onSimilar, similarSource = null }) {
         {/* 著者メッセージ */}
         {book.author_message && (
           <p className="author-message">{book.author_message}</p>
-        )}
-
-        {/* 似た本の表示中は、元の本と共通のキーワードを文でも示す（色だけに頼らないため） */}
-        {sharedKeywords.length > 0 && (
-          <p className="shared-keywords">
-            『{similarSource.title}』と共通：{sharedKeywords.join('・')}
-          </p>
         )}
 
         {/* キーワードタグ（元の本と共通のものは色を変える）*/}
