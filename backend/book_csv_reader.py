@@ -1,6 +1,7 @@
 # 本の一覧の正本（books.csv）を読み込み、取り込める形に整えて検証する
 
 import csv
+from datetime import date
 
 WORK_TYPES = {"literature", "philosophy", "thought", "social_science", "essay"}
 
@@ -8,6 +9,9 @@ REQUIRED_COLUMNS = ["id", "タイトル", "著者", "ジャンル", "作品種�
 
 # 無くてもよい列。書いてあれば、Google Books の紹介文より優先して使う
 DESCRIPTION_COLUMN = "紹介文"
+
+# 無くてもよい列。作品が原語で最初に発表された年（連載は連載開始の年）。紀元前は扱わない
+FIRST_PUBLISHED_YEAR_COLUMN = "初出年"
 
 
 class BookCsvError(Exception):
@@ -23,6 +27,19 @@ def split_keywords(raw: str) -> list[str]:
     return [k.strip() for k in raw.replace("、", ",").split(",") if k.strip()]
 
 
+def parse_first_published_year(raw: str) -> int | None:
+    """
+    初出年の欄の文字列を、西暦の年の整数にする。
+
+    古典は紀元1世紀の作品もあるので桁数は決めず、1〜今年までの半角数字だけを受け付ける。
+    数字でないもの・全角数字・0以下・未来の年は誤りとして None を返す。
+    """
+    if not (raw.isascii() and raw.isdigit()):
+        return None
+    year = int(raw)
+    return year if 1 <= year <= date.today().year else None
+
+
 def read_books_csv(csv_path: str) -> list[dict]:
     """
     books.csv を読み、1冊ずつの辞書のリストを返す。
@@ -30,8 +47,10 @@ def read_books_csv(csv_path: str) -> list[dict]:
     戻り値の各辞書は id, title, author, genre_name, work_type, ideology_keywords を持つ。
     「紹介文」列に文が書いてある本だけ、author_message も持つ（手で書いた紹介文として
     Google Books の値より優先するため。列そのものが無い CSV も受け付ける）。
+    「初出年」列に年が書いてある本だけ、first_published_year（整数）も持つ。
     誤りが1つでもあれば、DB を中途半端に書き換えないよう、全部の誤りをまとめて
-    BookCsvError で知らせる（列の不足、id・書名の空欄、id の重複、作品種別の誤り）。
+    BookCsvError で知らせる（列の不足、id・書名の空欄、id の重複、作品種別の誤り、
+    初出年の誤り）。
     """
     with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -67,6 +86,14 @@ def read_books_csv(csv_path: str) -> list[dict]:
         description = (row.get(DESCRIPTION_COLUMN) or "").strip()
         if description:
             book["author_message"] = description
+
+        raw_year = (row.get(FIRST_PUBLISHED_YEAR_COLUMN) or "").strip()
+        if raw_year:
+            year = parse_first_published_year(raw_year)
+            if year is None:
+                errors.append(f"{line_no}行目: 初出年「{raw_year}」は西暦の年を数字で書いてください（例: 1866）")
+            else:
+                book["first_published_year"] = year
         books.append(book)
 
     if errors:

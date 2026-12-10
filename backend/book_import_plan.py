@@ -7,9 +7,12 @@ DEFAULT_COLOR = "#7C3AED"
 # Google Books から取る補足情報。CSV には無いので、取れなかったら今の DB の値を残す
 SUPPLEMENT_FIELDS = ["cover_image_url", "preview_url", "author_message"]
 
+# CSV にだけある、空欄でもよい項目。CSV で空欄にしたら DB からも消す（CSV を正とするため）
+CSV_OPTIONAL_FIELDS = ["first_published_year"]
+
 # 差分を表示するときに比べる項目（表示の順番もこの順）
 COMPARED_FIELDS = [
-    "title", "author", "genre_name", "color_code", "work_type",
+    "title", "author", "genre_name", "color_code", "work_type", "first_published_year",
     "ideology_keywords", "author_message", "cover_image_url", "preview_url",
 ]
 
@@ -18,7 +21,8 @@ def merge_book(csv_book: dict, existing: dict | None, supplement: dict) -> dict:
     """
     1冊分の、DB に書き込む最終的な内容を作る。
 
-    - 書名・著者・ジャンル・作品種別・キーワードは CSV の値を正とする。
+    - 書名・著者・ジャンル・作品種別・キーワード・初出年は CSV の値を正とする。
+      初出年は CSV で空欄なら、DB にあっても消す。
     - 表紙・プレビュー・紹介文は、今の DB に値があればそれを残し、空のときだけ
       Google Books の値で埋める。Google は検索のたびに別の版を返すことがあり、
       確かめた表紙が知らない版に入れ替わるのを防ぐため。
@@ -29,6 +33,9 @@ def merge_book(csv_book: dict, existing: dict | None, supplement: dict) -> dict:
     - CSV にも Google にも無い項目が DB にあれば、そのまま残す。
     """
     item = dict(existing or {})
+    for field in CSV_OPTIONAL_FIELDS:
+        if field not in csv_book:
+            item.pop(field, None)
     item.update(csv_book)
     item["color_code"] = GENRE_COLORS.get(csv_book["genre_name"], DEFAULT_COLOR)
 
