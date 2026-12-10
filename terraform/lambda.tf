@@ -86,16 +86,23 @@ resource "aws_lambda_function" "api" {
       REQUESTS_TABLE_NAME = aws_dynamodb_table.requests.name
     }
   }
+
+  # プログラム本体は GitHub Actions のデプロイ（main への push）が入れる。
+  # Terraform が手元の古い backend/package で本番を上書きしないよう、作成後は中身の差を無視する。
+  lifecycle {
+    ignore_changes = [filename, source_code_hash]
+  }
 }
 
 resource "aws_apigatewayv2_api" "api" {
   name          = "${var.project_name}-api"
   protocol_type = "HTTP"
 
+  # ブラウザからこの API を呼べるのは、自分のサイト（CloudFront）だけにする
   cors_configuration {
-    allow_origins = ["*"]
+    allow_origins = ["https://${aws_cloudfront_distribution.frontend.domain_name}"]
     allow_methods = ["GET", "POST", "OPTIONS"]
-    allow_headers = ["*"]
+    allow_headers = ["content-type"]
   }
 }
 
