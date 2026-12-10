@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import AppHeader from './AppHeader'
 import RelationCardList from './RelationCardList'
-import EditionComparisonTable from './EditionComparisonTable'
+import EditionsSection from './EditionsSection'
 import GoogleBooksAttribution from './GoogleBooksAttribution'
 import SiteFooter from './SiteFooter'
 import { useBook } from './useBook'
@@ -11,7 +11,7 @@ import './App.css'
 
 /**
  * 本の詳細ページ（URL は /books/:bookId）。
- * 本の情報、日本語の版の比較表（版が登録されている作品だけ）、その本とつながる本のカード一覧を表示し、
+ * 本の情報、日本語の版の比較表（版が登録されている作品だけ。最初は閉じておく）、その本とつながる本のカード一覧を表示し、
  * つながる先の本の詳細ページへ移れるようにする。
  * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
  */
@@ -101,11 +101,7 @@ function BookDetailPage() {
           </article>
 
           {book.editions?.length > 0 && (
-            <section className="editions-section" aria-labelledby="editions-heading">
-              <h2 id="editions-heading">日本語の版（{book.editions.length}件）</h2>
-              <p className="editions-note">出版社や訳者の違う版を比べられます。</p>
-              <EditionComparisonTable editions={book.editions} />
-            </section>
+            <EditionsSection editions={book.editions} />
           )}
 
           <section className="relations-section" aria-labelledby="relations-heading">
