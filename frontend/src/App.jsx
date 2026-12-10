@@ -51,6 +51,8 @@ function App() {
   const visibleBooks = showSimilarHeading
     ? books.filter((book) => (book.title ?? '').trim() !== similarTitle)
     : books
+  // 似た本の表示中に、各カードへ渡す元の本の書名と、検索に使った元の本のキーワードの文
+  const similarSource = showSimilarHeading ? { title: similarTitle, query } : null
 
   /**
    * 検索語を URL の ?q= に入れて検索する（ブラウザ履歴に1件積む）。
@@ -123,7 +125,7 @@ function App() {
 
       <div className="book-list">
         {visibleBooks.map((book, i) => (
-          <BookCard key={i} book={book} onSimilar={handleSimilar} />
+          <BookCard key={i} book={book} onSimilar={handleSimilar} similarSource={similarSource} />
         ))}
       </div>
 
