@@ -18,7 +18,8 @@ app.add_middleware(
 def match(input: str):
     """検索文に合う本を、点数の高い順に返す。
 
-    キーワードが1つも一致しなかった本（点数0）は返さない。
+    キーワードが1つも一致せず、著者名も一致しなかった本は返さない。
+    著者名が一致した本は先頭にまとめて返す（並びは match_books のとおり）。
     本の詳細ページへ移れるよう、各本の id も含める。
     画面で初出年順に並べ替えられるよう、初出年（無ければ null）も含める。
 
@@ -44,7 +45,7 @@ def match(input: str):
             "first_published_year": row[10],
         }
         for row in results
-        if row[7] > 0
+        if row[7] > 0 or row[11]
     ]
 
 @app.get("/books/{book_id}")
