@@ -51,7 +51,7 @@
 | book_24 | 正義論 | ロールズ | 1971 | 原著初版が1971年（日本語訳は1999年の改訂版から） | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E6%AD%A3%E7%BE%A9%E8%AB%96_%28%E3%83%AD%E3%83%BC%E3%83%AB%E3%82%BA%29) |
 | book_25 | ツァラトゥストラはこう語った | ニーチェ | 1883 | 第1部が1883年に刊行 | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%84%E3%82%A1%E3%83%A9%E3%83%88%E3%82%A5%E3%82%B9%E3%83%88%E3%83%A9%E3%81%AF%E3%81%8B%E3%81%8F%E8%AA%9E%E3%82%8A%E3%81%8D) |
 | book_26 | プロテスタンティズムの倫理と資本主義の精神 | マックス・ヴェーバー | 1904 | 雑誌『社会科学・社会政策雑誌』に1904年から掲載（1920年に改訂版） | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AD%E3%83%86%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%86%E3%82%A3%E3%82%BA%E3%83%A0%E3%81%AE%E5%80%AB%E7%90%86%E3%81%A8%E8%B3%87%E6%9C%AC%E4%B8%BB%E7%BE%A9%E3%81%AE%E7%B2%BE%E7%A5%9E) |
-| isbn_9784003229118 | 灯台へ | ヴァージニアウルフ | 1927 | 1927年に刊行 | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E7%81%AF%E5%8F%B0%E3%81%B8) |
+| isbn_9784003229118 | 灯台へ | ヴァージニア・ウルフ | 1927 | 1927年に刊行 | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E7%81%AF%E5%8F%B0%E3%81%B8) |
 | isbn_9784105067090 | 監獄の誕生 | ミシェル・フーコー | 1975 | 1975年に刊行 | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E7%9B%A3%E7%8D%84%E3%81%AE%E8%AA%95%E7%94%9F) |
 | isbn_9784764218062 | パンセ | パスカル | 1670 | パスカルの没後、1670年に初版 | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%B3%E3%82%BB) |
 | isbn_9784938661052 | ディスタンクシオン I | ブルデュー,P.(ピエール) | 1979 | 1979年に刊行 | 一致 | [Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%87%E3%82%A3%E3%82%B9%E3%82%BF%E3%83%B3%E3%82%AF%E3%82%B7%E3%82%AA%E3%83%B3) |
