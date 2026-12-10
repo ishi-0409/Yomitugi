@@ -1,6 +1,6 @@
 # 本を id で1冊だけ DynamoDB から取り出す機能（本の詳細ページ用）
 
-from matching import get_dynamodb_table, genre_color_of
+from matching import get_dynamodb_table, genre_color_of, first_published_year_of
 
 
 def get_book(book_id: str) -> dict | None:
@@ -8,6 +8,7 @@ def get_book(book_id: str) -> dict | None:
 
     本の詳細ページで、URL の id から本の情報を表示するために使う。
     返す項目は検索結果（/match）と同じ名前にそろえ、点数だけは含めない。
+    初出年（first_published_year）は、無ければ None を返す。
 
     Args:
         book_id: 本の id（例: "book_3"）。
@@ -28,4 +29,5 @@ def get_book(book_id: str) -> dict | None:
         "genre":             item.get("genre_name", ""),
         "genre_color":       genre_color_of(item),
         "preview_url":       item.get("preview_url", ""),
+        "first_published_year": first_published_year_of(item),
     }

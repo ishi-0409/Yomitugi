@@ -8,11 +8,12 @@ import GoogleBooksAttribution from './GoogleBooksAttribution'
 import SiteFooter from './SiteFooter'
 import { useBook } from './useBook'
 import { getRelationsForWork } from './workRelationLookup'
+import { formatFirstPublishedYear } from './firstPublishedYear'
 import './App.css'
 
 /**
  * 本の詳細ページ（URL は /books/:bookId）。
- * 本の情報、日本語の版の比較表（版が登録されている作品だけ。最初は閉じておく）、その本とつながる本のカード一覧を表示し、
+ * 本の情報（作品の初出年を含む）、日本語の版の比較表（版が登録されている作品だけ。最初は閉じておく）、その本とつながる本のカード一覧を表示し、
  * つながる先の本の詳細ページへ移れるようにする。
  * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
  */
@@ -22,6 +23,8 @@ function BookDetailPage() {
   const navigate = useNavigate()
   const { book, loading, notFound, error, reload } = useBook(bookId)
   const relations = getRelationsForWork(bookId)
+  // 作品の初出年の表示（分からなければ空文字で、何も出さない）
+  const yearLabel = formatFirstPublishedYear(book?.first_published_year)
   // このサイトの中から移ってきたか（URL を直接開いたときは key が 'default' になる）
   const cameFromThisSite = location.key !== 'default'
 
@@ -80,6 +83,7 @@ function BookDetailPage() {
               )}
               <h2>{book.title}</h2>
               <p className="author">{book.author}</p>
+              {yearLabel && <p className="book-detail-year">初出 {yearLabel}</p>}
               {book.author_message && (
                 <p className="book-detail-message">{book.author_message}</p>
               )}

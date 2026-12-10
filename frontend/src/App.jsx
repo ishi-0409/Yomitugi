@@ -4,16 +4,19 @@ import AppHeader from './AppHeader'
 import SearchForm from './SearchForm'
 import BookCard from './BookCard'
 import SimilarHeading from './SimilarHeading'
+import SortSelect from './SortSelect'
 import GoogleBooksAttribution from './GoogleBooksAttribution'
 import SiteFooter from './SiteFooter'
 import { getQueryLengthError } from './searchQuery'
 import { useBookSearch } from './useBookSearch'
+import { parseSortOrder, sortBooks, SORT_RELEVANCE } from './bookSort'
 import './App.css'
 
 /**
  * 検索トップと検索結果を表示するページ全体。
  * 検索語は URL の ?q= を正本とし、検索するたびに URL を変えてブラウザ履歴に積む。
  * これにより「戻る」「進む」・URL の直接表示・再読み込みでも同じ検索結果を表示できる。
+ * 結果の並び順（関連度順・初出年順）も URL の ?sort= に持ち、再読み込みしても同じ順で出す。
  */
 function App() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -23,6 +26,8 @@ function App() {
   const queryLengthError = getQueryLengthError(query)
   // 「似た本を見る」で検索したときの元の本の書名（普通の検索なら空文字）
   const similarTitle = (searchParams.get('similar') ?? '').trim()
+  // 結果の並び順（?sort= が無い・知らない値なら関連度順）
+  const sortOrder = parseSortOrder(searchParams.get('sort'))
   // 似た本の見出しを出すか（元の書名と、文字数超過でない検索語がそろったときだけ）
   const showSimilarHeading = Boolean(similarTitle && query && !queryLengthError)
   // URL に合わせて検索欄へ入れる文。似た本の表示中は、打っていない言葉が入らないよう空にする
@@ -48,9 +53,11 @@ function App() {
   const { books, loading, error, searched, reload } = useBookSearch(queryLengthError ? '' : query)
   // 画面に出す本。似た本の表示中は、元の本が自分のキーワードに全部一致して必ず上位に来るため、
   // API が本の ID を返さないので書名で判定して取り除く
-  const visibleBooks = showSimilarHeading
+  const matchedBooks = showSimilarHeading
     ? books.filter((book) => (book.title ?? '').trim() !== similarTitle)
     : books
+  // 選んだ並び順に並べ直した本（関連度順なら API の順のまま）
+  const visibleBooks = sortBooks(matchedBooks, sortOrder)
   // 似た本の表示中に、各カードへ渡す元の本のキーワードの文（共通のタグの色を変えるのに使う）
   const similarQuery = showSimilarHeading ? query : ''
 
@@ -58,6 +65,7 @@ function App() {
    * 検索語を URL の ?q= に入れて検索する（ブラウザ履歴に1件積む）。
    * 似た本の検索なら元の書名も ?similar= に入れ、結果の上に見出しを出せるようにする。
    * 今の URL と検索語・元の書名がどちらも同じなら、履歴を増やさずに検索だけやり直す。
+   * 新しい検索では並び順を関連度順に戻す（?sort= を外す）。
    * @param {string} input 検索語（空や空白だけなら何もしない）
    * @param {string} [sourceTitle] 似た本の元の書名。普通の検索では省略し、?similar= を外す
    */
@@ -70,6 +78,18 @@ function App() {
       return
     }
     setSearchParams(nextSimilar ? { q: nextQuery, similar: nextSimilar } : { q: nextQuery })
+  }
+
+  /**
+   * 並び順を選び直したときに、URL の ?sort= を書き換える。
+   * 検索し直さず、届いている結果を並べ直すだけ。並び順の切り替えで「戻る」が埋まらないよう、履歴は積まずに置き換える。
+   * @param {string} order 選んだ並び順（関連度順なら ?sort= を外す）
+   */
+  const handleSortChange = (order) => {
+    const next = new URLSearchParams(searchParams)
+    if (order === SORT_RELEVANCE) next.delete('sort')
+    else next.set('sort', order)
+    setSearchParams(next, { replace: true })
   }
 
   /**
@@ -123,9 +143,14 @@ function App() {
       {/* 検索結果を出しているときだけ、結果のすぐ上に Google ブックスの帰属表示を出す */}
       {!loading && !error && visibleBooks.length > 0 && <GoogleBooksAttribution />}
 
+      {/* 結果が2冊以上あるときだけ、並び順を選べるようにする */}
+      {!loading && !error && visibleBooks.length > 1 && (
+        <SortSelect value={sortOrder} onChange={handleSortChange} />
+      )}
+
       <div className="book-list">
         {visibleBooks.map((book, i) => (
-          <BookCard key={i} book={book} onSimilar={handleSimilar} similarQuery={similarQuery} />
+          <BookCard key={book.id ?? i} book={book} onSimilar={handleSimilar} similarQuery={similarQuery} />
         ))}
       </div>
 

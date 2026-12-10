@@ -100,6 +100,22 @@ def genre_color_of(item: dict) -> str:
     return item.get("color_code") or GENRE_COLORS.get(item.get("genre_name", ""), '#7C3AED')
 
 
+def first_published_year_of(item: dict) -> int | None:
+    """本の初出年を、API で返す整数にする。
+
+    DynamoDB は数を Decimal で返し、そのままでは JSON にできないので整数に直す。
+    検索結果と本1冊の取得の両方で同じ形にするために共通化している。
+
+    Args:
+        item: DynamoDB から読み出した本1冊分のデータ。
+
+    Returns:
+        初出年（例: 1866）。登録されていなければ None。
+    """
+    year = item.get("first_published_year")
+    return int(year) if year is not None else None
+
+
 # データベースにある本とマッチングさせる機能 (DynamoDB)
 def match_books(user_input: str):
     """入力文に含まれるキーワードの数で、DB の全ての本に点数を付けて並べる。
@@ -112,7 +128,7 @@ def match_books(user_input: str):
 
     Returns:
         本ごとのタプルのリスト（点数の高い順）。並びは
-        (書名, 著者, キーワード, 表紙URL, 紹介文, ジャンル名, ジャンル色, 点数, Google BooksのURL, id)。
+        (書名, 著者, キーワード, 表紙URL, 紹介文, ジャンル名, ジャンル色, 点数, Google BooksのURL, id, 初出年)。
     """
     expanded = expand_input(user_input)
     table = get_dynamodb_table()
@@ -148,6 +164,7 @@ def match_books(user_input: str):
             score,
             item.get("preview_url", ""),
             item.get("id", ""),
+            first_published_year_of(item),
         ))
 
     results.sort(key=lambda x: x[7], reverse=True)
