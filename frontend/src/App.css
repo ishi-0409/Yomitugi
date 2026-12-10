@@ -731,3 +731,100 @@ button:hover {
   font-size: 0.85rem;
   color: #16a34a;
 }
+
+/* 日本語の版の比較表（狭い画面では表だけ横にスクロールさせ、ページ全体ははみ出させない） */
+.editions-section {
+  margin: 2rem 0 2.5rem;
+  text-align: left;
+}
+
+.editions-section h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.5rem;
+  color: #1a1a1a;
+}
+
+.editions-note {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ページの幅は中身に合わせて決まるため、表の最小幅でページ全体が広がらないよう、
+   枠自身の幅は 0 として数えさせ、実際は親の幅いっぱいに広げる */
+.edition-table-wrapper {
+  width: 0;
+  min-width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.edition-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.edition-table th,
+.edition-table td {
+  padding: 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid #f0f0f0;
+  color: #374151;
+}
+
+.edition-table thead th {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.edition-table tbody tr:last-child th,
+.edition-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.edition-table tbody th {
+  font-weight: normal;
+}
+
+.edition-cover {
+  display: block;
+  width: 56px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.edition-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8e8e8;
+  font-size: 0.65rem;
+  color: #9ca3af;
+}
+
+.edition-title {
+  display: block;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.edition-publisher {
+  display: block;
+  margin-top: 0.15rem;
+  color: #4b5563;
+}
+
+.edition-table .google-books-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  margin-left: 0;
+  font-size: 0.8rem;
+}

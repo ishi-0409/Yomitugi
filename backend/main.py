@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 from matching import match_books
 from book_lookup import get_book
+from edition_lookup import get_editions_for_work
 
 app = FastAPI()
 
@@ -48,11 +49,13 @@ def match(input: str):
 def book(book_id: str):
     """id を指定して本を1冊返す（本の詳細ページ用）。
 
+    詳細ページで版を比べられるよう、その作品の日本語の出版版の一覧も editions に入れて返す。
+
     Args:
         book_id: 本の id。
 
     Returns:
-        本の情報の辞書。
+        本の情報の辞書。editions は出版版の辞書のリスト（版が無い作品は空のリスト）。
 
     Raises:
         HTTPException: 該当する本がないとき（404）。
@@ -60,6 +63,6 @@ def book(book_id: str):
     found = get_book(book_id)
     if found is None:
         raise HTTPException(status_code=404, detail="book not found")
-    return found
+    return {**found, "editions": get_editions_for_work(book_id)}
 
 handler = Mangum(app)
