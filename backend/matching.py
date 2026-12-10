@@ -1,6 +1,7 @@
 # ユーザーの入力した単語に対してDBに登録されている本それぞれの単語とマッチさせる機能 (DynamoDB対応)
 
 import os
+import re
 import boto3
 from author_matching import mentions_author
 
@@ -81,6 +82,50 @@ def expand_input(user_input: str) -> str:
                 expanded += " " + canonical
     return expanded
 
+# 検索文を語に分ける区切り（空白・句読点など）
+INPUT_WORD_SEPARATORS = re.compile(r"[\s、。,，・!?！？「」『』()（）]+")
+
+# 1文字でも語として扱う文字（漢字）。「罪」「愛」のような1字の言葉で探せるようにする
+SINGLE_CHAR_WORD = re.compile(r"[\u4e00-\u9fff々]")
+
+
+def input_words(user_input: str) -> list[str]:
+    """検索文を、キーワードの一部として探す語に分ける。
+
+    空白や句読点で区切り、2文字以上の語と1字の漢字だけを残す。
+    「と」「の」のような1字のかなは、多くのキーワードに含まれて誤って当たるので使わない。
+    区切りの無い長い文（「孤独で生きる意味がない」）は1語のまま残る。
+
+    Args:
+        user_input: 利用者が入力した検索文（類語で広げる前のもの）。
+
+    Returns:
+        小文字にした語のリスト。
+    """
+    words = [w.lower() for w in INPUT_WORD_SEPARATORS.split(user_input) if w]
+    return [w for w in words if len(w) >= 2 or SINGLE_CHAR_WORD.fullmatch(w)]
+
+
+def keyword_matches(keyword: str, expanded_lower: str, words: list[str]) -> bool:
+    """本のキーワード1つが、検索文に当たるかを判定する。
+
+    次のどちらかなら当たりとする（#16）。
+    - キーワードが、類語で広げた検索文に含まれる（「孤独で眠れない」と「孤独」）。
+    - 検索文の語が、キーワードに含まれる（「罪」と「罪悪感」「贖罪」）。
+      これが無いと、入力がキーワードより短いときに当たらない。
+
+    Args:
+        keyword: 本のキーワード。
+        expanded_lower: 類語で広げて小文字にした検索文。
+        words: input_words で分けた検索文の語。
+
+    Returns:
+        当たれば True。
+    """
+    kw = keyword.lower()
+    return kw in expanded_lower or any(w in kw for w in words)
+
+
 def get_dynamodb_table():
     dynamodb = boto3.resource("dynamodb", region_name=AWS_REGION)
     return dynamodb.Table(TABLE_NAME)
@@ -121,7 +166,8 @@ def first_published_year_of(item: dict) -> int | None:
 def match_books(user_input: str):
     """入力文に含まれるキーワードの数と著者名で、DB の全ての本に点数を付けて並べる。
 
-    入力文を類語で広げたうえで、本ごとに「本のキーワードが入力文に含まれる数」を点数とする。
+    入力文を類語で広げたうえで、本ごとに「入力文に当たったキーワードの数」を点数とする。
+    当たりの判定は keyword_matches のとおりで、入力の語がキーワードの一部でも当たる（「罪」と「罪悪感」）。
     入力文に著者名が書かれている本（著者名の一致）は、点数にかかわらず先頭にまとめ、
     その中を点数の高い順に並べる（REQUIREMENTS.md「著者名での検索」）。
     著者名は類語で広げる前の入力文と比べる。
@@ -146,14 +192,12 @@ def match_books(user_input: str):
         items.extend(response.get("Items", []))
 
     expanded_lower = expanded.lower()
+    words = input_words(user_input)
 
     results = []
     for item in items:
         keywords = item.get("ideology_keywords", [])
-        score = 0
-        for kw in keywords:
-            if kw.lower() in expanded_lower:
-                score += 1
+        score = sum(1 for kw in keywords if keyword_matches(kw, expanded_lower, words))
 
         genre_name = item.get("genre_name", "")
         genre_color = genre_color_of(item)
