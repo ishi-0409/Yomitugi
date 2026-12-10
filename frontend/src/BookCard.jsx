@@ -1,8 +1,10 @@
 import { Link } from 'react-router'
 import BookCover from './BookCover'
+import { formatFirstPublishedYear } from './firstPublishedYear'
 
 /**
- * 検索結果の本1冊を、表紙・ジャンル・マッチ度・キーワード・操作ボタン付きのカードで表示する。
+ * 検索結果の本1冊を、表紙・ジャンル・初出年・キーワード・操作ボタン付きのカードで表示する。
+ * 関連度は並び順で示すので、カードごとには出さない（REQUIREMENTS.md）。
  * 表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
  * Google ブックスのページがある本には、そこへの外部リンクも添える。
  * 「似た本を見る」の結果では、元の本と共通のキーワードのタグの色を変え、どこが似ているのかを示す（#11）。
@@ -13,9 +15,8 @@ import BookCover from './BookCover'
  * @param {string} [props.similarQuery] 似た本の表示中なら、検索に使った元の本のキーワードの文。普通の検索では空文字
  */
 function BookCard({ book, onSimilar, similarQuery = '' }) {
-  
-  const maxScore = 5
-  const score = book.score
+  // 初出年の表示（「1866年」など。分からなければ空文字で、何も出さない）
+  const yearLabel = formatFirstPublishedYear(book.first_published_year)
   // 元の本と共通のキーワード（似た本の表示中だけ）
   const sharedSet = new Set(similarQuery ? findSharedKeywords(book.ideology_keywords, similarQuery) : [])
 
@@ -44,13 +45,8 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
             </span>
           )}
           
-          {/*マッチ度*/}
-          <div className="score-dots">
-            <span>マッチ度</span>
-            {Array.from({ length: maxScore }, (_, i) => (
-              <span key={i} className={`dot ${i < score ? 'filled' : ''}`} />
-            ))}
-          </div>
+          {/* 初出年 */}
+          {yearLabel && <span className="first-published-year">{yearLabel}</span>}
         </div>
 
         <h2>{book.title}</h2>

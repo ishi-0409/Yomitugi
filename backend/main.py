@@ -20,6 +20,7 @@ def match(input: str):
 
     キーワードが1つも一致しなかった本（点数0）は返さない。
     本の詳細ページへ移れるよう、各本の id も含める。
+    画面で初出年順に並べ替えられるよう、初出年（無ければ null）も含める。
 
     Args:
         input: 利用者が入力した検索文。
@@ -40,6 +41,7 @@ def match(input: str):
             "genre_color":       row[6],
             "score":             row[7],
             "preview_url":       row[8],
+            "first_published_year": row[10],
         }
         for row in results
         if row[7] > 0

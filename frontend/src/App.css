@@ -304,20 +304,9 @@ button:hover {
   letter-spacing: 0.03em;
 }
 
-.score-dots {
-  display: flex;
-  gap: 4px;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #ddd;
-}
-
-.dot.filled {
-  background: #4A90E2;
+.first-published-year {
+  font-size: 0.8rem;
+  color: #666;
 }
 
 .book-info h2 {
@@ -765,4 +754,32 @@ button:hover {
   margin-top: 0.35rem;
   margin-left: 0;
   font-size: 0.8rem;
+}
+
+/* 検索結果の並び順を選ぶ欄 */
+.sort-select {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.sort-select select {
+  flex: none;
+  width: auto;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.85rem;
+}
+
+/* 詳細ページの初出年 */
+.book-detail-year {
+  font-size: 0.85rem;
+  color: #666;
+  margin: -0.3rem 0 0.75rem;
 }
