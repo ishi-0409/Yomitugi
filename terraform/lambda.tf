@@ -62,8 +62,7 @@ resource "aws_iam_role_policy" "lambda_dynamodb" {
         Resource = [
           aws_dynamodb_table.books.arn,
           aws_dynamodb_table.editions.arn,
-          "${aws_dynamodb_table.editions.arn}/index/*",
-          aws_dynamodb_table.requests.arn
+          "${aws_dynamodb_table.editions.arn}/index/*"
         ]
       }
     ]
@@ -83,7 +82,6 @@ resource "aws_lambda_function" "api" {
     variables = {
       TABLE_NAME          = aws_dynamodb_table.books.name
       EDITIONS_TABLE_NAME = aws_dynamodb_table.editions.name
-      REQUESTS_TABLE_NAME = aws_dynamodb_table.requests.name
     }
   }
 
