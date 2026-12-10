@@ -2,6 +2,7 @@
 
 import os
 import boto3
+from author_matching import mentions_author
 
 TABLE_NAME = os.getenv("TABLE_NAME", "library-books")
 AWS_REGION = os.getenv("AWS_REGION", "ap-northeast-1")
@@ -118,17 +119,21 @@ def first_published_year_of(item: dict) -> int | None:
 
 # データベースにある本とマッチングさせる機能 (DynamoDB)
 def match_books(user_input: str):
-    """入力文に含まれるキーワードの数で、DB の全ての本に点数を付けて並べる。
+    """入力文に含まれるキーワードの数と著者名で、DB の全ての本に点数を付けて並べる。
 
     入力文を類語で広げたうえで、本ごとに「本のキーワードが入力文に含まれる数」を点数とする。
-    点数が0の本も含めて返すので、絞り込みは呼び出し側で行う。
+    入力文に著者名が書かれている本（著者名の一致）は、点数にかかわらず先頭にまとめ、
+    その中を点数の高い順に並べる（REQUIREMENTS.md「著者名での検索」）。
+    著者名は類語で広げる前の入力文と比べる。
+    点数が0で著者名も一致しない本も含めて返すので、絞り込みは呼び出し側で行う。
 
     Args:
         user_input: 利用者が入力した検索文。
 
     Returns:
-        本ごとのタプルのリスト（点数の高い順）。並びは
-        (書名, 著者, キーワード, 表紙URL, 紹介文, ジャンル名, ジャンル色, 点数, Google BooksのURL, id, 初出年)。
+        本ごとのタプルのリスト（著者名の一致を先に、その中は点数の高い順）。並びは
+        (書名, 著者, キーワード, 表紙URL, 紹介文, ジャンル名, ジャンル色, 点数, Google BooksのURL, id, 初出年,
+        著者名の一致)。
     """
     expanded = expand_input(user_input)
     table = get_dynamodb_table()
@@ -165,9 +170,11 @@ def match_books(user_input: str):
             item.get("preview_url", ""),
             item.get("id", ""),
             first_published_year_of(item),
+            mentions_author(user_input, item.get("author", "")),
         ))
 
-    results.sort(key=lambda x: x[7], reverse=True)
+    # sort は同じ値の順番を保つので、著者名の一致と点数が同じ本は DB から読んだ順のまま
+    results.sort(key=lambda x: (x[11], x[7]), reverse=True)
     return results
 
 if __name__ == "__main__":
