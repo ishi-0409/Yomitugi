@@ -287,6 +287,7 @@ erDiagram
 - `shared_theme`、`contrast`、`historical_context` は双方向関係とし、同じ2作品・同じ種別の関係を1件だけ保存する。
 - 作品から同じ作品への自己関係を禁止する。
 - 同一ISBNの出版版を重複登録できない。
+- 上下巻など複数冊に分かれた出版版は、1冊ごとではなく1件の出版版として登録し、`EDITION.isbn` には第1巻（上巻）のISBNを入れる。表紙も第1巻のものを使う。
 - `EDITION.page_count` は不明な場合を除き0より大きい整数とする。
 - `translation_characteristics` と `reading_guidance` は難易度を数値評価せず、版ごとの特徴と読み進め方を具体的に記述する。
 - `rationale`、`common_points`、`differences` は公開関係の必須項目とする。
