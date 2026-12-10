@@ -783,3 +783,15 @@ button:hover {
   color: #666;
   margin: -0.3rem 0 0.75rem;
 }
+
+/* 詳細ページの著者名（押すとその著者の作品を検索する） */
+.author-link {
+  color: #2563eb;
+  text-decoration: underline;
+  text-decoration-color: #93c5fd;
+  text-underline-offset: 2px;
+}
+
+.author-link:hover {
+  text-decoration-color: currentColor;
+}
