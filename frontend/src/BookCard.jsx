@@ -103,16 +103,22 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
 }
 
 /**
- * 本のキーワードのうち、元の本のキーワードの文に含まれるものを、本での並び順のまま返す。
- * API の点数（本のキーワードが検索文に含まれる数）と同じ考え方で数えるので、
- * 「孤独」と「孤独感」のような部分一致も共通として扱う。類語による一致は含めない。
+ * 本のキーワードのうち、元の本のキーワードと共通のものを、本での並び順のまま返す。
+ * API のキーワードの当たり（backend/matching.py の keyword_matches）と同じきまりで判定する。
+ * キーワードが元の文に含まれるとき（「孤独」と「孤独感」の文）も、元の語がキーワードに含まれるとき
+ * （元の「孤独」と本の「孤独感」）も共通として扱う。類語による一致は含めない。
  * @param {string[]} keywords 結果の本のキーワード
  * @param {string} sourceQuery 元の本のキーワードを空白でつないだ文
  * @returns {string[]} 共通のキーワード（無ければ空の配列）
  */
 function findSharedKeywords(keywords, sourceQuery) {
   const source = sourceQuery.toLowerCase()
-  return (keywords ?? []).filter((keyword) => keyword && source.includes(keyword.toLowerCase()))
+  const sourceWords = source.split(/\s+/).filter((word) => word)
+  return (keywords ?? []).filter((keyword) => {
+    if (!keyword) return false
+    const kw = keyword.toLowerCase()
+    return source.includes(kw) || sourceWords.some((word) => kw.includes(word))
+  })
 }
 
 export default BookCard
