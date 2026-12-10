@@ -63,7 +63,7 @@ jobs:
         run: |
           mkdir -p backend/build
           pip install -r backend/requirements.txt -t backend/build
-          cp backend/main.py backend/matching.py backend/book_lookup.py backend/build/
+          cp backend/main.py backend/matching.py backend/book_lookup.py backend/edition_lookup.py backend/build/
           cd backend/build
           zip -r ../../lambda.zip .
           cd ../..
