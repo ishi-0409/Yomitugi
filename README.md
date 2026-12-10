@@ -4,7 +4,9 @@
 
 **サイト**：<https://d14a6msww7i0ux.cloudfront.net>
 
-![検索画面（以前の版）](docs/photo.png)
+| 検索結果 | 本の詳細ページ |
+|---|---|
+| ![「愛について」で検索した結果。『復活』『日はまた昇る』などのカードが並ぶ](docs/screenshot-search.png) | ![『復活』の詳細ページ。紹介文の全文と、つながる本のカードが出ている](docs/screenshot-detail.png) |
 
 > [!IMPORTANT]
 > 今動いているのは、**キーワードの一致で探す版**です。目標は、文章の意味で探すベクトル検索と、作品同士の関係グラフを使う版で、まだ作っていません。目標の仕様は [REQUIREMENTS.md](REQUIREMENTS.md) にあります。
@@ -153,7 +155,7 @@ library/
 ├── backend/           # API（main.py）、検索、本・版の CSV と取り込みツール
 ├── frontend/          # 画面（React / Vite）
 ├── terraform/         # AWS の設定
-├── docs/              # 本・つながり・版を選んだときの下書き、README の画像
+├── docs/              # 本・つながり・版を選んだときの下書き、README の画面写真
 └── .github/workflows/ # デプロイの手順
 ```
 
