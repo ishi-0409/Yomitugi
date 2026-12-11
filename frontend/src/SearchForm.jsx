@@ -14,7 +14,7 @@ const EXAMPLES = [
  * 悩みやテーマを入力して検索を実行する検索窓。
  * 入力値とエラー文言は親が持つ（URL の検索語に合わせて親が書き換えるため）。
  * 空欄で送信されたら入力欄を揺らし、文字数超過なら入力欄の下にエラーを表示する。
- * 検索ボタンは「検索」の文字ではなく虫めがねのアイコンにし、読み上げ用の名前で「検索」と伝える。
+ * 検索ボタンは「検索」の文字ではなく虫めがねのアイコンにし、塗りの四角いボタンにはせず入力欄の右端に置く（読み上げ用の名前で「検索」と伝える）。
  * @param {object} props
  * @param {(text: string) => void} props.onSearch 検索を実行する関数（前後の空白を除いた文を渡す）
  * @param {string} props.value 現在の入力文
@@ -87,7 +87,7 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
   return (
     <div className="search-wrapper">
       <form onSubmit={handleSubmit}>
-        {/* ×ボタンを入力欄の右端に重ねるための囲み */}
+        {/* ×ボタンと検索ボタン（虫めがね）を入力欄の右端に重ねるための囲み */}
         <div className="search-field">
           <input
             ref={inputRef}
@@ -111,10 +111,10 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
               ×
             </button>
           )}
+          <button type="submit" className="search-submit" aria-label="検索" title="検索">
+            <SearchIcon />
+          </button>
         </div>
-        <button type="submit" className="search-submit" aria-label="検索" title="検索">
-          <SearchIcon />
-        </button>
       </form>
       {error && (
         <p id="search-error" className="input-error" role="alert">
