@@ -30,9 +30,10 @@
   --accent: #4a90e2;
   --accent-hover: #357abd;
   --on-accent: #ffffff;
-  /* 検索ボタンなど塗りのボタンの色。青ではなく、白い紙に黒い文字の本のような墨色にする */
-  --primary: #2b2b2b;
-  --primary-hover: #4a4a4a;
+  /* 検索ボタンなど塗りのボタンの色。青ではなく、白い紙に黒い文字の本のような墨色にする。
+     タイトルと並んだときに色がずれて見えないよう、見出しの文字（--text-strong）と同じ色にする */
+  --primary: #1a1a1a;
+  --primary-hover: #3a3a3a;
   --on-primary: #ffffff;
   --green: #16a34a;
   --green-strong: #15803d;
@@ -80,8 +81,8 @@
   --accent-hover: #4a90e2;
   --on-accent: #ffffff;
   /* ダークモードでは反対に、明るい灰色で塗って暗い文字をのせる */
-  --primary: #ececec;
-  --primary-hover: #ffffff;
+  --primary: #f5f5f5;
+  --primary-hover: #d9d9d9;
   --on-primary: #0b0b0c;
   --green: #4ade80;
   --green-strong: #4ade80;
