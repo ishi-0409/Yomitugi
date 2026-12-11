@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 
 // 削除依頼・問い合わせを受け付ける場所（公開リポジトリの GitHub Issues）
-const CONTACT_URL = 'https://github.com/ishi-0409/library/issues'
+const CONTACT_URL = 'https://github.com/ishi-0409/Yomitugi/issues'
 
 /**
  * どのページにも出すフッター。
