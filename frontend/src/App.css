@@ -920,6 +920,30 @@ button:hover {
   color: var(--text-sub);
 }
 
+/* 検索結果のカードに出す代表の版の1行（「定番」のラベル・出版社など・「他の版 N件」） */
+.representative-edition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0.25rem 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+}
+
+.representative-edition .edition-standard-label {
+  margin-bottom: 0;
+}
+
+.other-editions-link {
+  color: var(--text-sub);
+  text-decoration: underline;
+}
+
+.other-editions-link:hover {
+  color: var(--accent);
+}
+
 .edition-volumes {
   margin-left: 0.5em;
   font-weight: 400;
