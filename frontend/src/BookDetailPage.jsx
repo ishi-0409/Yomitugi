@@ -135,7 +135,7 @@ function BookDetailPage() {
                 <p className="relations-lead">
                   この本とつながる本を、つながる理由を添えて紹介しています。「次に読む」は、続けて読むのにおすすめの組み合わせです。どちらを先に読むかは、各カードに書いています。
                 </p>
-                <RelationCardList relations={relations} />
+                <RelationCardList relations={relations} currentTitle={book.title} />
               </>
             ) : (
               <p className="no-relations">

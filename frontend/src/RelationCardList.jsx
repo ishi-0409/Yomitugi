@@ -21,21 +21,20 @@ const WORK_TYPE_LABELS = {
 /**
  * 向きのある関係（影響・次に読む）について、どちらからどちらへの関係かを文で表す。
  * 色や矢印だけに頼らず、向きを文章でも伝えるために使う。
+ * カードの見出しはつながる先の本なので、「この本」と書くとどちらの本か分かりにくい。そのため両方とも書名で書く。
  * @param {string} relationType 関係の種別
- * @param {'outgoing' | 'incoming'} direction この本が関係の起点なら outgoing
+ * @param {'outgoing' | 'incoming'} direction 開いているページの本が関係の起点なら outgoing
+ * @param {string} currentTitle 開いているページの本の書名
  * @param {string} otherTitle つながる先の本の書名
  * @returns {string} 向きを説明する文。向きのない関係なら空文字
  */
-function describeDirection(relationType, direction, otherTitle) {
+function describeDirection(relationType, direction, currentTitle, otherTitle) {
+  const [from, to] = direction === 'outgoing' ? [currentTitle, otherTitle] : [otherTitle, currentTitle]
   if (relationType === 'next_read') {
-    return direction === 'outgoing'
-      ? `この本を読んだら、次に『${otherTitle}』`
-      : `『${otherTitle}』を読んだら、次にこの本`
+    return `『${from}』を読んだら、次に『${to}』`
   }
   if (relationType === 'influence') {
-    return direction === 'outgoing'
-      ? `この本が『${otherTitle}』に影響を与えた`
-      : `『${otherTitle}』がこの本に影響を与えた`
+    return `『${from}』が『${to}』に影響を与えた`
   }
   return ''
 }
@@ -45,14 +44,16 @@ function describeDirection(relationType, direction, otherTitle) {
  * 各カードには関係の種別・向き・根拠・共通点・相違点を出し、書名からつながる先の本の詳細ページへ移れる。
  * @param {object} props
  * @param {ReturnType<typeof import('./workRelationLookup').getRelationsForWork>} props.relations 表示するつながり
+ * @param {string} props.currentTitle 開いているページの本の書名（向きの文で使う）
  */
-function RelationCardList({ relations }) {
+function RelationCardList({ relations, currentTitle }) {
   return (
     <ul className="relation-list">
       {relations.map((relation) => {
         const directionText = describeDirection(
           relation.relationType,
           relation.direction,
+          currentTitle,
           relation.otherWork.title,
         )
         return (
