@@ -3,6 +3,7 @@
 # CSV の値を正とする項目
 CSV_FIELDS = [
     "work_id", "isbn", "japanese_title", "publisher", "translator", "publication_year",
+    "volume_count",
 ]
 
 # CSV には無く、ISBN から外部の API で補う項目（表紙・Google ブックスのページ・表紙の取得元）

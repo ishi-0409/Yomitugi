@@ -899,6 +899,12 @@ button:hover {
   color: var(--text-strong);
 }
 
+.edition-volumes {
+  margin-left: 0.5em;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
 .edition-publisher {
   display: block;
   margin-top: 0.15rem;
