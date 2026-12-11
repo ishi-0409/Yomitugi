@@ -19,6 +19,8 @@ import './App.css'
  * 本の情報（作品の初出年を含む）、日本語の版の比較表（版が登録されている作品だけ。最初は閉じておく）、その本とつながる本のカード一覧（理由を添えて選んだ本であることの一言説明付き）を表示し、
  * つながる先の本の詳細ページへ移れるようにする。
  * 著者名を押すと、その著者名での検索結果へ移り、同じ著者のほかの作品を探せる。
+ * 上部の表紙と「Google ブックスで見る」は、検索結果のカードと同じ代表の版（定番の版、無ければ最初の版）のものにする。
+ * 一覧と詳細で表紙が変わると別の本に見えるため。代表の版に表紙が無ければ、別の版の表紙で代用せず仮の表紙を出す。
  * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
  * ページ上部の「戻る」は、「よみつぎについて」と同じ見た目・動きにするため共通部品（BackLink）を使う。
  */
@@ -30,6 +32,10 @@ function BookDetailPage() {
   const yearLabel = formatFirstPublishedYear(book?.first_published_year)
   // 著者名での検索結果の URL（著者欄が空なら空文字で、リンクにしない）
   const authorUrl = authorSearchUrl(book?.author)
+  // 代表の版。API は定番の版を先頭にして版を返すので、先頭の版が検索結果のカードと同じ版になる（版の無い作品は undefined）
+  const edition = book?.editions?.[0]
+  const coverUrl = edition ? edition.cover_image_url : book?.cover_image_url
+  const previewUrl = edition ? edition.preview_url : book?.preview_url
 
   // つながる先の本へ移ったとき、前の本のスクロール位置のままにならないよう先頭へ戻す
   useEffect(() => {
@@ -64,7 +70,7 @@ function BookDetailPage() {
             <BookCover
               title={book.title}
               author={book.author}
-              coverUrl={book.cover_image_url}
+              coverUrl={coverUrl}
               accentColor={book.genre_color}
             />
             <div className="book-detail-info">
@@ -99,9 +105,9 @@ function BookDetailPage() {
                   <span key={keyword} className="tag">{keyword}</span>
                 ))}
               </div>
-              {book.preview_url && (
+              {previewUrl && (
                 <a
-                  href={book.preview_url}
+                  href={previewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="external-link"
