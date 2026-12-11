@@ -1,4 +1,9 @@
+import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router'
 import EditionComparisonTable from './EditionComparisonTable'
+
+// 検索結果の「他の版 N件」から移ってきたときに付いている、この欄を指す URL の # の部分
+const EDITIONS_HASH = '#editions'
 
 // 閉じているときの見出しに並べる出版社の数（これを超えたら「ほか」を付ける）
 const MAX_PUBLISHERS_IN_SUMMARY = 3
@@ -20,15 +25,25 @@ function summarizePublishers(editions) {
  * 本の詳細ページの「日本語の版」の欄。最初は閉じておき、見出しを押すと版の比較表が開く。
  * 版を選び分けたい人だけが開けばよいので、閉じておいて「この本とつながる本」を上に見せる。
  * 閉じていても、見出しで件数と出版社名は分かるようにしている。
+ * 検索結果の「他の版 N件」から移ってきたとき（URL の末尾が #editions）は、開いた状態でこの欄まで送る。
  * @param {object} props
  * @param {Array<object>} props.editions 出版版の一覧（1件以上。API の editions をそのまま渡す）
  */
 function EditionsSection({ editions }) {
   const publishers = summarizePublishers(editions)
+  const detailsRef = useRef(null)
+  const { hash } = useLocation()
+
+  // 「他の版 N件」から来たら、版を比べに来た人なので、開いてこの欄を見せる
+  useEffect(() => {
+    if (hash !== EDITIONS_HASH || !detailsRef.current) return
+    detailsRef.current.open = true
+    detailsRef.current.scrollIntoView({ block: 'start' })
+  }, [hash])
 
   return (
-    <section className="editions-section">
-      <details className="editions-details">
+    <section className="editions-section" id="editions">
+      <details className="editions-details" ref={detailsRef}>
         <summary>
           <h2>
             日本語の版（{editions.length}件）

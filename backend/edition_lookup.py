@@ -1,4 +1,5 @@
-# 作品 id から、その作品の日本語の出版版を DynamoDB の版の表から取り出す機能（本の詳細ページの版の比較表用）
+# 日本語の出版版を DynamoDB の版の表から取り出し、API で返す形に整える機能
+# （本の詳細ページの版の比較表と、検索結果の一覧に出す代表の版で使う）
 
 import os
 import boto3
@@ -78,3 +79,39 @@ def get_editions_for_work(work_id: str) -> list[dict]:
         print(f"出版版の取得に失敗しました（{work_id}）: {e}")
         return []
     return [to_public_edition(item) for item in sorted(items, key=edition_sort_key)]
+
+
+def get_representative_editions() -> dict[str, dict]:
+    """
+    検索結果の一覧に出すため、作品ごとの代表の版と版の数を、版の表を1回読むだけでまとめて返す。
+
+    代表の版は edition_sort_key で並べた先頭の版で、定番の版があればそれ、無ければ
+    editions.csv で最初に書いた版になる。検索のたびに作品ごとに問い合わせると遅くなるので、
+    表全体を1回で読む（版は作品より少なく、全部読んでも軽い）。
+
+    Returns:
+        作品 id → {"edition": 代表の版（API で返す形）, "count": その作品の版の数} の辞書。
+        版の無い作品は含まない。DB の読み取りに失敗したときは、検索結果は出せるよう
+        例外にせず空の辞書を返す（そのときは一覧に作品の表紙を出す）。
+    """
+    try:
+        table = get_editions_table()
+        items, kwargs = [], {}
+        while True:
+            res = table.scan(**kwargs)
+            items.extend(res.get("Items", []))
+            if "LastEvaluatedKey" not in res:
+                break
+            kwargs["ExclusiveStartKey"] = res["LastEvaluatedKey"]
+    except Exception as e:  # 版の表が読めなくても、検索結果は表示させたい
+        print(f"代表の版の取得に失敗しました: {e}")
+        return {}
+
+    by_work: dict[str, list[dict]] = {}
+    for item in items:
+        by_work.setdefault(item.get("work_id", ""), []).append(item)
+    return {
+        work_id: {"edition": to_public_edition(min(work_items, key=edition_sort_key)), "count": len(work_items)}
+        for work_id, work_items in by_work.items()
+        if work_id
+    }

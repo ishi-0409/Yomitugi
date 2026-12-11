@@ -2,12 +2,15 @@ import { Link } from 'react-router'
 import BookCover from './BookCover'
 import { formatFirstPublishedYear } from './firstPublishedYear'
 import ExternalLinkIcon from './ExternalLinkIcon'
+import RepresentativeEdition from './RepresentativeEdition'
 
 /**
  * 検索結果の本1冊を、表紙・ジャンル・初出年・キーワード・操作ボタン付きのカードで表示する。
  * 関連度は並び順で示すので、カードごとには出さない（REQUIREMENTS.md）。
- * 表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
- * Google ブックスのページがある本には、そこへの外部リンクも添える。
+ * 出版版が登録されている作品では、代表の版（定番の版）の表紙・出版社・訳者を出し、「他の版 N件」を添える。
+ * 代表の版に表紙が無いときは、書いてある出版社と食い違わないよう、作品の表紙で代用せず仮の表紙を出す。
+ * 出版版の無い作品では、これまでどおり作品の表紙を出す。表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
+ * Google ブックスのページがある本には、そこへの外部リンクも添える（代表の版を出すときは、その版のページ）。
  * 「同じキーワードの本を探す」の結果では、元の本と共通のキーワードのタグの色を変え、どこが似ているのかを示す（#11）。
  * どの本に似た本かは結果の上の見出しで分かるので、カードには共通のタグの色だけを出す。
  * @param {object} props
@@ -20,6 +23,10 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
   const yearLabel = formatFirstPublishedYear(book.first_published_year)
   // 元の本と共通のキーワード（似た本の表示中だけ）
   const sharedSet = new Set(similarQuery ? findSharedKeywords(book.ideology_keywords, similarQuery) : [])
+  // 代表の版（出版版の無い作品では null）。表紙と Google ブックスのページは、出している版のものにそろえる
+  const edition = book.representative_edition
+  const coverUrl = edition ? edition.cover_image_url : book.cover_image_url
+  const previewUrl = edition ? edition.preview_url : book.preview_url
 
   return (
     <div className="book-card">
@@ -28,7 +35,7 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
       <BookCover
         title={book.title}
         author={book.author}
-        coverUrl={book.cover_image_url}
+        coverUrl={coverUrl}
         accentColor={book.genre_color}
       />
 
@@ -52,6 +59,11 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
 
         <h2>{book.title}</h2>
         <p className="author">{book.author}</p>
+
+        {/* 代表の版と、ほかの版の数 */}
+        {edition && (
+          <RepresentativeEdition bookId={book.id} edition={edition} editionCount={book.edition_count} />
+        )}
 
         {/* 著者メッセージ */}
         {book.author_message && (
@@ -87,9 +99,9 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
 
           {/* Google Books API の利用条件で、表示する本ごとに Google ブックスのページへのリンクが求められるため。
               主な操作より目立たないよう、ボタンではなく文字のリンクで右端に置く */}
-          {book.preview_url && (
+          {previewUrl && (
             <a
-              href={book.preview_url}
+              href={previewUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="google-books-link"
