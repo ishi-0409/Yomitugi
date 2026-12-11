@@ -10,6 +10,7 @@ import { useBook } from './useBook'
 import { getRelationsForWork } from './workRelationLookup'
 import { formatFirstPublishedYear } from './firstPublishedYear'
 import { authorSearchQuery, authorSearchUrl } from './authorSearch'
+import ExternalLinkIcon from './ExternalLinkIcon'
 import './App.css'
 
 /**
@@ -115,7 +116,7 @@ function BookDetailPage() {
                   rel="noopener noreferrer"
                   className="external-link"
                 >
-                  Google ブックスで見る ↗
+                  Google ブックスで見る<ExternalLinkIcon />
                 </a>
               )}
               <GoogleBooksAttribution />

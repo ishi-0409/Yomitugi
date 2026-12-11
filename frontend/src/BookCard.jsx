@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import BookCover from './BookCover'
 import { formatFirstPublishedYear } from './firstPublishedYear'
+import ExternalLinkIcon from './ExternalLinkIcon'
 
 /**
  * 検索結果の本1冊を、表紙・ジャンル・初出年・キーワード・操作ボタン付きのカードで表示する。
@@ -93,7 +94,7 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
               rel="noopener noreferrer"
               className="google-books-link"
             >
-              Google ブックスで見る ↗
+              Google ブックスで見る<ExternalLinkIcon />
             </a>
           )}
         </div>

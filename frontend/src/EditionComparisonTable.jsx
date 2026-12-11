@@ -1,3 +1,5 @@
+import ExternalLinkIcon from './ExternalLinkIcon'
+
 /**
  * 同じ作品の日本語の出版版を、表紙・書名と出版社・訳者・刊行年の表で並べて比べられるようにする。
  * 詳しい人が訳者や出版社で版を選び分けられるよう、一覧ではなく詳細ページで全部の版を見せる。
@@ -54,7 +56,7 @@ function EditionComparisonTable({ editions }) {
                     rel="noopener noreferrer"
                     className="google-books-link"
                   >
-                    Google ブックスで見る ↗
+                    Google ブックスで見る<ExternalLinkIcon />
                   </a>
                 )}
               </th>
