@@ -126,12 +126,14 @@ button:hover {
   margin-bottom: 0.75rem;
 }
 
-/* 検索ボタン：少し太くして押せる所だと分かるようにし、
-   狭い画面でも「検索」が2行に折れて入力欄より縦に伸びないよう、折り返さず縮めない */
-.search-wrapper form > button[type="submit"] {
-  font-weight: 600;
-  white-space: nowrap;
+/* 検索ボタン：虫めがねのアイコンだけの、入力欄と同じ高さの正方形にする。狭い画面でも縮めない */
+.search-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  width: 3.25rem;
+  padding: 0;
 }
 
 /* 入力欄と、その右端に重ねる×ボタンの囲み */
