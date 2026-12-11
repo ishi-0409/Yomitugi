@@ -701,12 +701,8 @@ button:hover {
   text-decoration: underline;
 }
 
-/* 「よみつぎについて」のページ。飾りは付けず、文章を1枚の白い紙のような面にまとめて読みやすくする */
+/* 「よみつぎについて」のページ。カードなどの面にはのせず、ページの背景の上にそのまま文章を出す */
 .about {
-  padding: 2rem 2.25rem 2.25rem;
-  background: var(--surface);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
   text-align: left;
   color: var(--text-body);
 }
@@ -767,13 +763,6 @@ button:hover {
   font-size: 0.8rem;
   line-height: 1.8;
   color: var(--text-muted);
-}
-
-/* 狭い画面では、紙の余白を詰めて文字の幅を確保する */
-@media (max-width: 560px) {
-  .about {
-    padding: 1.5rem 1.25rem;
-  }
 }
 
 /* 検索結果のカードの、Google ブックスへの外部リンク（ボタンより控えめに右端へ。狭い画面では次の行へ回る） */
