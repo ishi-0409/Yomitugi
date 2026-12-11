@@ -6,6 +6,7 @@ import ExternalLinkIcon from './ExternalLinkIcon'
  * 訳者がどの版にも無い作品（日本語で書かれた作品など）では、訳者の列を出さない。
  * Google ブックスのページがある版には、Google Books API の利用条件どおり、そこへのリンクを添える。
  * 上下巻など2冊以上に分かれた版は、書名に「全N巻」を添え、読み始める前に長さの見当が付くようにする。
+ * 編集者が「定番」に選んだ版には、ラベルと選んだ根拠を添え、どの版を選べばよいか迷う人の目安にする。
  * @param {object} props
  * @param {Array<{
  *   id: string,
@@ -14,9 +15,11 @@ import ExternalLinkIcon from './ExternalLinkIcon'
  *   translator: string,
  *   publication_year: number | null,
  *   volume_count: number,
+ *   is_standard: boolean,
+ *   standard_reason: string,
  *   cover_image_url: string,
  *   preview_url: string,
- * }>} props.editions 並べる出版版（API の editions。並び順はそのまま使う）
+ * }>} props.editions 並べる出版版（API の editions。定番の版が先頭に来ている。並び順はそのまま使う）
  */
 function EditionComparisonTable({ editions }) {
   // 訳者の列を出すか（1つでも訳者の分かる版があれば出す）
@@ -49,6 +52,7 @@ function EditionComparisonTable({ editions }) {
                 )}
               </td>
               <th scope="row">
+                {edition.is_standard && <span className="edition-standard-label">定番</span>}
                 <span className="edition-title">
                   {edition.japanese_title}
                   {edition.volume_count > 1 && (
@@ -56,6 +60,9 @@ function EditionComparisonTable({ editions }) {
                   )}
                 </span>
                 <span className="edition-publisher">{edition.publisher}</span>
+                {edition.is_standard && edition.standard_reason && (
+                  <span className="edition-standard-reason">{edition.standard_reason}</span>
+                )}
                 {edition.preview_url && (
                   <a
                     href={edition.preview_url}
