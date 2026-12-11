@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { getQueryLengthError } from './searchQuery'
+import SearchIcon from './SearchIcon'
 
 // 例文チップ。悩みではなく興味のあるテーマの言い方にし、押したときに本が数冊以上出るものを選ぶ（REQUIREMENTS.md）。
 // 生き死にの言葉は「重くて身構える」「病んでいる人向けに見える」と言われたため使わない
@@ -13,6 +14,7 @@ const EXAMPLES = [
  * 悩みやテーマを入力して検索を実行する検索窓。
  * 入力値とエラー文言は親が持つ（URL の検索語に合わせて親が書き換えるため）。
  * 空欄で送信されたら入力欄を揺らし、文字数超過なら入力欄の下にエラーを表示する。
+ * 検索ボタンは「検索」の文字ではなく虫めがねのアイコンにし、読み上げ用の名前で「検索」と伝える。
  * @param {object} props
  * @param {(text: string) => void} props.onSearch 検索を実行する関数（前後の空白を除いた文を渡す）
  * @param {string} props.value 現在の入力文
@@ -110,7 +112,9 @@ function SearchForm({ onSearch, value, onChange, error, onErrorChange }) {
             </button>
           )}
         </div>
-        <button type="submit">検索</button>
+        <button type="submit" className="search-submit" aria-label="検索" title="検索">
+          <SearchIcon />
+        </button>
       </form>
       {error && (
         <p id="search-error" className="input-error" role="alert">
