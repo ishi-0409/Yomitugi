@@ -899,6 +899,8 @@ button:hover {
   color: var(--text-strong);
 }
 
+/* 「定番」のラベル。押せるものに使う青や、分類を表す塗りのラベル（ジャンル）と見分けが付くよう、
+   関係の種類のラベルと同じ枠線だけの形にし、色は本文と同じ墨色にする */
 .edition-standard-label {
   display: inline-block;
   margin-bottom: 0.25rem;
@@ -906,8 +908,8 @@ button:hover {
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: bold;
-  color: var(--on-accent);
-  background: var(--accent);
+  color: var(--text-strong);
+  border: 1px solid currentColor;
 }
 
 .edition-standard-reason {
