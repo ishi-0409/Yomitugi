@@ -40,8 +40,34 @@ function describeDirection(relationType, direction, currentTitle, otherTitle) {
 }
 
 /**
+ * 「影響」のつながりの出典を表示する。該当箇所の説明文と、資料へのリンクのうち登録されているものを出す。
+ * 出典を出すのは「影響」だけ（他の種別は編集者の解釈なので出典を表示しない。REQUIREMENTS.md）。
+ * @param {object} props
+ * @param {string} props.sourceNote 作品の該当箇所や書誌情報の説明
+ * @param {string} props.sourceUrl 資料のURL
+ */
+function RelationSource({ sourceNote, sourceUrl }) {
+  return (
+    <>
+      <dt>出典</dt>
+      <dd>
+        {sourceNote}
+        {sourceUrl && (
+          <>
+            {sourceNote && ' '}
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="relation-source-link">
+              資料を開く
+            </a>
+          </>
+        )}
+      </dd>
+    </>
+  )
+}
+
+/**
  * 本の詳細ページで、その本とつながる本をカードの一覧で表示する。
- * 各カードには関係の種別・向き・根拠・共通点・相違点を出し、書名からつながる先の本の詳細ページへ移れる。
+ * 各カードには関係の種別・向き・根拠・共通点・相違点（「影響」では出典も）を出し、書名からつながる先の本の詳細ページへ移れる。
  * @param {object} props
  * @param {ReturnType<typeof import('./workRelationLookup').getRelationsForWork>} props.relations 表示するつながり
  * @param {string} props.currentTitle 開いているページの本の書名（向きの文で使う）
@@ -80,6 +106,9 @@ function RelationCardList({ relations, currentTitle }) {
               <dd>{relation.commonPoints}</dd>
               <dt>相違点</dt>
               <dd>{relation.differences}</dd>
+              {relation.relationType === 'influence' && (
+                <RelationSource sourceNote={relation.sourceNote} sourceUrl={relation.sourceUrl} />
+              )}
             </dl>
           </li>
         )
