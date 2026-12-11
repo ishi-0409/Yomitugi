@@ -126,32 +126,45 @@ button:hover {
   margin-bottom: 0.75rem;
 }
 
-/* 検索ボタン：虫めがねのアイコンだけの、入力欄と同じ高さの正方形にする。狭い画面でも縮めない */
-.search-submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 3.25rem;
-  padding: 0;
-}
-
-/* 入力欄と、その右端に重ねる×ボタンの囲み */
+/* 入力欄と、その右端に重ねる×ボタン・検索ボタン（虫めがね）の囲み */
 .search-field {
   position: relative;
   flex: 1;
   display: flex;
 }
 
-/* ×ボタンと入力文が重ならないよう右側を空ける */
+/* ×ボタン・虫めがねと入力文が重ならないよう右側を空ける */
 .search-field input {
-  padding-right: 2.5rem;
+  padding-right: 5rem;
+}
+
+/* 検索ボタン：塗りの四角いボタンにはせず、入力欄の右端に虫めがねだけを置く。押せる所だと分かるよう、マウスを乗せると濃くする */
+.search-submit {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border-radius: 50%;
+}
+
+.search-submit:hover {
+  color: var(--text-strong);
+  background: var(--surface-muted);
 }
 
 .search-clear {
   position: absolute;
   top: 50%;
-  right: 0.5rem;
+  /* 右端の虫めがねの左に並べる */
+  right: 2.9rem;
   transform: translateY(-50%);
   width: 1.75rem;
   height: 1.75rem;
