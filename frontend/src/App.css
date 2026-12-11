@@ -3,7 +3,7 @@
 }
 
 body {
-  background: #f5f5f0;
+  background: var(--page-bg);
   margin: 0;
 }
 
@@ -18,6 +18,8 @@ body {
   flex-direction: column;
   width: 100%;
   box-sizing: border-box;
+  /* ライトモード・ダークモードの切り替えボタンを、ページの右上に置くための基準 */
+  position: relative;
 }
 
 .app-header {
@@ -30,8 +32,29 @@ body {
 .app-header h1 {
   margin: 0;
   font-size: 1.6rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
   letter-spacing: 0.05em;
+}
+
+/* ライトモード・ダークモードの切り替えボタン。タイトルの位置（検索トップでは画面の中央）に関係なく、ページの右上に控えめに置く */
+.theme-toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border-radius: 50%;
+}
+
+.theme-toggle:hover {
+  color: var(--text-strong);
+  background: var(--surface-muted);
 }
 
 /* タイトルはトップへ戻るリンクだが、見た目は見出しのままにする */
@@ -50,24 +73,23 @@ input, select {
   flex: 1;
   padding: 0.8rem 1rem;
   font-size: 1rem;
-  color: #1a1a1a;
-  border: 1px solid #ddd;
+  color: var(--text-strong);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: white;
+  background: var(--surface);
   outline: none;
   transition: border-color 0.2s;
-  color-scheme: light;
 }
 
 input:focus, select:focus {
-  border-color: #4A90E2;
+  border-color: var(--accent);
 }
 
 button {
   padding: 0.8rem 1.6rem;
   font-size: 1rem;
-  background: #4A90E2;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
   border: none;
   border-radius: 6px;
   cursor: pointer;
@@ -75,7 +97,7 @@ button {
 }
 
 button:hover {
-  background: #357abd;
+  background: var(--accent-hover);
 }
 
 .search-wrapper {
@@ -121,18 +143,18 @@ button:hover {
   padding: 0;
   font-size: 1.1rem;
   line-height: 1;
-  color: #888;
+  color: var(--text-muted);
   background: transparent;
   border-radius: 50%;
 }
 
 .search-clear:hover {
-  color: #333;
-  background: #f0f0f0;
+  color: var(--text-body);
+  background: var(--surface-muted);
 }
 
 .input-error {
-  color: #c0392b;
+  color: var(--error);
   font-size: 0.9rem;
   margin: -0.25rem 0 0.75rem;
 }
@@ -164,30 +186,30 @@ button:hover {
 
 .examples-label {
   font-size: 0.8rem;
-  color: #999;
+  color: var(--text-faint);
   flex-shrink: 0;
 }
 
 .example-chip {
   padding: 0.3rem 0.8rem;
   font-size: 0.8rem;
-  background: white;
-  color: #555;
-  border: 1px solid #ddd;
+  background: var(--surface);
+  color: var(--text-sub);
+  border: 1px solid var(--border);
   border-radius: 20px;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .example-chip:hover {
-  background: #4A90E2;
-  color: white;
-  border-color: #4A90E2;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .loading {
   text-align: center;
-  color: #888;
+  color: var(--text-muted);
   padding: 2rem;
 }
 
@@ -199,27 +221,27 @@ button:hover {
 .similar-heading h2 {
   font-size: 1.1rem;
   margin: 0 0 0.25rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 .similar-heading p {
   font-size: 0.85rem;
   margin: 0;
-  color: #555;
+  color: var(--text-sub);
 }
 
 .no-results {
   text-align: center;
-  color: #888;
+  color: var(--text-muted);
   padding: 3rem 1rem;
   font-size: 0.95rem;
 }
 
 .error {
   text-align: center;
-  color: #c0392b;
-  background: #fdf0ef;
-  border: 1px solid #e8b4b0;
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
   border-radius: 6px;
   padding: 1rem 1.5rem;
   margin: 1rem 0;
@@ -236,14 +258,14 @@ button:hover {
   display: flex;
   gap: 1.25rem;
   padding: 1.25rem;
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  box-shadow: var(--shadow);
   transition: box-shadow 0.2s;
 }
 
 .book-card:hover {
-  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  box-shadow: var(--shadow-hover);
 }
 
 .cover-image {
@@ -260,9 +282,9 @@ button:hover {
   width: 80px;
   height: 110px;
   padding: 0.5rem 0.4rem;
-  background: #f3f1ea;
-  border: 1px solid #e2ded2;
-  border-left: 6px solid #9ca3af;
+  background: var(--cover-bg);
+  border: 1px solid var(--cover-border);
+  border-left: 6px solid var(--text-faint);
   border-radius: 4px;
   flex-shrink: 0;
   display: flex;
@@ -277,7 +299,7 @@ button:hover {
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.3;
-  color: #1f2937;
+  color: var(--text-strong);
   overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 4;
@@ -287,7 +309,7 @@ button:hover {
 
 .cover-placeholder-author {
   font-size: 0.6rem;
-  color: #6b7280;
+  color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -318,20 +340,20 @@ button:hover {
   padding: 0.2rem 0.7rem;
   border-radius: 20px;
   font-size: 0.75rem;
-  color: white;
+  color: var(--on-accent);
   font-weight: bold;
   letter-spacing: 0.03em;
 }
 
 .first-published-year {
   font-size: 0.8rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .book-info h2 {
   font-size: 1rem;
   margin: 0 0 0.2rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -339,13 +361,13 @@ button:hover {
 
 .author {
   font-size: 0.85rem;
-  color: #888;
+  color: var(--text-muted);
   margin: 0 0 0.5rem;
 }
 
 .author-message {
   font-size: 0.85rem;
-  color: #555;
+  color: var(--text-sub);
   margin: 0 0 0.6rem;
   line-height: 1.5;
   display: -webkit-box;
@@ -362,16 +384,16 @@ button:hover {
 
 .tag {
   padding: 0.2rem 0.6rem;
-  background: #f0f0f0;
+  background: var(--surface-muted);
   border-radius: 20px;
   font-size: 0.78rem;
-  color: #444;
+  color: var(--text-body);
 }
 
 /* 似た本の表示中に、元の本と共通のキーワード */
 .tag-shared {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--tag-shared-bg);
+  color: var(--tag-shared-text);
   font-weight: 600;
 }
 
@@ -379,17 +401,17 @@ button:hover {
   margin-top: 0.75rem;
   padding: 0.35rem 0.9rem;
   font-size: 0.8rem;
-  background: white;
-  color: #4A90E2;
-  border: 1px solid #4A90E2;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--accent);
   border-radius: 20px;
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .similar-btn:hover {
-  background: #4A90E2;
-  color: white;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .book-actions {
@@ -406,9 +428,9 @@ button:hover {
 .preview-btn {
   padding: 0.35rem 0.9rem;
   font-size: 0.8rem;
-  background: white;
-  color: #16a34a;
-  border: 1px solid #16a34a;
+  background: var(--surface);
+  color: var(--green);
+  border: 1px solid var(--green);
   border-radius: 20px;
   cursor: pointer;
   transition: all 0.15s;
@@ -418,8 +440,8 @@ button:hover {
 }
 
 .preview-btn:hover {
-  background: #16a34a;
-  color: white;
+  background: var(--green);
+  color: var(--on-accent);
 }
 
 /* ===== 本の詳細ページ ===== */
@@ -443,14 +465,14 @@ button:hover {
   /* ボタンはサイトのフォントを受け継がないので、リンクと同じ字形になるよう明示的に受け継ぐ */
   font: inherit;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--text-muted);
   text-decoration: none;
   cursor: pointer;
 }
 
 .back-link:hover {
   background: none;
-  color: #4A90E2;
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -459,9 +481,9 @@ button:hover {
   display: flex;
   gap: 1.5rem;
   padding: 1.5rem;
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  box-shadow: var(--shadow);
   margin-bottom: 2rem;
 }
 
@@ -479,13 +501,13 @@ button:hover {
 .book-detail-info h2 {
   font-size: 1.35rem;
   margin: 0.5rem 0 0.25rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 /* 詳細ページでは紹介文を途中で切らずに全部見せる */
 .book-detail-message {
   font-size: 0.9rem;
-  color: #444;
+  color: var(--text-body);
   line-height: 1.7;
   margin: 0 0 0.75rem;
 }
@@ -494,21 +516,21 @@ button:hover {
   display: inline-block;
   margin-top: 0.75rem;
   font-size: 0.85rem;
-  color: #16a34a;
+  color: var(--green);
 }
 
 /* つながる本の一覧 */
 .relations-section h2 {
   font-size: 1.15rem;
   margin: 0 0 1rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 /* つながる本の選び方の説明（見出しとカードの間） */
 .relations-lead {
   margin: -0.5rem 0 1rem;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-sub);
 }
 
 .relation-list {
@@ -522,9 +544,9 @@ button:hover {
 
 .relation-card {
   padding: 1.25rem;
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  box-shadow: var(--shadow);
 }
 
 .relation-card-header {
@@ -543,15 +565,15 @@ button:hover {
   border: 1px solid currentColor;
 }
 
-.relation-type-next_read { color: #15803d; }
-.relation-type-shared_theme { color: #1d4ed8; }
-.relation-type-contrast { color: #b45309; }
-.relation-type-influence { color: #7c3aed; }
-.relation-type-historical_context { color: #475569; }
+.relation-type-next_read { color: var(--green-strong); }
+.relation-type-shared_theme { color: var(--relation-shared-theme); }
+.relation-type-contrast { color: var(--relation-contrast); }
+.relation-type-influence { color: var(--relation-influence); }
+.relation-type-historical_context { color: var(--relation-historical); }
 
 .work-type-label {
   font-size: 0.75rem;
-  color: #666;
+  color: var(--text-muted);
 }
 
 .relation-card h3 {
@@ -560,19 +582,19 @@ button:hover {
 }
 
 .relation-card h3 a {
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 .relation-author {
   margin-left: 0.5rem;
   font-size: 0.8rem;
   font-weight: normal;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .relation-direction {
   font-size: 0.85rem;
-  color: #15803d;
+  color: var(--green-strong);
   margin: 0 0 0.5rem;
 }
 
@@ -584,14 +606,14 @@ button:hover {
 
 .relation-details dt {
   font-weight: bold;
-  color: #555;
+  color: var(--text-sub);
   font-size: 0.8rem;
   margin-top: 0.5rem;
 }
 
 .relation-details dd {
   margin: 0.1rem 0 0;
-  color: #333;
+  color: var(--text-body);
 }
 
 .no-relations a {
@@ -613,7 +635,7 @@ button:hover {
   gap: 0.5rem;
   margin: 0.75rem 0;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 /* ロゴは縮めると読めなくなるため、配布されている元の大きさ（62×30）のまま出す */
@@ -623,13 +645,19 @@ button:hover {
   height: 30px;
 }
 
+/* ダークモードでは、暗い文字のロゴが背景に沈むため、ロゴは変えずに後ろへ白い台紙を敷く */
+:root[data-theme="dark"] .google-attribution img {
+  background: #ffffff;
+  border-radius: 4px;
+}
+
 /* どのページにも出すフッター（削除依頼・問い合わせ先） */
 .site-footer {
   /* 余った高さを上側で受けて、画面の下端へ寄せる。中身が長いページでも本文との間は 3rem 空ける */
   margin-top: auto;
   padding-top: 3rem;
   font-size: 0.8rem;
-  color: #6b7280;
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -637,7 +665,7 @@ button:hover {
   content: '';
   display: block;
   margin-bottom: 1.25rem;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid var(--divider);
 }
 
 .site-footer a {
@@ -648,11 +676,11 @@ button:hover {
 /* 「よみつぎについて」のページ。飾りは付けず、文章を1枚の白い紙のような面にまとめて読みやすくする */
 .about {
   padding: 2rem 2.25rem 2.25rem;
-  background: white;
+  background: var(--surface);
   border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  box-shadow: var(--shadow);
   text-align: left;
-  color: #2f2f2f;
+  color: var(--text-body);
 }
 
 /* 1行が長くなりすぎないよう、文章の幅を抑える */
@@ -663,16 +691,16 @@ button:hover {
 .about h2 {
   margin: 0 0 1.25rem;
   font-size: 1.35rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 /* 見出しの下に細い線を引いて、話の切れ目を分かりやすくする */
 .about h3 {
   margin: 2.5rem 0 0.9rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid var(--divider);
   font-size: 1.05rem;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 .about p,
@@ -690,7 +718,7 @@ button:hover {
 
 /* 画面に出てくるボタンや見出しの名前は、本文より少しだけ濃く太くして目に入りやすくする */
 .about strong {
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 .about p {
@@ -710,7 +738,7 @@ button:hover {
   margin-top: 2.5rem;
   font-size: 0.8rem;
   line-height: 1.8;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 /* 狭い画面では、紙の余白を詰めて文字の幅を確保する */
@@ -725,7 +753,7 @@ button:hover {
   margin-left: auto;
   align-self: center;
   font-size: 0.85rem;
-  color: #16a34a;
+  color: var(--green);
 }
 
 /* 日本語の版の比較表（狭い画面では表だけ横にスクロールさせ、ページ全体ははみ出させない） */
@@ -751,7 +779,7 @@ button:hover {
 .editions-details summary::before {
   content: "▶";
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--text-muted);
   transition: transform 0.15s;
 }
 
@@ -760,7 +788,7 @@ button:hover {
 }
 
 .editions-details summary:focus-visible {
-  outline: 2px solid #16a34a;
+  outline: 2px solid var(--green);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -768,14 +796,14 @@ button:hover {
 .editions-section h2 {
   font-size: 1.15rem;
   margin: 0;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 .editions-publishers {
   margin-left: 0.6rem;
   font-size: 0.85rem;
   font-weight: normal;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .editions-details[open] summary {
@@ -785,7 +813,7 @@ button:hover {
 .editions-note {
   margin: 0 0 1rem;
   font-size: 0.85rem;
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 /* ページの幅は中身に合わせて決まるため、表の最小幅でページ全体が広がらないよう、
@@ -794,9 +822,9 @@ button:hover {
   width: 0;
   min-width: 100%;
   overflow-x: auto;
-  background: #fff;
+  background: var(--surface);
   border-radius: 12px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow);
 }
 
 .edition-table {
@@ -811,14 +839,14 @@ button:hover {
   padding: 0.75rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid #f0f0f0;
-  color: #374151;
+  border-bottom: 1px solid var(--divider);
+  color: var(--text-body);
 }
 
 .edition-table thead th {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #6b7280;
+  color: var(--text-muted);
   white-space: nowrap;
 }
 
@@ -843,21 +871,21 @@ button:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #e8e8e8;
+  background: var(--cover-empty-bg);
   font-size: 0.65rem;
-  color: #9ca3af;
+  color: var(--text-faint);
 }
 
 .edition-title {
   display: block;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--text-strong);
 }
 
 .edition-publisher {
   display: block;
   margin-top: 0.15rem;
-  color: #4b5563;
+  color: var(--text-sub);
 }
 
 .edition-table .google-books-link {
@@ -875,31 +903,31 @@ button:hover {
   gap: 0.5rem;
   margin: 0 0 0.75rem;
   font-size: 0.85rem;
-  color: #555;
+  color: var(--text-sub);
 }
 
 .sort-select select {
   flex: none;
   width: auto;
   padding: 0.3rem 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: white;
+  background: var(--surface);
   font-size: 0.85rem;
 }
 
 /* 詳細ページの初出年 */
 .book-detail-year {
   font-size: 0.85rem;
-  color: #666;
+  color: var(--text-muted);
   margin: -0.3rem 0 0.75rem;
 }
 
 /* 詳細ページの著者名（押すとその著者の作品を検索する） */
 .author-link {
-  color: #2563eb;
+  color: var(--link);
   text-decoration: underline;
-  text-decoration-color: #93c5fd;
+  text-decoration-color: var(--link-underline);
   text-underline-offset: 2px;
 }
 
