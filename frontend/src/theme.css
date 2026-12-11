@@ -30,6 +30,10 @@
   --accent: #4a90e2;
   --accent-hover: #357abd;
   --on-accent: #ffffff;
+  /* 検索ボタンなど塗りのボタンの色。青ではなく、白い紙に黒い文字の本のような墨色にする */
+  --primary: #2b2b2b;
+  --primary-hover: #4a4a4a;
+  --on-primary: #ffffff;
   --green: #16a34a;
   --green-strong: #15803d;
   --link: #2563eb;
@@ -51,30 +55,34 @@
   --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
 }
 
-/* ダークモード：背景は真っ黒にせず少し明るい黒にし、文字は真っ白より少し落として目にきつくないようにする。
+/* ダークモード：背景は黒に近い色にして、明るい文字やボタンとの差をはっきりさせる。文字は真っ白より少しだけ落とす。
    色付きの文字は、暗い背景でも読めるよう明るめの色に置きかえる */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --page-bg: #17181c;
-  --surface: #222429;
-  --surface-muted: #2e3138;
-  --cover-bg: #2b2a26;
-  --cover-border: #3d3b35;
-  --cover-empty-bg: #33363d;
+  --page-bg: #0b0b0c;
+  --surface: #18191b;
+  --surface-muted: #26272a;
+  --cover-bg: #222120;
+  --cover-border: #35332e;
+  --cover-empty-bg: #2a2b2e;
 
-  --text-strong: #ececec;
-  --text-body: #d4d4d4;
+  --text-strong: #f5f5f5;
+  --text-body: #dcdcdc;
   --text-sub: #b4b4b4;
   --text-muted: #9ca3af;
   --text-faint: #80858f;
 
-  --border: #3a3d45;
-  --divider: #33363d;
+  --border: #34363a;
+  --divider: #26272a;
 
   --accent: #5b9ee9;
   --accent-hover: #4a90e2;
   --on-accent: #ffffff;
+  /* ダークモードでは反対に、明るい灰色で塗って暗い文字をのせる */
+  --primary: #ececec;
+  --primary-hover: #ffffff;
+  --on-primary: #0b0b0c;
   --green: #4ade80;
   --green-strong: #4ade80;
   --link: #7fb0ff;

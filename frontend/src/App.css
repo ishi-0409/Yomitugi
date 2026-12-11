@@ -69,35 +69,40 @@ form {
   margin-bottom: 2.5rem;
 }
 
+/* 入力欄とボタンはページのフォントを受け継がない（そのままだと Arial になる）ので、サイトと同じ字形を受け継がせる */
 input, select {
   flex: 1;
   padding: 0.8rem 1rem;
+  font-family: inherit;
   font-size: 1rem;
   color: var(--text-strong);
   border: 1px solid var(--border);
-  border-radius: 6px;
   background: var(--surface);
   outline: none;
   transition: border-color 0.2s;
+  /* 検索ボタンと角の丸みをそろえて、ひとまとまりに見せる */
+  border-radius: 8px;
 }
 
 input:focus, select:focus {
   border-color: var(--accent);
 }
 
+/* 塗りのボタン（検索ボタンなど）。青ではなく墨色で塗り、文字は反対の色にする（ダークモードでは明暗が逆になる） */
 button {
   padding: 0.8rem 1.6rem;
+  font-family: inherit;
   font-size: 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--primary);
+  color: var(--on-primary);
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 button:hover {
-  background: var(--accent-hover);
+  background: var(--primary-hover);
 }
 
 .search-wrapper {
@@ -119,6 +124,14 @@ button:hover {
 
 .search-wrapper form {
   margin-bottom: 0.75rem;
+}
+
+/* 検索ボタン：少し太くして押せる所だと分かるようにし、
+   狭い画面でも「検索」が2行に折れて入力欄より縦に伸びないよう、折り返さず縮めない */
+.search-wrapper form > button[type="submit"] {
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* 入力欄と、その右端に重ねる×ボタンの囲み */
@@ -202,9 +215,9 @@ button:hover {
 }
 
 .example-chip:hover {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
 }
 
 .loading {
