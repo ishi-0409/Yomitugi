@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router'
+import { useSearchParams } from 'react-router'
 import AppHeader from './AppHeader'
 import SearchForm from './SearchForm'
 import BookCard from './BookCard'
@@ -17,7 +17,6 @@ import './App.css'
  * 検索語は URL の ?q= を正本とし、検索するたびに URL を変えてブラウザ履歴に積む。
  * これにより「戻る」「進む」・URL の直接表示・再読み込みでも同じ検索結果を表示できる。
  * 結果の並び順（関連度順・初出年順）も URL の ?sort= に持ち、再読み込みしても同じ順で出す。
- * 検索する前（?q= がないとき）は、検索欄の下に「よみつぎについて」への入口を出す。
  */
 function App() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -123,13 +122,6 @@ function App() {
         error={inputError}
         onErrorChange={setInputError}
       />
-
-      {/* 検索する前の検索トップでだけ、初めての人向けに説明ページへの入口を出す（検索結果の邪魔をしないため） */}
-      {!query && (
-        <p className="about-link">
-          <Link to="/about">よみつぎについて</Link>
-        </p>
-      )}
 
       {showSimilarHeading && (
         <SimilarHeading title={similarTitle} query={query} />

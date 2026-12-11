@@ -616,17 +616,6 @@ button:hover {
   text-decoration: underline;
 }
 
-/* 検索トップの、説明ページへの入口（例文の下に控えめに出す） */
-.about-link {
-  margin: 1.25rem 0 0;
-  font-size: 0.85rem;
-  text-align: center;
-}
-
-.about-link a {
-  color: #4A90E2;
-}
-
 /* 「よみつぎについて」のページ */
 .about {
   text-align: left;
