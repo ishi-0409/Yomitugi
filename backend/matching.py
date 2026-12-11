@@ -4,6 +4,7 @@ import os
 import re
 import boto3
 from author_matching import mentions_author
+from keyword_readings import is_kana, keywords_read_as, reading_of, to_hiragana
 
 TABLE_NAME = os.getenv("TABLE_NAME", "library-books")
 AWS_REGION = os.getenv("AWS_REGION", "ap-northeast-1")
@@ -141,25 +142,80 @@ def contains_keyword(expanded_lower: str, keyword_lower: str) -> bool:
     return re.search(pattern, expanded_lower) is not None
 
 
-def keyword_matches(keyword: str, expanded_lower: str, words: list[str]) -> bool:
+# 読みと検索文のどちらかがもう一方の一部に含まれるときに当てる、最短の文字数。
+# 「あい」のような2文字は「しあい」「ぐあい」「あいこくしん」の中にも現れて別の言葉に当たるため、まるごと同じときだけ当てる
+MIN_KANA_LENGTH_FOR_PARTIAL = 3
+
+
+def kana_input_words(user_input: str) -> list[str]:
+    """検索文のうち、ひらがな・カタカナだけでできた2文字以上の語を、ひらがなにして返す。
+
+    キーワードの読みとまるごと比べるために使う（「あい」「アイ」→「あい」）。
+    1文字のかな（「と」「の」など）は助詞などと区別できないので使わない。
+
+    Args:
+        user_input: 利用者が入力した検索文。
+
+    Returns:
+        ひらがなにした語のリスト。
+    """
+    return [to_hiragana(w) for w in INPUT_WORD_SEPARATORS.split(user_input) if len(w) >= 2 and is_kana(w)]
+
+
+def reading_matches(keyword: str, kana_words: list[str], hiragana_input: str) -> bool:
+    """キーワードの読みが、ひらがな・カタカナで書かれた検索文に当たるかを判定する（#15）。
+
+    漢字のキーワードは、かなで入力されると文字では比べられないため、読みで比べる。
+    - かなだけの語が、読みとまるごと同じなら当てる（「あい」と「愛」、「こどく」と「孤独」）。
+    - 検索文の中に読みが含まれていても当てる。ただし読みが3文字以上のときだけ
+      （「こどくでさびしい」と「孤独」は当てるが、「しあい」の中の「あい」では「愛」に当てない）。
+    - かなだけの語が読みの一部に含まれていても当てる。ただし語が3文字以上のときだけ
+      （「しほんしゅぎ」と「資本主義の精神」。漢字で「資本主義」と入れたときと同じ当たり方にそろえる）。
+    読みの無いキーワードは当てない。
+
+    Args:
+        keyword: 本のキーワード。
+        kana_words: kana_input_words で取り出した、かなだけの語（ひらがな）。
+        hiragana_input: カタカナをひらがなに直した検索文。
+
+    Returns:
+        当たれば True。
+    """
+    reading = reading_of(keyword)
+    if not reading:
+        return False
+    if reading in kana_words:
+        return True
+    if len(reading) >= MIN_KANA_LENGTH_FOR_PARTIAL and reading in hiragana_input:
+        return True
+    return any(len(w) >= MIN_KANA_LENGTH_FOR_PARTIAL and w in reading for w in kana_words)
+
+
+def keyword_matches(keyword: str, expanded_lower: str, words: list[str],
+                    kana_words: list[str], hiragana_input: str) -> bool:
     """本のキーワード1つが、検索文に当たるかを判定する。
 
-    次のどちらかなら当たりとする（#16）。
+    次のどれかなら当たりとする。
     - キーワードが、類語で広げた検索文に含まれる（「孤独で眠れない」と「孤独」）。
       ただし1字のキーワードは、熟語の一部では当てない（contains_keyword を参照）。
-    - 検索文の語が、キーワードに含まれる（「罪」と「罪悪感」「贖罪」）。
+    - 検索文の語が、キーワードに含まれる（「罪」と「罪悪感」「贖罪」。#16）。
       これが無いと、入力がキーワードより短いときに当たらない。
+    - ひらがな・カタカナの入力が、キーワードの読みに当たる（「あい」と「愛」。reading_matches を参照、#15）。
 
     Args:
         keyword: 本のキーワード。
         expanded_lower: 類語で広げて小文字にした検索文。
         words: input_words で分けた検索文の語。
+        kana_words: kana_input_words で取り出した、かなだけの語（ひらがな）。
+        hiragana_input: カタカナをひらがなに直した検索文。
 
     Returns:
         当たれば True。
     """
     kw = keyword.lower()
-    return contains_keyword(expanded_lower, kw) or any(w in kw for w in words)
+    return (contains_keyword(expanded_lower, kw)
+            or any(w in kw for w in words)
+            or reading_matches(keyword, kana_words, hiragana_input))
 
 
 def get_dynamodb_table():
@@ -204,6 +260,9 @@ def match_books(user_input: str):
 
     入力文を類語で広げたうえで、本ごとに「入力文に当たったキーワードの数」を点数とする。
     当たりの判定は keyword_matches のとおりで、入力の語がキーワードの一部でも当たる（「罪」と「罪悪感」）。
+    ひらがな・カタカナで入力しても、キーワードの読みに当たる（「あい」と「愛」）。
+    かなの語が読みとまるごと同じキーワードは、漢字にして検索文に足してから比べるので、
+    類語の広げ方も含めて漢字で入れたときと同じように当たる（「こい」→「恋」→「愛」の本も出る）。
     入力文に著者名が書かれている本（著者名の一致）は、点数にかかわらず先頭にまとめ、
     その中を点数の高い順に並べる（REQUIREMENTS.md「著者名での検索」）。
     著者名は類語で広げる前の入力文と比べる。
@@ -217,7 +276,10 @@ def match_books(user_input: str):
         (書名, 著者, キーワード, 表紙URL, 紹介文, ジャンル名, ジャンル色, 点数, Google BooksのURL, id, 初出年,
         著者名の一致)。
     """
-    expanded = expand_input(user_input)
+    # かなの語を、読みが同じ漢字のキーワードに置きかえて足す（「こい」→「こい 恋」）
+    kana_words = kana_input_words(user_input)
+    query = " ".join([user_input, *keywords_read_as(kana_words)])
+    expanded = expand_input(query)
     table = get_dynamodb_table()
 
     response = table.scan()
@@ -228,12 +290,14 @@ def match_books(user_input: str):
         items.extend(response.get("Items", []))
 
     expanded_lower = expanded.lower()
-    words = input_words(user_input)
+    words = input_words(query)
+    hiragana_input = to_hiragana(user_input)
 
     results = []
     for item in items:
         keywords = item.get("ideology_keywords", [])
-        score = sum(1 for kw in keywords if keyword_matches(kw, expanded_lower, words))
+        score = sum(1 for kw in keywords
+                    if keyword_matches(kw, expanded_lower, words, kana_words, hiragana_input))
 
         genre_name = item.get("genre_name", "")
         genre_color = genre_color_of(item)
