@@ -1,5 +1,5 @@
 {
-  "_note": "docs/relations_draft.md と docs/books_expansion_draft.md の確定済みのつながりを載せる。「影響」の3件（罪と罰 → 人間失格、われら → 1984年、エセー → パンセ）は、出典を確かめるまで載せない。",
+  "_note": "docs/relations_draft.md と docs/books_expansion_draft.md の確定済みのつながりを載せる。「影響」は出典（source_url か source_note）を付けたものだけ載せる。罪と罰 → 人間失格、われら → 1984年 は、出典を確かめるまで載せない。",
   "works": {
     "book_3": {
       "title": "罪と罰",
@@ -184,6 +184,16 @@
     "book_120": {
       "title": "生の短さについて",
       "author": "セネカ",
+      "work_type": "philosophy"
+    },
+    "book_121": {
+      "title": "エセー",
+      "author": "モンテーニュ",
+      "work_type": "essay"
+    },
+    "isbn_9784764218062": {
+      "title": "パンセ",
+      "author": "パスカル",
       "work_type": "philosophy"
     }
   },
@@ -577,6 +587,18 @@
       "rationale": "どちらも、死を前にして初めて「本当に生きていたのか」と問う人間を扱っている。",
       "common_points": "世間の評価や仕事に追われ、自分の人生を生きないまま時間を失うこと。",
       "differences": "『イワン・イリイチの死』は、死の床で人生の偽りに気づく男の物語。『生の短さについて』は、人生は短いのではなく、使い方を誤っているのだと論じ、今をどう生きるかを説く。"
+    },
+    {
+      "id": "rel_40",
+      "source_work_id": "book_121",
+      "target_work_id": "isbn_9784764218062",
+      "relation_type": "influence",
+      "relevance_score": 4,
+      "rationale": "パスカルは『エセー』を深く読み込み、『パンセ』の中でモンテーニュを名指しで取り上げている。その懐疑の考え方を批判しながらも受け止め、信仰の側から乗り越えようとした。",
+      "common_points": "人間の弱さと矛盾を、飾らずに見つめること。",
+      "differences": "モンテーニュは「私は何を知っているか」と問い、判断を保留しながら穏やかに生きる道を探る。パスカルは、人間の惨めさを直視したうえで、信仰による救いへ向かう。",
+      "source_url": "https://fr.wikisource.org/wiki/Pens%C3%A9es_(Pascal,_%C3%A9d._Brunschvicg)/Pens%C3%A9es/Section_II-1",
+      "source_note": "パスカル『パンセ』ブランシュヴィック版の断章62〜65。モンテーニュを名指しで論じ、自分を描こうとした企てや死についての考えを批判する一方、「モンテーニュの中に見るものは、自分の中に見いだす」とも書いている（リンク先は仏語原文）。"
     }
   ]
 }
