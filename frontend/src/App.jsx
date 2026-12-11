@@ -24,7 +24,7 @@ function App() {
   const query = (searchParams.get('q') ?? '').trim()
   // URL の検索語が長すぎるときのエラー文言（問題なければ空文字）
   const queryLengthError = getQueryLengthError(query)
-  // 「似た本を見る」で検索したときの元の本の書名（普通の検索なら空文字）
+  // 「同じキーワードの本を探す」で検索したときの元の本の書名（普通の検索なら空文字）
   const similarTitle = (searchParams.get('similar') ?? '').trim()
   // 結果の並び順（?sort= が無い・知らない値なら関連度順）
   const sortOrder = parseSortOrder(searchParams.get('sort'))
@@ -93,9 +93,9 @@ function App() {
   }
 
   /**
-   * 「似た本を見る」で、その本のキーワードを並べた文で検索し、結果の先頭が見えるよう上へ戻す。
+   * 「同じキーワードの本を探す」で、その本のキーワードを並べた文で検索し、結果の先頭が見えるよう上へ戻す。
    * 元の書名も URL に残し、どの本に似た本を探しているのかを見出しで示す。
-   * @param {{ title: string, ideology_keywords: string[] }} book 「似た本を見る」を押した本
+   * @param {{ title: string, ideology_keywords: string[] }} book 「同じキーワードの本を探す」を押した本
    */
   const handleSimilar = (book) => {
     handleSearch(book.ideology_keywords.join(' '), book.title)
@@ -135,7 +135,7 @@ function App() {
         <p className="no-results">
           {/* 似た本では利用者がキーワードを打っていないので、「別のキーワードで」ではなく検索窓へ誘う */}
           {showSimilarHeading
-            ? `『${similarTitle}』に似た本は見つかりませんでした。検索窓に気になることを入れて探してみてください。`
+            ? `『${similarTitle}』と同じキーワードの本は見つかりませんでした。検索窓に気になることを入れて探してみてください。`
             : 'マッチする本が見つかりませんでした。別のキーワードで試してみてください。'}
         </p>
       )}

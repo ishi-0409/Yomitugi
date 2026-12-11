@@ -7,11 +7,11 @@ import { formatFirstPublishedYear } from './firstPublishedYear'
  * 関連度は並び順で示すので、カードごとには出さない（REQUIREMENTS.md）。
  * 表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
  * Google ブックスのページがある本には、そこへの外部リンクも添える。
- * 「似た本を見る」の結果では、元の本と共通のキーワードのタグの色を変え、どこが似ているのかを示す（#11）。
+ * 「同じキーワードの本を探す」の結果では、元の本と共通のキーワードのタグの色を変え、どこが似ているのかを示す（#11）。
  * どの本に似た本かは結果の上の見出しで分かるので、カードには共通のタグの色だけを出す。
  * @param {object} props
  * @param {object} props.book 表示する本（API の検索結果1件）。id があれば「詳細を見る」から本の詳細ページへ移れる
- * @param {(book: object) => void} props.onSimilar 「似た本を見る」を押したときに、その本を渡して呼ぶ関数
+ * @param {(book: object) => void} props.onSimilar 「同じキーワードの本を探す」を押したときに、その本を渡して呼ぶ関数
  * @param {string} [props.similarQuery] 似た本の表示中なら、検索に使った元の本のキーワードの文。普通の検索では空文字
  */
 function BookCard({ book, onSimilar, similarQuery = '' }) {
@@ -68,13 +68,13 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
 
         {/* アクションボタン */}
         <div className="book-actions">
-          {/*似ている本 */}
+          {/* 同じキーワードの本（編集者が選ぶ詳細ページの「次に読む」と区別するため、キーワードで探すことを名前で示す） */}
           <button
             type="button"
             className="similar-btn"
             onClick={() => onSimilar(book)}
           >
-            似た本を見る
+            同じキーワードの本を探す
           </button>
           
           {/* このサイトの本の詳細ページへ */}
