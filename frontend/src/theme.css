@@ -93,3 +93,11 @@
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.55);
 }
+
+/* ボタンでモードを切り替えるとき、前の画面から新しい画面へゆっくり入れ替える（useTheme の startViewTransition と対になる）。
+   一瞬で反転するとちかちかして見えるため */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease-in-out;
+}
