@@ -109,3 +109,11 @@
   animation-duration: 0.45s;
   animation-timing-function: ease-in-out;
 }
+
+/* モードを切り替える瞬間だけ、ボタンなどの色の動き（transition）を止める（useTheme の setThemeAttribute が付け外しする）。
+   止めないと、そこだけ灰色を通ってゆっくり色が変わり、色がおかしく見えるため */
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: none !important;
+}

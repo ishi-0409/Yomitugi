@@ -29,6 +29,23 @@ function readCurrentTheme() {
 }
 
 /**
+ * <html data-theme> を書きかえて、画面全体の配色（theme.css）を切り替える。
+ * ボタンなどには、マウスを乗せたときに色をなめらかに変える設定（transition）が付いている。
+ * そのままだとモードの切り替えにも反応して、そこだけ灰色を通ってゆっくり色が変わり、おかしく見える。
+ * そこで切り替える瞬間だけ theme-switching を付けて色の動きを止め、新しい色を確定させてから外す。
+ * @param {'light' | 'dark'} theme 切り替え先のモード
+ */
+function setThemeAttribute(theme) {
+  const root = document.documentElement
+  if (root.dataset.theme === theme) return
+  root.classList.add('theme-switching')
+  root.dataset.theme = theme
+  // 色の動きを止めたまま、新しい色をここで計算させて確定させる
+  window.getComputedStyle(root).color
+  requestAnimationFrame(() => root.classList.remove('theme-switching'))
+}
+
+/**
  * ライトモード・ダークモードを扱うフック。
  * 最初は index.html で決めたモード（選んだモード、なければ端末の設定）から始める。
  * ボタンで選ぶまでは、端末の設定が変わればそれに合わせる。
@@ -42,7 +59,7 @@ function useTheme() {
 
   // モードが変わったら、画面全体の配色（theme.css）に反映する
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
+    setThemeAttribute(theme)
   }, [theme])
 
   // まだボタンで選んでいない間は、端末の明暗の設定が変わったらそれに合わせる
@@ -66,7 +83,7 @@ function useTheme() {
     // 新しい色を画面全体へ一度に当てる（アイコンも同じ瞬間に変わるよう、React の描きかえもここで済ませる）
     const applyTheme = () => {
       flushSync(() => setTheme(next))
-      document.documentElement.dataset.theme = next
+      setThemeAttribute(next)
     }
     const reduceMotion = window.matchMedia(REDUCED_MOTION_QUERY).matches
     if (document.startViewTransition && !reduceMotion) {
