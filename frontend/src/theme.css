@@ -1,0 +1,95 @@
+/*
+ * サイトの配色（ライトモードとダークモード）。
+ * 画面の色はすべてここの変数から取り、<html data-theme="light|dark"> の値で明暗を切り替える。
+ * data-theme は index.html の先頭のスクリプトと useTheme が付ける。
+ */
+
+:root {
+  color-scheme: light;
+
+  /* 面 */
+  --page-bg: #f5f5f0;
+  --surface: #ffffff;
+  --surface-muted: #f0f0f0;
+  --cover-bg: #f3f1ea;
+  --cover-border: #e2ded2;
+  --cover-empty-bg: #e8e8e8;
+
+  /* 文字 */
+  --text-strong: #1a1a1a;
+  --text-body: #333333;
+  --text-sub: #555555;
+  --text-muted: #6b7280;
+  --text-faint: #999999;
+
+  /* 線 */
+  --border: #dddddd;
+  --divider: #e5e7eb;
+
+  /* 色付きの要素 */
+  --accent: #4a90e2;
+  --accent-hover: #357abd;
+  --on-accent: #ffffff;
+  --green: #16a34a;
+  --green-strong: #15803d;
+  --link: #2563eb;
+  --link-underline: #93c5fd;
+  --error: #c0392b;
+  --error-bg: #fdf0ef;
+  --error-border: #e8b4b0;
+  --tag-shared-bg: #dbeafe;
+  --tag-shared-text: #1e40af;
+
+  /* つながりの種類のラベル */
+  --relation-shared-theme: #1d4ed8;
+  --relation-contrast: #b45309;
+  --relation-influence: #7c3aed;
+  --relation-historical: #475569;
+
+  /* 影 */
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* ダークモード：背景は真っ黒にせず少し明るい黒にし、文字は真っ白より少し落として目にきつくないようにする。
+   色付きの文字は、暗い背景でも読めるよう明るめの色に置きかえる */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #17181c;
+  --surface: #222429;
+  --surface-muted: #2e3138;
+  --cover-bg: #2b2a26;
+  --cover-border: #3d3b35;
+  --cover-empty-bg: #33363d;
+
+  --text-strong: #ececec;
+  --text-body: #d4d4d4;
+  --text-sub: #b4b4b4;
+  --text-muted: #9ca3af;
+  --text-faint: #80858f;
+
+  --border: #3a3d45;
+  --divider: #33363d;
+
+  --accent: #5b9ee9;
+  --accent-hover: #4a90e2;
+  --on-accent: #ffffff;
+  --green: #4ade80;
+  --green-strong: #4ade80;
+  --link: #7fb0ff;
+  --link-underline: #3b5a8a;
+  --error: #f28b82;
+  --error-bg: #3a2321;
+  --error-border: #6b3833;
+  --tag-shared-bg: #1e3a5f;
+  --tag-shared-text: #bfdbfe;
+
+  --relation-shared-theme: #7fb0ff;
+  --relation-contrast: #f0a24a;
+  --relation-influence: #b79cf5;
+  --relation-historical: #a3b0c2;
+
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.55);
+}

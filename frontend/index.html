@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>よみつぎ - 読みたい古典を探そう</title>
+    <script>
+      // 画面を描く前に明暗を決めて、開いた瞬間に明るい画面がちらつかないようにする。
+      // ボタンで選んだモードがあればそれを、なければ端末の設定を使う（キー名は src/useTheme.js と同じ）。
+      (function () {
+        var saved = null
+        try { saved = localStorage.getItem('yomitsugi-theme') } catch (e) {}
+        var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
