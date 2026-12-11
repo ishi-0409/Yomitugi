@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { getQueryLengthError } from './searchQuery'
 
-// 例文チップ
+// 例文チップ。悩みではなく興味のあるテーマの言い方にし、押したときに本が数冊以上出るものを選ぶ（REQUIREMENTS.md）。
+// 生き死にの言葉は「重くて身構える」「病んでいる人向けに見える」と言われたため使わない
 const EXAMPLES = [
+  '恋愛',
   '自由とは',
-  '死や存在について考える',
-  '生きる意味',
+  '監視社会',
 ]
 
 /**
