@@ -30,6 +30,9 @@
   --accent: #4a90e2;
   --accent-hover: #357abd;
   --on-accent: #ffffff;
+  /* 検索ボタンなど、白い文字をのせる塗りのボタンの色（白い文字が読みやすい濃さにする） */
+  --primary: #2f6fc0;
+  --primary-hover: #275ea6;
   --green: #16a34a;
   --green-strong: #15803d;
   --link: #2563eb;
@@ -75,6 +78,8 @@
   --accent: #5b9ee9;
   --accent-hover: #4a90e2;
   --on-accent: #ffffff;
+  --primary: #3171c7;
+  --primary-hover: #3b7fd6;
   --green: #4ade80;
   --green-strong: #4ade80;
   --link: #7fb0ff;
