@@ -4,7 +4,7 @@ import csv
 
 from isbn_normalizer import normalize_isbn, IsbnError
 
-REQUIRED_COLUMNS = ["id", "作品id", "ISBN", "書名", "出版社", "訳者", "刊行年"]
+REQUIRED_COLUMNS = ["id", "作品id", "ISBN", "書名", "出版社", "訳者", "刊行年", "巻数"]
 
 # CSV の列名 → DB の項目名。空欄の列は DB に書かない（その項目を持たない版にする）
 TEXT_COLUMNS = {
@@ -29,13 +29,14 @@ def read_editions_csv(csv_path: str, work_ids: set[str]) -> list[dict]:
 
     Returns:
         各辞書は id と work_id を必ず持ち、書いてある列だけ isbn（13桁にそろえたもの）、
-        japanese_title, publisher, translator, publication_year（整数）を持つ。
-        ISBN が無い古い版もあるため、id・作品id 以外の列は空欄を許す。
+        japanese_title, publisher, translator, publication_year（整数）、
+        volume_count（何冊に分かれているか。整数）を持つ。
+        ISBN が無い古い版もあるため、id・作品id 以外の列は空欄を許す。巻数の空欄は1冊の版とみなす。
 
     Raises:
         EditionCsvError: 誤りが1つでもあるとき。DB を中途半端に書き換えないよう、
             全部の誤り（列の不足、id・作品id の空欄、id や ISBN の重複、存在しない作品id、
-            ISBN の打ち間違い、刊行年の誤り）をまとめて知らせる。
+            ISBN の打ち間違い、刊行年・巻数の誤り）をまとめて知らせる。
     """
     with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -86,6 +87,13 @@ def read_editions_csv(csv_path: str, work_ids: set[str]) -> list[dict]:
                 edition["publication_year"] = int(raw_year)
             else:
                 errors.append(f"{line_no}行目: 刊行年「{raw_year}」は西暦4桁の数字で書いてください")
+
+        raw_volumes = row["巻数"].strip()
+        if raw_volumes:
+            if raw_volumes.isdigit() and int(raw_volumes) >= 1:
+                edition["volume_count"] = int(raw_volumes)
+            else:
+                errors.append(f"{line_no}行目: 巻数「{raw_volumes}」は1以上の整数で書いてください")
 
         editions.append(edition)
 

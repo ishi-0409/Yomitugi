@@ -32,9 +32,11 @@ def to_public_edition(item: dict) -> dict:
     DB の版1件を、API で返す形に整える。
 
     刊行年は DynamoDB から Decimal で返るので整数にし、無い版は None にする。
+    巻数（何冊に分かれているか）も整数にし、無い版は1冊の版として 1 にする。
     文字の項目は、無ければ空文字にそろえる。
     """
     year = item.get("publication_year")
+    volumes = item.get("volume_count")
     return {
         "id":               item.get("id", ""),
         "isbn":             item.get("isbn", ""),
@@ -42,6 +44,7 @@ def to_public_edition(item: dict) -> dict:
         "publisher":        item.get("publisher", ""),
         "translator":       item.get("translator", ""),
         "publication_year": int(year) if year is not None else None,
+        "volume_count":     int(volumes) if volumes is not None else 1,
         "cover_image_url":  item.get("cover_image_url", ""),
         "preview_url":      item.get("preview_url", ""),
         "cover_source":     item.get("cover_source", ""),

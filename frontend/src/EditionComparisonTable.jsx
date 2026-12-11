@@ -5,6 +5,7 @@ import ExternalLinkIcon from './ExternalLinkIcon'
  * 詳しい人が訳者や出版社で版を選び分けられるよう、一覧ではなく詳細ページで全部の版を見せる。
  * 訳者がどの版にも無い作品（日本語で書かれた作品など）では、訳者の列を出さない。
  * Google ブックスのページがある版には、Google Books API の利用条件どおり、そこへのリンクを添える。
+ * 上下巻など2冊以上に分かれた版は、書名に「全N巻」を添え、読み始める前に長さの見当が付くようにする。
  * @param {object} props
  * @param {Array<{
  *   id: string,
@@ -12,6 +13,7 @@ import ExternalLinkIcon from './ExternalLinkIcon'
  *   publisher: string,
  *   translator: string,
  *   publication_year: number | null,
+ *   volume_count: number,
  *   cover_image_url: string,
  *   preview_url: string,
  * }>} props.editions 並べる出版版（API の editions。並び順はそのまま使う）
@@ -47,7 +49,12 @@ function EditionComparisonTable({ editions }) {
                 )}
               </td>
               <th scope="row">
-                <span className="edition-title">{edition.japanese_title}</span>
+                <span className="edition-title">
+                  {edition.japanese_title}
+                  {edition.volume_count > 1 && (
+                    <span className="edition-volumes">全{edition.volume_count}巻</span>
+                  )}
+                </span>
                 <span className="edition-publisher">{edition.publisher}</span>
                 {edition.preview_url && (
                   <a
