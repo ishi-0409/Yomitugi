@@ -645,46 +645,79 @@ button:hover {
   text-decoration: underline;
 }
 
-/* 「よみつぎについて」のページ */
+/* 「よみつぎについて」のページ。飾りは付けず、文章を1枚の白い紙のような面にまとめて読みやすくする */
 .about {
+  padding: 2rem 2.25rem 2.25rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
   text-align: left;
+  color: #2f2f2f;
+}
+
+/* 1行が長くなりすぎないよう、文章の幅を抑える */
+.about > * {
+  max-width: 38em;
 }
 
 .about h2 {
-  font-size: 1.3rem;
-  margin: 1rem 0 1.5rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.35rem;
   color: #1a1a1a;
 }
 
-.about section {
-  margin-bottom: 1.75rem;
-}
-
+/* 見出しの下に細い線を引いて、話の切れ目を分かりやすくする */
 .about h3 {
+  margin: 2.5rem 0 0.9rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e5e7eb;
   font-size: 1.05rem;
-  margin: 0 0 0.5rem;
   color: #1a1a1a;
 }
 
 .about p,
-.about li,
-.about dd {
-  line-height: 1.8;
-  color: #333;
+.about li {
+  font-size: 1rem;
+  line-height: 1.95;
 }
 
+/* 言葉の途中で行を折り返さず（Chrome・Edge で有効）、行末に1文字だけ残る折り返しも減らす */
 .about p,
+.about li {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+/* 画面に出てくるボタンや見出しの名前は、本文より少しだけ濃く太くして目に入りやすくする */
+.about strong {
+  color: #1a1a1a;
+}
+
+.about p {
+  margin: 0 0 1rem;
+}
+
 .about ol {
-  margin: 0;
+  margin: 0 0 1rem;
+  padding-left: 1.5em;
 }
 
-.about dt {
-  font-weight: bold;
-  margin-top: 0.75rem;
+.about li + li {
+  margin-top: 0.35rem;
 }
 
-.about dd {
-  margin: 0.25rem 0 0;
+.about p.about-data {
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: #6b7280;
+}
+
+/* 狭い画面では、紙の余白を詰めて文字の幅を確保する */
+@media (max-width: 560px) {
+  .about {
+    padding: 1.5rem 1.25rem;
+  }
 }
 
 /* 検索結果のカードの、Google ブックスへの外部リンク（ボタンより控えめに右端へ。狭い画面では次の行へ回る） */
