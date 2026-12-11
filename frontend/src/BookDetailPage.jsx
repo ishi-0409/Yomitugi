@@ -14,7 +14,7 @@ import './App.css'
 
 /**
  * 本の詳細ページ（URL は /books/:bookId）。
- * 本の情報（作品の初出年を含む）、日本語の版の比較表（版が登録されている作品だけ。最初は閉じておく）、その本とつながる本のカード一覧を表示し、
+ * 本の情報（作品の初出年を含む）、日本語の版の比較表（版が登録されている作品だけ。最初は閉じておく）、その本とつながる本のカード一覧（理由を添えて選んだ本であることの一言説明付き）を表示し、
  * つながる先の本の詳細ページへ移れるようにする。
  * 著者名を押すと、その著者名での検索結果へ移り、同じ著者のほかの作品を探せる。
  * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
@@ -129,7 +129,13 @@ function BookDetailPage() {
           <section className="relations-section" aria-labelledby="relations-heading">
             <h2 id="relations-heading">この本とつながる本</h2>
             {relations.length > 0 ? (
-              <RelationCardList relations={relations} />
+              <>
+                {/* 検索結果の「同じキーワードの本を探す」（自動で集める）と違い、理由を添えて選んだ本だと示す */}
+                <p className="relations-lead">
+                  この本とつながる本を、つながる理由を添えて選んでいます。「次に読む」は、読み終えたあとの次の一冊です。
+                </p>
+                <RelationCardList relations={relations} />
+              </>
             ) : (
               <p className="no-relations">
                 この本のつながりは、まだ登録されていません。

@@ -172,7 +172,7 @@ button:hover {
   padding: 2rem;
 }
 
-/* 「似た本を見る」で検索したときに、どの本に似た本かを示す見出し */
+/* 「同じキーワードの本を探す」で検索したときに、どの本と同じキーワードの本かを示す見出し */
 .similar-heading {
   margin: 0 0 1rem;
 }
@@ -480,6 +480,13 @@ button:hover {
   font-size: 1.15rem;
   margin: 0 0 1rem;
   color: #1a1a1a;
+}
+
+/* つながる本の選び方の説明（見出しとカードの間） */
+.relations-lead {
+  margin: -0.5rem 0 1rem;
+  font-size: 0.9rem;
+  color: #555;
 }
 
 .relation-list {
