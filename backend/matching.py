@@ -33,6 +33,8 @@ SYNONYMS = {
     "虚無主義":   ["虚無感", "虚しい", "空虚", "意味がない", "むなしい", "虚無", "ニヒリズム"],
     "不条理":     ["理不尽", "納得できない", "意味がわからない", "理由がない", "理不尽さ"],
     "愛":         ["恋愛", "愛情", "恋", "好き", "片思い", "両思い", "恋心", "愛する"],
+    # 「恋」は1字なので「恋愛」「恋人」の一部では当たらない。これらの言葉でも「恋」の本が出るよう足す
+    "恋":         ["恋愛", "恋人", "恋心", "初恋", "片思い", "失恋"],
     "失恋":       ["失恋", "振られた", "別れ", "フラれた", "恋が終わった", "片思い終わり"],
     "自由":       ["解放", "束縛", "縛られている", "自立", "自分らしく", "型にはまらない"],
     "苦しみ":     ["苦しい", "つらい", "辛さ", "痛み", "悲しい", "悲しみ", "しんどい", "きつい"],
@@ -73,12 +75,23 @@ SYNONYMS = {
     "ジェンダー":       ["男らしさ女らしさ", "男女格差", "男女", "性別"],
 }
 
-# ユーザーの入力に対して類語辞典のkeyをプラスする
 def expand_input(user_input: str) -> str:
+    """検索文に類語が書かれていれば、対応するキーワード（類語辞典の key）を末尾に足す。
+
+    例: 「寂しい」→「寂しい 孤独」。足したキーワードは空白で区切るので、1字のキーワードでも当たる。
+    key がすでに当たる形で書かれていれば足さない。「恋愛」の中の「愛」は熟語の一部で当たらないため、
+    「恋愛 愛」と足す（足さないと「愛」の本が出なくなる）。
+
+    Args:
+        user_input: 利用者が入力した検索文。
+
+    Returns:
+        類語辞典の key を足した検索文。
+    """
     expanded = user_input
     for canonical, synonyms in SYNONYMS.items():
         for synonym in synonyms:
-            if synonym in user_input and canonical not in expanded:
+            if synonym in user_input and not contains_keyword(expanded.lower(), canonical.lower()):
                 expanded += " " + canonical
     return expanded
 
@@ -106,11 +119,34 @@ def input_words(user_input: str) -> list[str]:
     return [w for w in words if len(w) >= 2 or SINGLE_CHAR_WORD.fullmatch(w)]
 
 
+def contains_keyword(expanded_lower: str, keyword_lower: str) -> bool:
+    """類語で広げた検索文の中に、キーワードが書かれているかを判定する。
+
+    2文字以上のキーワードは、検索文のどこかに含まれていれば当たりとする。
+    1字のキーワード（「本」「死」「神」など）は、前後の文字が漢字でないときだけ当たりとする。
+    そうしないと「資本主義」の「本」、「精神」の「神」、「必死」の「死」のように、
+    別の熟語の一部に誤って当たるため。「死にたい」「本が好き」のように、かなが続く書き方では当たる。
+
+    Args:
+        expanded_lower: 類語で広げて小文字にした検索文。
+        keyword_lower: 小文字にした本のキーワード。
+
+    Returns:
+        書かれていれば True。
+    """
+    if len(keyword_lower) >= 2:
+        return keyword_lower in expanded_lower
+    # 前後に漢字が続かない位置にだけ当てる（文の先頭・末尾は漢字が無いものとして扱う）
+    pattern = rf"(?<![\u4e00-\u9fff々]){re.escape(keyword_lower)}(?![\u4e00-\u9fff々])"
+    return re.search(pattern, expanded_lower) is not None
+
+
 def keyword_matches(keyword: str, expanded_lower: str, words: list[str]) -> bool:
     """本のキーワード1つが、検索文に当たるかを判定する。
 
     次のどちらかなら当たりとする（#16）。
     - キーワードが、類語で広げた検索文に含まれる（「孤独で眠れない」と「孤独」）。
+      ただし1字のキーワードは、熟語の一部では当てない（contains_keyword を参照）。
     - 検索文の語が、キーワードに含まれる（「罪」と「罪悪感」「贖罪」）。
       これが無いと、入力がキーワードより短いときに当たらない。
 
@@ -123,7 +159,7 @@ def keyword_matches(keyword: str, expanded_lower: str, words: list[str]) -> bool
         当たれば True。
     """
     kw = keyword.lower()
-    return kw in expanded_lower or any(w in kw for w in words)
+    return contains_keyword(expanded_lower, kw) or any(w in kw for w in words)
 
 
 def get_dynamodb_table():
