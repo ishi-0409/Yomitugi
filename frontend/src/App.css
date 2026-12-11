@@ -899,6 +899,25 @@ button:hover {
   color: var(--text-strong);
 }
 
+.edition-standard-label {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+.edition-standard-reason {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-sub);
+}
+
 .edition-volumes {
   margin-left: 0.5em;
   font-weight: 400;

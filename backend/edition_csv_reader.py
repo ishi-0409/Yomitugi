@@ -4,7 +4,10 @@ import csv
 
 from isbn_normalizer import normalize_isbn, IsbnError
 
-REQUIRED_COLUMNS = ["id", "作品id", "ISBN", "書名", "出版社", "訳者", "刊行年", "巻数"]
+REQUIRED_COLUMNS = ["id", "作品id", "ISBN", "書名", "出版社", "訳者", "刊行年", "巻数", "定番", "定番の根拠"]
+
+# 「定番」の列で、定番の版を表す印（変換で出やすい2種類の丸を受け付ける）
+STANDARD_MARKS = {"○", "◯"}
 
 # CSV の列名 → DB の項目名。空欄の列は DB に書かない（その項目を持たない版にする）
 TEXT_COLUMNS = {
@@ -16,6 +19,41 @@ TEXT_COLUMNS = {
 
 class EditionCsvError(Exception):
     """CSV の中身に、取り込みを止めるべき誤りがあることを表す例外。"""
+
+
+def read_standard_columns(row: dict, line_no: int, edition: dict, standard_line_by_work: dict) -> list[str]:
+    """
+    1行の「定番」「定番の根拠」の列を読み、定番の版なら edition に is_standard と standard_reason を足す。
+
+    Args:
+        row: CSV の1行。
+        line_no: 誤りを知らせるための行番号。
+        edition: その行から作っている版の辞書（定番なら書き足す）。
+        standard_line_by_work: 作品 id → 定番の印が付いた最初の行番号。1作品に定番が
+            2件以上あるのを見つけるため、この関数の中で書き足していく。
+
+    Returns:
+        見つかった誤りの文のリスト（誤りが無ければ空）。印が丸（○・◯）以外、定番なのに根拠が空、
+        定番でないのに根拠がある、同じ作品に2件目の定番がある、のいずれかで誤りにする。
+    """
+    mark = row["定番"].strip()
+    reason = row["定番の根拠"].strip()
+    if not mark:
+        return [f"{line_no}行目: 定番でない版に「定番の根拠」が書かれています"] if reason else []
+    if mark not in STANDARD_MARKS:
+        return [f"{line_no}行目: 定番の印「{mark}」は「○」で書いてください"]
+
+    errors = []
+    if not reason:
+        errors.append(f"{line_no}行目: 定番の版には「定番の根拠」を書いてください")
+    work_id = edition["work_id"]
+    if work_id in standard_line_by_work:
+        errors.append(f"{line_no}行目: 作品「{work_id}」の定番は {standard_line_by_work[work_id]}行目にもあります（1作品に1件まで）")
+    standard_line_by_work.setdefault(work_id, line_no)
+    edition["is_standard"] = True
+    if reason:
+        edition["standard_reason"] = reason
+    return errors
 
 
 def read_editions_csv(csv_path: str, work_ids: set[str]) -> list[dict]:
@@ -30,13 +68,15 @@ def read_editions_csv(csv_path: str, work_ids: set[str]) -> list[dict]:
     Returns:
         各辞書は id と work_id を必ず持ち、書いてある列だけ isbn（13桁にそろえたもの）、
         japanese_title, publisher, translator, publication_year（整数）、
-        volume_count（何冊に分かれているか。整数）を持つ。
+        volume_count（何冊に分かれているか。整数）を持つ。編集者が定番に選んだ版は、
+        is_standard（True）と standard_reason（選んだ根拠）も持つ。
         ISBN が無い古い版もあるため、id・作品id 以外の列は空欄を許す。巻数の空欄は1冊の版とみなす。
 
     Raises:
         EditionCsvError: 誤りが1つでもあるとき。DB を中途半端に書き換えないよう、
             全部の誤り（列の不足、id・作品id の空欄、id や ISBN の重複、存在しない作品id、
-            ISBN の打ち間違い、刊行年・巻数の誤り）をまとめて知らせる。
+            ISBN の打ち間違い、刊行年・巻数の誤り、定番の印の誤り、根拠の無い定番、
+            1作品に2件以上の定番）をまとめて知らせる。
     """
     with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
@@ -47,6 +87,7 @@ def read_editions_csv(csv_path: str, work_ids: set[str]) -> list[dict]:
 
     editions, errors = [], []
     seen_ids, seen_isbns = set(), {}
+    standard_line_by_work = {}
     for line_no, row in enumerate(rows, start=2):
         edition_id = row["id"].strip()
         work_id = row["作品id"].strip()
@@ -94,6 +135,8 @@ def read_editions_csv(csv_path: str, work_ids: set[str]) -> list[dict]:
                 edition["volume_count"] = int(raw_volumes)
             else:
                 errors.append(f"{line_no}行目: 巻数「{raw_volumes}」は1以上の整数で書いてください")
+
+        errors.extend(read_standard_columns(row, line_no, edition, standard_line_by_work))
 
         editions.append(edition)
 

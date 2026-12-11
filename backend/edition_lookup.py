@@ -16,15 +16,15 @@ def get_editions_table():
     return boto3.resource("dynamodb", region_name=AWS_REGION).Table(EDITIONS_TABLE_NAME)
 
 
-def edition_sort_key(item: dict) -> int:
+def edition_sort_key(item: dict) -> tuple[bool, int]:
     """
     版を並べるときの順番を返す。
 
-    editions.csv の id（ed_1, ed_2, …）の番号順にし、編集者が CSV に書いた順で並ぶようにする。
-    「定番」の版を先頭にする並べ方は #40 で決めるので、ここでは決めない。
+    編集者が「定番」に選んだ版を先頭にし、詳しくない人がまず目にするようにする。
+    それ以外は editions.csv の id（ed_1, ed_2, …）の番号順で、編集者が CSV に書いた順に並ぶ。
     """
     number = item.get("id", "").removeprefix("ed_")
-    return int(number) if number.isdigit() else 0
+    return (not item.get("is_standard", False), int(number) if number.isdigit() else 0)
 
 
 def to_public_edition(item: dict) -> dict:
@@ -33,6 +33,7 @@ def to_public_edition(item: dict) -> dict:
 
     刊行年は DynamoDB から Decimal で返るので整数にし、無い版は None にする。
     巻数（何冊に分かれているか）も整数にし、無い版は1冊の版として 1 にする。
+    定番かどうかは、定番に選ばれていない版では False にする。
     文字の項目は、無ければ空文字にそろえる。
     """
     year = item.get("publication_year")
@@ -45,6 +46,8 @@ def to_public_edition(item: dict) -> dict:
         "translator":       item.get("translator", ""),
         "publication_year": int(year) if year is not None else None,
         "volume_count":     int(volumes) if volumes is not None else 1,
+        "is_standard":      bool(item.get("is_standard", False)),
+        "standard_reason":  item.get("standard_reason", ""),
         "cover_image_url":  item.get("cover_image_url", ""),
         "preview_url":      item.get("preview_url", ""),
         "cover_source":     item.get("cover_source", ""),
