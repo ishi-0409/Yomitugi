@@ -82,6 +82,19 @@ button:hover {
   margin-bottom: 2rem;
 }
 
+/* 検索する前の検索トップ：タイトルと検索欄を画面の縦の中央付近に置く。
+   フッターは下端にあり（.site-footer の margin-top: auto）、タイトルの上にも auto を入れて余白を上下に分ける。
+   下側に少し余白を足して、ちょうど真ん中より少し上に見えるようにする */
+.container.is-home .app-header {
+  margin-top: auto;
+  justify-content: center;
+}
+
+.container.is-home .search-wrapper {
+  margin-bottom: 0;
+  padding-bottom: 10vh;
+}
+
 .search-wrapper form {
   margin-bottom: 0.75rem;
 }

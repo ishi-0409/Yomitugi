@@ -17,6 +17,7 @@ import './App.css'
  * 検索語は URL の ?q= を正本とし、検索するたびに URL を変えてブラウザ履歴に積む。
  * これにより「戻る」「進む」・URL の直接表示・再読み込みでも同じ検索結果を表示できる。
  * 結果の並び順（関連度順・初出年順）も URL の ?sort= に持ち、再読み込みしても同じ順で出す。
+ * 検索する前（?q= がないとき）は、タイトルと検索欄を画面の縦の中央付近に置く（is-home）。
  */
 function App() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -112,7 +113,7 @@ function App() {
   }
 
   return (
-    <div className="container">
+    <div className={query ? 'container' : 'container is-home'}>
       <AppHeader onTitleClick={handleTitleClick} />
 
       <SearchForm
