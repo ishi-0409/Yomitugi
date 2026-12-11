@@ -1,5 +1,6 @@
-import { Link } from 'react-router'
+import { useEffect } from 'react'
 import AppHeader from './AppHeader'
+import BackLink from './BackLink'
 import SiteFooter from './SiteFooter'
 import './App.css'
 
@@ -7,15 +8,20 @@ import './App.css'
  * 「よみつぎについて」のページ（URL は /about）。
  * 初めての人が使い方や2つの探し方の違いで迷わないよう、サイトの説明と、つくった人の思いをまとめて読めるようにする。
  * 検索文の保存などの取り扱いは未決（REQUIREMENTS.md の U-16）なので、それを約束する文は書かない。
+ * ページ上部の「戻る」は、本の詳細ページと同じ見た目・動きにするため共通部品（BackLink）を使う。
+ * 開いたときは、いつもページの先頭から表示する。
  */
 function AboutPage() {
+  // フッターから開いたとき、前のページのスクロール位置のまま途中から表示されないよう先頭へ戻す
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <div className="container">
       <AppHeader />
 
-      <nav className="detail-back">
-        <Link to="/" className="back-link">← 検索トップへ</Link>
-      </nav>
+      <BackLink />
 
       <article className="about">
         <h2>よみつぎについて</h2>
