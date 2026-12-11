@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 from book_csv_reader import read_books_csv, BookCsvError
 from book_import_plan import build_import_plan
 from google_books_lookup import fetch_google_book_info
+from keyword_readings import keywords_missing_reading
 
 DEFAULT_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books.csv")
 
@@ -71,6 +72,7 @@ def main() -> int:
     """
     CSV を読み、今の DB と比べた計画を表示する。--apply のときだけ、
     「yes」と入力されたら書き込む。CSV に誤りがあれば何もせずに終わる。
+    キーワードに読み（keyword_readings.py）の無いものがあれば、書き込みは止めずに知らせる。
     戻り値は終了コード（0 は正常）。
     """
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -92,6 +94,11 @@ def main() -> int:
         os.getenv("TABLE_NAME", "library-books"))
     existing_items = scan_all_items(table)
     print(f"CSV: {len(csv_books)}冊 / 今の DB: {len(existing_items)}冊")
+
+    # ひらがなで検索しても当たるよう、キーワードの読みを keyword_readings.py に足し忘れていないか知らせる（#15）
+    missing = keywords_missing_reading(kw for book in csv_books for kw in book["ideology_keywords"])
+    if missing:
+        print(f"⚠️ 読みが無いキーワードがあります（ひらがなで検索しても当たりません）。keyword_readings.py に足してください: {'、'.join(missing)}")
 
     api_key = os.getenv("GOOGLE_BOOKS_API_KEY")
     if args.no_google:
