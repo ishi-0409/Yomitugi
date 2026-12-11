@@ -431,23 +431,26 @@ button:hover {
   text-align: left;
 }
 
-/* 前のページ・検索トップへ戻る導線 */
+/* 前の画面・検索トップへ戻る導線（BackLink）。タイトルとの間を少し空け、本文に近い灰色で控えめに出す */
 .detail-back {
-  margin: -1rem 0 1.25rem;
+  margin: -0.5rem 0 1.5rem;
 }
 
 .back-link {
   padding: 0;
   background: none;
   border: none;
-  color: #4A90E2;
+  /* ボタンはサイトのフォントを受け継がないので、リンクと同じ字形になるよう明示的に受け継ぐ */
+  font: inherit;
   font-size: 0.9rem;
+  color: #6b7280;
   text-decoration: none;
   cursor: pointer;
 }
 
 .back-link:hover {
   background: none;
+  color: #4A90E2;
   text-decoration: underline;
 }
 

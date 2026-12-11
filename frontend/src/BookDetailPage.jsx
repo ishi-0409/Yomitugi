@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
-import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import AppHeader from './AppHeader'
+import BackLink from './BackLink'
 import BookCover from './BookCover'
 import RelationCardList from './RelationCardList'
 import EditionsSection from './EditionsSection'
@@ -19,19 +20,16 @@ import './App.css'
  * つながる先の本の詳細ページへ移れるようにする。
  * 著者名を押すと、その著者名での検索結果へ移り、同じ著者のほかの作品を探せる。
  * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
+ * ページ上部の「戻る」は、「よみつぎについて」と同じ見た目・動きにするため共通部品（BackLink）を使う。
  */
 function BookDetailPage() {
   const { bookId } = useParams()
-  const location = useLocation()
-  const navigate = useNavigate()
   const { book, loading, notFound, error, reload } = useBook(bookId)
   const relations = getRelationsForWork(bookId)
   // 作品の初出年の表示（分からなければ空文字で、何も出さない）
   const yearLabel = formatFirstPublishedYear(book?.first_published_year)
   // 著者名での検索結果の URL（著者欄が空なら空文字で、リンクにしない）
   const authorUrl = authorSearchUrl(book?.author)
-  // このサイトの中から移ってきたか（URL を直接開いたときは key が 'default' になる）
-  const cameFromThisSite = location.key !== 'default'
 
   // つながる先の本へ移ったとき、前の本のスクロール位置のままにならないよう先頭へ戻す
   useEffect(() => {
@@ -42,15 +40,7 @@ function BookDetailPage() {
     <div className="container">
       <AppHeader />
 
-      <nav className="detail-back">
-        {cameFromThisSite ? (
-          <button type="button" className="back-link" onClick={() => navigate(-1)}>
-            ← 前のページに戻る
-          </button>
-        ) : (
-          <Link to="/" className="back-link">← 検索トップへ</Link>
-        )}
-      </nav>
+      <BackLink />
 
       {loading && <p className="loading">読み込み中...</p>}
 
