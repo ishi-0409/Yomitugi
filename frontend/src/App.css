@@ -616,6 +616,59 @@ button:hover {
   text-decoration: underline;
 }
 
+/* 検索トップの、説明ページへの入口（例文の下に控えめに出す） */
+.about-link {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.about-link a {
+  color: #4A90E2;
+}
+
+/* 「よみつぎについて」のページ */
+.about {
+  text-align: left;
+}
+
+.about h2 {
+  font-size: 1.3rem;
+  margin: 1rem 0 1.5rem;
+  color: #1a1a1a;
+}
+
+.about section {
+  margin-bottom: 1.75rem;
+}
+
+.about h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.5rem;
+  color: #1a1a1a;
+}
+
+.about p,
+.about li,
+.about dd {
+  line-height: 1.8;
+  color: #333;
+}
+
+.about p,
+.about ol {
+  margin: 0;
+}
+
+.about dt {
+  font-weight: bold;
+  margin-top: 0.75rem;
+}
+
+.about dd {
+  margin: 0.25rem 0 0;
+}
+
 /* 検索結果のカードの、Google ブックスへの外部リンク（ボタンより控えめに右端へ。狭い画面では次の行へ回る） */
 .google-books-link {
   margin-left: auto;
