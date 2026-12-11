@@ -44,7 +44,7 @@
 **表紙について**
 
 - 表紙と書誌の一部は Google Books から表示しています。画面に Google の帰属表示とリンクを出しています。
-- 表紙の削除依頼などは [GitHub Issues](https://github.com/ishi-0409/library/issues) で受け付けます（ページの下に案内があります）。
+- 表紙の削除依頼などは [GitHub Issues](https://github.com/ishi-0409/Yomitugi/issues) で受け付けます（ページの下に案内があります）。
 
 ## 目指していること
 
