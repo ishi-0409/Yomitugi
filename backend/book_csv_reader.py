@@ -7,7 +7,7 @@ WORK_TYPES = {"literature", "philosophy", "thought", "social_science", "essay"}
 
 REQUIRED_COLUMNS = ["id", "タイトル", "著者", "ジャンル", "作品種別", "キーワード"]
 
-# 無くてもよい列。書いてあれば、Google Books の紹介文より優先して使う
+# 無くてもよい列。管理者が書いた紹介文。空欄なら今の DB の値を残す
 DESCRIPTION_COLUMN = "紹介文"
 
 # 無くてもよい列。作品が原語で最初に発表された年（連載は連載開始の年）。紀元前は扱わない
@@ -45,8 +45,8 @@ def read_books_csv(csv_path: str) -> list[dict]:
     books.csv を読み、1冊ずつの辞書のリストを返す。
 
     戻り値の各辞書は id, title, author, genre_name, work_type, ideology_keywords を持つ。
-    「紹介文」列に文が書いてある本だけ、author_message も持つ（手で書いた紹介文として
-    Google Books の値より優先するため。列そのものが無い CSV も受け付ける）。
+    「紹介文」列に文が書いてある本だけ、author_message も持つ（管理者が書いた紹介文。
+    列そのものが無い CSV も受け付ける）。
     「初出年」列に年が書いてある本だけ、first_published_year（整数）も持つ。
     誤りが1つでもあれば、DB を中途半端に書き換えないよう、全部の誤りをまとめて
     BookCsvError で知らせる（列の不足、id・書名の空欄、id の重複、作品種別の誤り、

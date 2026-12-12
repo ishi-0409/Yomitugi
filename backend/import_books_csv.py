@@ -3,7 +3,6 @@
 # 使い方:
 #   python backend/import_books_csv.py                 # 何がどう変わるかを表示するだけ
 #   python backend/import_books_csv.py --apply         # 表示のあと、確認して書き込む
-#   python backend/import_books_csv.py --no-google     # Google Books を使わずに比べる
 
 import os
 import sys
@@ -13,7 +12,6 @@ from dotenv import load_dotenv
 
 from book_csv_reader import read_books_csv, BookCsvError
 from book_import_plan import build_import_plan
-from google_books_lookup import fetch_google_book_info
 from keyword_readings import keywords_missing_reading
 
 DEFAULT_CSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "books.csv")
@@ -43,8 +41,7 @@ def print_plan(plan: dict) -> None:
     """取り込みの計画（新規・更新・変更なし・CSVに無い本）を人が読める形で表示する。"""
     print(f"\n■ 新しく足す本: {len(plan['new'])}冊")
     for item in plan["new"]:
-        cover = "表紙あり" if item["cover_image_url"] else "表紙なし"
-        print(f"  + {item['id']} 『{item['title']}』 {item['work_type']} / {cover} / 紹介文 {len(item['author_message'])}字")
+        print(f"  + {item['id']} 『{item['title']}』 {item['work_type']} / 紹介文 {len(item['author_message'])}字")
 
     print(f"\n■ 内容が変わる本: {len(plan['updated'])}冊")
     for before, after, changes in plan["updated"]:
@@ -81,7 +78,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="books.csv の本を DynamoDB に取り込む")
     parser.add_argument("csv_file", nargs="?", default=DEFAULT_CSV, help="CSV のパス（既定: backend/books.csv）")
     parser.add_argument("--apply", action="store_true", help="差分を表示したあと、確認して DB に書き込む")
-    parser.add_argument("--no-google", action="store_true", help="Google Books を使わず、表紙・紹介文は今の DB の値のままにする")
     args = parser.parse_args()
 
     try:
@@ -100,14 +96,7 @@ def main() -> int:
     if missing:
         print(f"⚠️ 読みが無いキーワードがあります（ひらがなで検索しても当たりません）。keyword_readings.py に足してください: {'、'.join(missing)}")
 
-    api_key = os.getenv("GOOGLE_BOOKS_API_KEY")
-    if args.no_google:
-        fetch = lambda book: {}
-    else:
-        print("Google Books から表紙と紹介文を取得しています...")
-        fetch = lambda book: fetch_google_book_info(book["title"], book["author"], api_key)
-
-    plan = build_import_plan(csv_books, existing_items, fetch)
+    plan = build_import_plan(csv_books, existing_items)
     print_plan(plan)
 
     if not args.apply:

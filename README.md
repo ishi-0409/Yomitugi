@@ -44,7 +44,8 @@
 
 **表紙について**
 
-- 表紙と書誌の一部は Google Books から表示しています。画面に Google の帰属表示とリンクを出しています。
+- 表紙は、登録した版を ISBN で Google Books から引いたものだけを出します。版が登録されていない作品や、Google Books に表紙が無い版は、書名と著者名の仮の表紙になります。
+- Google Books の表紙を出している画面にだけ、Google の帰属表示を出します。版ごとに Google ブックスへのリンクも出します。
 - 表紙の削除依頼などは [GitHub Issues](https://github.com/ishi-0409/Yomitugi/issues) で受け付けます（ページの下に案内があります）。
 
 ## 目指していること
@@ -139,8 +140,8 @@ python backend/import_editions_csv.py --apply    # 差分を見てから、yes �
 python backend/import_editions_csv.py --no-google  # Google Books に問い合わせずに比べる
 ```
 
-- 表紙・Google ブックスのリンク・紹介文は、Google Books から補います。本は書名と著者で、版は ISBN で探し、ISBN が一致した版の表紙だけを使います。
-- すでに入っている表紙や紹介文は上書きしません。確かめた値が、Google の都合で入れ替わるのを防ぐためです。
+- 版の表紙と Google ブックスのリンクは、ISBN で Google Books から補います。ISBN が一致した版の表紙だけを使います。すでに入っている表紙は上書きしません。確かめた値が、Google の都合で入れ替わるのを防ぐためです。
+- 本（作品）の取り込みでは Google Books を使いません。紹介文は `books.csv` の「紹介文」列に管理者が書いたものだけを使い、Google Books の説明文は保存しません（REQUIREMENTS.md U-20）。
 - Google Books の API キーは、リポジトリ直下の `.env` に `GOOGLE_BOOKS_API_KEY` として書きます。`.env` は Git に入りません。
 - 版の ISBN は、10桁でも13桁でも、ハイフンがあっても書けます。取り込むときに13桁にそろえ、チェックディジットも確かめます。
 - 上下巻のように何冊かに分かれた版は、1件の版として登録し、ISBN と表紙には第1巻のものを使います。
