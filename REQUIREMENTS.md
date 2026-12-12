@@ -729,7 +729,7 @@ erDiagram
 
 #### 共通の決まり
 
-- URLは `/v1/` から始める。管理APIは `/v1/admin/` の下に置く。今の `/match` と `/books/{id}` は、画面を新しいAPIへ切り替えたあとに削除する。
+- URLに `/` のような版の番号は付けない。APIを使うのは同じリポジトリの画面だけで、画面とAPIを一緒にデプロイするため、古い形を残しておく必要がない。必要になったときに版の番号を足す。管理APIは `/admin/` の下に置く。管理APIを守るのはURLではなくログインの確認とする（分かりにくいURLにしても守りにならない）。今の `/match` と `/books/{id}` は、画面を新しいAPIへ切り替えたあとに削除する。
 - リクエストとレスポンスは UTF-8 の JSON とし、項目名は `snake_case`（DBの列名と同じ）とする。
 - 日付は `YYYY-MM-DD`、日時は ISO 8601 の UTC（例：`2026-12-12T03:00:00Z`）とする。
 - 値が無い項目も省略せず `null` を返す。一覧は空でも `[]` を返す。
@@ -764,7 +764,7 @@ erDiagram
 
 #### 公開API
 
-**推薦検索 `POST /v1/search`**
+**推薦検索 `POST /search`**
 
 - 検索文は URL ではなく中身（JSON）で送る。APIのURLに検索文が載らず、アクセス記録に残りにくくするため（検索文の扱いは U-16 で決める）。
 - リクエスト：`{"q": "検索文"}`。`q` は前後の空白を除いて1〜200文字。外れたら `validation_error`。
@@ -808,13 +808,13 @@ erDiagram
 - `representative_edition` は「定番」の版、無ければ公開中の版の1件目とする。公開中の版が無ければ `null`。
 - `related_works` は `context` の関連書を最大3件返す。`works` の上位から順に、その作品と公開済みの関係を持つ関連書を、関係の関連度の高い順・表示順で集め、重複を除く。
 
-**作品詳細 `GET /v1/works/{work_id}`**
+**作品詳細 `GET /works/{work_id}`**
 
 - 作品の項目（推薦検索の `works` の項目から検索専用の `matched_*`・`scores` を除いたもの）に加え、`original_title`、`catalog_role`、`genres`、テーマごとの `recommendation_reason`、`questions`、`reader_concerns`、公開中の出版版の一覧 `editions` を返す。
 - `editions` の各版は、ER図の `EDITION` の項目のうち `publication_status`・`created_at`・`updated_at` を除いたものとする。
 - 作品が無い、または非公開なら `not_found`。
 
-**関係グラフ `GET /v1/works/{work_id}/relations`**
+**関係グラフ `GET /works/{work_id}/relations`**
 
 - `types`（任意）：関係種別をカンマでつないで絞り込む（例：`?types=influence,next_read`）。省略時はすべての種別。知らない種別は `validation_error`。
 - レスポンスは、中心の作品 `center`、関連度と表示順で選んだ最大12作品の `nodes`、関係の `edges` を返す。
@@ -846,21 +846,21 @@ erDiagram
 
 #### 管理API
 
-- 一覧・作成・取得・更新・削除の形をそろえる：`GET /v1/admin/{種類}`（一覧）、`POST /v1/admin/{種類}`（作成）、`GET`・`PUT`・`DELETE /v1/admin/{種類}/{id}`。`PUT` は項目をすべて送って置き換える。作成と更新は保存後の内容を返し、削除は 204 を返す。
+- 一覧・作成・取得・更新・削除の形をそろえる：`GET /admin/{種類}`（一覧）、`POST /admin/{種類}`（作成）、`GET`・`PUT`・`DELETE /admin/{種類}/{id}`。`PUT` は項目をすべて送って置き換える。作成と更新は保存後の内容を返し、削除は 204 を返す。
 - 管理APIは非公開のデータも含めて返し、`publication_status`・`created_at`・`updated_at`・`reviewed_on` も返す。
 - 公開・非公開は、各データの `publication_status`（`draft` または `published`）を `PUT` で変えて切り替える。公開の条件を満たさなければ `publish_requirements_not_met` を返し、保存しない。
 - 削除の扱い（完全に消すか、残して非公開にするか）は U-19 で決める。
 
 | 種類 | URL | 中身 |
 |---|---|---|
-| セッション | `POST /v1/admin/session`（ログイン。`{"username","password"}`）、`GET /v1/admin/session`（ログイン中か確かめる）、`DELETE /v1/admin/session`（ログアウト） | ログインに失敗したら `unauthenticated`。 |
-| 作品 | `/v1/admin/works` | 作品の項目に加え、著者（`authors`：著者IDと役割）、ジャンル（`genre_ids`）、テーマ（`themes`：テーマID・関連度・推薦理由）、問い（`questions`）、読者の悩み（`reader_concerns`）を一緒に送り、一度に保存する。公開の条件をまとめて確かめられ、途中までだけ保存された状態を作らないため。問い・悩みの並び順は配列の順とする。一覧は `?status=` と `?q=`（書名・著者名）で絞り込める。 |
-| 検索用文章とベクトル | `GET /v1/admin/works/{id}/search-vectors`（検索用文章と、ベクトルが最新かどうか）、`POST /v1/admin/works/{id}/search-vectors`（作り直す） | 作り直しに失敗したら `embedding_unavailable`。 |
-| 出版版 | `/v1/admin/editions` | 作品ID（`work_id`）を含めて送る。一覧は `?work_id=` で絞り込める。 |
-| 作品間関係 | `/v1/admin/relations` | 一覧は `?work_id=`・`?status=` で絞り込め、`?sort=reviewed_on` で確認日の古い順に並べられる（U-14）。 |
-| 著者 | `/v1/admin/authors` | |
-| ジャンル | `/v1/admin/genres` | |
-| テーマ | `/v1/admin/themes` | 類語（`synonyms`：文字列の配列）を一緒に送り、一度に保存する。 |
+| セッション | `POST /admin/session`（ログイン。`{"username","password"}`）、`GET /admin/session`（ログイン中か確かめる）、`DELETE /admin/session`（ログアウト） | ログインに失敗したら `unauthenticated`。 |
+| 作品 | `/admin/works` | 作品の項目に加え、著者（`authors`：著者IDと役割）、ジャンル（`genre_ids`）、テーマ（`themes`：テーマID・関連度・推薦理由）、問い（`questions`）、読者の悩み（`reader_concerns`）を一緒に送り、一度に保存する。公開の条件をまとめて確かめられ、途中までだけ保存された状態を作らないため。問い・悩みの並び順は配列の順とする。一覧は `?status=` と `?q=`（書名・著者名）で絞り込める。 |
+| 検索用文章とベクトル | `GET /admin/works/{id}/search-vectors`（検索用文章と、ベクトルが最新かどうか）、`POST /admin/works/{id}/search-vectors`（作り直す） | 作り直しに失敗したら `embedding_unavailable`。 |
+| 出版版 | `/admin/editions` | 作品ID（`work_id`）を含めて送る。一覧は `?work_id=` で絞り込める。 |
+| 作品間関係 | `/admin/relations` | 一覧は `?work_id=`・`?status=` で絞り込め、`?sort=reviewed_on` で確認日の古い順に並べられる（U-14）。 |
+| 著者 | `/admin/authors` | |
+| ジャンル | `/admin/genres` | |
+| テーマ | `/admin/themes` | 類語（`synonyms`：文字列の配列）を一緒に送り、一度に保存する。 |
 
 - 使われている著者・ジャンル・テーマを `DELETE` すると `in_use` を返す。管理者が関連の解除を選んだら、`DELETE …?detach=true` で関連を外してから削除する。
 
@@ -949,7 +949,7 @@ erDiagram
 - 検索の質は約100問の質問集で測り、最終の並びの上位5件に「当たってほしい本」が入る質問が9割以上あり、かつ旧キーワード検索で当たっていた質問をすべて当てることを合格とする。初めての公開前と、検索に関わる変更のたびに測る。詳細は「6. 技術スタック & 外部サービス」の「検索精度の評価」に記載する。（2026-12-12 決定、U-08）
 - 推薦の並び順は、最終の点数＝意味の近さ×80%＋テーマの一致×20%で決める。意味の近さは候補の中で0〜1にそろえ、テーマの一致は一致したテーマの最大の関連度を5で割る。編集優先度は使わない。最低の近さは評価で決める。同点は意味的類似度、作品IDの順とする。詳細は「6. 技術スタック & 外部サービス」の「点数の計算」に記載する。（2026-12-12 決定、U-07）
 - 作品間関係と説明は管理者が確認した情報だけを公開し、AI出力を無検証で公開しない。
-- 推薦検索は `POST /v1/search` に検索文を中身（JSON）で送り、候補（最大30作品と著者名に当たった作品）を一度にまとめて返す。カーソルは持たず、画面が10件ずつ表示し、並べ替えも画面で行う。作品の問い・読者の悩み・テーマ・著者は、管理APIで作品と一緒にまとめて保存する。エラーは共通の形（`error.code`）で返す。詳細は「6. 技術スタック & 外部サービス」の「API契約」に記載する。（2026-12-12 決定、U-09）
+- 推薦検索は `POST /search` に検索文を中身（JSON）で送り、候補（最大30作品と著者名に当たった作品）を一度にまとめて返す。カーソルは持たず、画面が10件ずつ表示し、並べ替えも画面で行う。作品の問い・読者の悩み・テーマ・著者は、管理APIで作品と一緒にまとめて保存する。エラーは共通の形（`error.code`）で返す。詳細は「6. 技術スタック & 外部サービス」の「API契約」に記載する。（2026-12-12 決定、U-09）
 - 作品間関係の確認の状態は公開・非公開で兼ね、別の項目は持たない。内容を最後に確認した日（`WORK_RELATION.reviewed_on`）を保存し、管理画面で古い順に見直せるようにする。利用者の画面には出さない。詳細は「4. ER図」のデータ制約に記載する。（2026-12-12 決定、U-14）
 - 一般利用者はログイン不要とし、MVPでは個人向け保存機能を持たない。
 
