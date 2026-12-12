@@ -6,6 +6,7 @@ import BookCard from './BookCard'
 import SimilarHeading from './SimilarHeading'
 import SortSelect from './SortSelect'
 import GoogleBooksAttribution from './GoogleBooksAttribution'
+import { isGoogleBooksCover } from './googleBooksCover'
 import SiteFooter from './SiteFooter'
 import { getQueryLengthError } from './searchQuery'
 import { useBookSearch } from './useBookSearch'
@@ -141,8 +142,10 @@ function App() {
         </p>
       )}
 
-      {/* 検索結果を出しているときだけ、結果のすぐ上に Google ブックスの帰属表示を出す */}
-      {!loading && !error && visibleBooks.length > 0 && <GoogleBooksAttribution />}
+      {/* 出している結果に Google ブックスの表紙が1つでもあるときだけ、結果のすぐ上に帰属表示を出す（U-20） */}
+      {!loading && !error && visibleBooks.some((book) => isGoogleBooksCover(book.representative_edition)) && (
+        <GoogleBooksAttribution />
+      )}
 
       {/* 結果が2冊以上あるときだけ、並び順を選べるようにする */}
       {!loading && !error && visibleBooks.length > 1 && (

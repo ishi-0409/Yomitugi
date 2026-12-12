@@ -8,9 +8,9 @@ import RepresentativeEdition from './RepresentativeEdition'
  * 検索結果の本1冊を、表紙・ジャンル・初出年・キーワード・操作ボタン付きのカードで表示する。
  * 関連度は並び順で示すので、カードごとには出さない（REQUIREMENTS.md）。
  * 出版版が登録されている作品では、代表の版（定番の版）の表紙・出版社・訳者を出し、「他の版 N件」を添える。
- * 代表の版に表紙が無いときは、書いてある出版社と食い違わないよう、作品の表紙で代用せず仮の表紙を出す。
- * 出版版の無い作品では、これまでどおり作品の表紙を出す。表紙の無い本では、書名と著者名を書いた仮の表紙を出す。
- * Google ブックスのページがある本には、そこへの外部リンクも添える（代表の版を出すときは、その版のページ）。
+ * 表紙は代表の版を ISBN で引いたものだけを出す。代表の版に表紙が無いときや、出版版の無い作品では、
+ * 書名と著者名を書いた仮の表紙を出す（書名で検索した作品の表紙は別の版や原書のことがあるため。#34）。
+ * 代表の版に Google ブックスのページがあれば、そこへの外部リンクも添える。
  * 「同じキーワードの本を探す」の結果では、元の本と共通のキーワードのタグの色を変え、どこが似ているのかを示す（#11）。
  * どの本に似た本かは結果の上の見出しで分かるので、カードには共通のタグの色だけを出す。
  * @param {object} props
@@ -23,10 +23,10 @@ function BookCard({ book, onSimilar, similarQuery = '' }) {
   const yearLabel = formatFirstPublishedYear(book.first_published_year)
   // 元の本と共通のキーワード（似た本の表示中だけ）
   const sharedSet = new Set(similarQuery ? findSharedKeywords(book.ideology_keywords, similarQuery) : [])
-  // 代表の版（出版版の無い作品では null）。表紙と Google ブックスのページは、出している版のものにそろえる
+  // 代表の版（出版版の無い作品では null）。表紙と Google ブックスのページは、出している版のものだけを使う
   const edition = book.representative_edition
-  const coverUrl = edition ? edition.cover_image_url : book.cover_image_url
-  const previewUrl = edition ? edition.preview_url : book.preview_url
+  const coverUrl = edition?.cover_image_url ?? ''
+  const previewUrl = edition?.preview_url ?? ''
 
   return (
     <div className="book-card">

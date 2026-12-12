@@ -6,6 +6,7 @@ import BookCover from './BookCover'
 import RelationCardList from './RelationCardList'
 import EditionsSection from './EditionsSection'
 import GoogleBooksAttribution from './GoogleBooksAttribution'
+import { hasGoogleBooksCover } from './googleBooksCover'
 import SiteFooter from './SiteFooter'
 import { useBook } from './useBook'
 import { getRelationsForWork } from './workRelationLookup'
@@ -21,6 +22,8 @@ import './App.css'
  * 著者名を押すと、その著者名での検索結果へ移り、同じ著者のほかの作品を探せる。
  * 上部の表紙と「Google ブックスで見る」は、検索結果のカードと同じ代表の版（定番の版、無ければ最初の版）のものにする。
  * 一覧と詳細で表紙が変わると別の本に見えるため。代表の版に表紙が無ければ、別の版の表紙で代用せず仮の表紙を出す。
+ * 版の無い作品も、書名で検索した作品の表紙は別の版のことがあるため出さず、仮の表紙にする（#34）。
+ * Google ブックスの帰属表示は、このページ（上部の表紙と版の比較表）に Google の表紙が1つでもあるときだけ出す（U-20）。
  * 本が見つからないとき・読み込みに失敗したときは、本の情報を出さずに案内と戻る導線を出す。
  * ページ上部の「戻る」は、「よみつぎについて」と同じ見た目・動きにするため共通部品（BackLink）を使う。
  */
@@ -34,8 +37,10 @@ function BookDetailPage() {
   const authorUrl = authorSearchUrl(book?.author)
   // 代表の版。API は定番の版を先頭にして版を返すので、先頭の版が検索結果のカードと同じ版になる（版の無い作品は undefined）
   const edition = book?.editions?.[0]
-  const coverUrl = edition ? edition.cover_image_url : book?.cover_image_url
-  const previewUrl = edition ? edition.preview_url : book?.preview_url
+  const coverUrl = edition?.cover_image_url ?? ''
+  const previewUrl = edition?.preview_url ?? ''
+  // 上部の表紙も版の比較表の表紙も、どれも book.editions の版のものなので、その中に Google の表紙があるかで決める
+  const showGoogleAttribution = hasGoogleBooksCover(book?.editions)
 
   // つながる先の本へ移ったとき、前の本のスクロール位置のままにならないよう先頭へ戻す
   useEffect(() => {
@@ -115,7 +120,7 @@ function BookDetailPage() {
                   Google ブックスで見る<ExternalLinkIcon />
                 </a>
               )}
-              <GoogleBooksAttribution />
+              {showGoogleAttribution && <GoogleBooksAttribution />}
             </div>
           </article>
 
