@@ -718,11 +718,11 @@ button:hover {
   color: var(--text-strong);
 }
 
-/* 見出しの下に細い線を引いて、話の切れ目を分かりやすくする */
+/* 見出しの上に細い線を引いて、話の切れ目を分かりやすくする */
 .about h3 {
   margin: 2.5rem 0 0.9rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--divider);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--divider);
   font-size: 1.05rem;
   color: var(--text-strong);
 }
