@@ -1,0 +1,34 @@
+name: Test
+
+# PR を開いたとき・更新したときに、backend と frontend のテストを動かす（マージ前に壊れていないか確かめるため）
+on:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Test Backend
+        run: |
+          pip install -r backend/requirements-dev.txt
+          python -m pytest backend
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Test Frontend
+        run: |
+          cd frontend
+          npm ci
+          npm test
