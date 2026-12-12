@@ -1,0 +1,3 @@
+# テストと開発のときだけ使うパッケージ（Lambda には入れない）
+-r requirements.txt
+pytest>=8,<9

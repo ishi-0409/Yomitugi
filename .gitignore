@@ -10,6 +10,9 @@ deploy.md
 # Lambdaパッケージ（容量が大きいためGit管理しない）
 backend/package/
 backend/__pycache__/
+backend/tests/__pycache__/
+backend/.pytest_cache/
+.pytest_cache/
 
 # 管理者ローカル専用ツール・サンプルデータ
 backend/view_requests.py

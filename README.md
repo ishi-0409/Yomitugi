@@ -118,10 +118,17 @@ VITE_API_URL=http://127.0.0.1:8000
 ### 確かめる
 
 ```bash
+pip install -r backend/requirements-dev.txt
+python -m pytest backend       # backend のテスト（backend/tests/）
+
 cd frontend
+npm test                       # 画面のテスト（src/ の *.test.js）
 npm run lint
 npm run build
 ```
+
+- コードは、先にテストを書いて失敗を確かめてから実装します（`AGENTS.md` の「Test-first development」）。
+- PR を開くと、GitHub Actions（`.github/workflows/test.yml`）が両方のテストを動かします。
 
 ## 本のデータを更新する
 
@@ -148,7 +155,7 @@ python backend/import_editions_csv.py --no-google  # Google Books に問い合�
 
 ## デプロイ
 
-- **画面と API のコード**：`main` に push すると、GitHub Actions（`.github/workflows/deploy.yml`）が画面を S3 に上げ、Lambda のコードを入れ替えます。
+- **画面と API のコード**：`main` に push すると、GitHub Actions（`.github/workflows/deploy.yml`）がテストを動かし、通ったら画面を S3 に上げ、Lambda のコードを入れ替えます。テストが1つでも失敗したら、デプロイしません。
 - **AWS の設定（表・権限・CORS など）**：`terraform/` を変えたら、手で `terraform plan` を見てから `terraform apply` します。Lambda のコードは Actions が入れるので、Terraform では扱いません。
 - Lambda に新しい Python ファイルを足したときは、`deploy.yml` の `cp` の行にも足します。足し忘れると、本番の API が起動しなくなります。
 

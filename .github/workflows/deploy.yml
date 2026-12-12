@@ -22,6 +22,18 @@ jobs:
         with:
           python-version: '3.12'
 
+      # テストが1つでも失敗したら、デプロイせずに止める
+      - name: Test Backend
+        run: |
+          pip install -r backend/requirements-dev.txt
+          python -m pytest backend
+
+      - name: Test Frontend
+        run: |
+          cd frontend
+          npm ci
+          npm test
+
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
