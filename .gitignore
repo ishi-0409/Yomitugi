@@ -32,6 +32,7 @@ frontend/lerna-debug.log*
 
 # DBバックアップ
 backup.sql
+backups/
 
 # Terraform
 terraform/.terraform/
