@@ -24,6 +24,7 @@
 - [本のデータを更新する](#本のデータを更新する)
 - [デプロイ](#デプロイ)
 - [フォルダの中身](#フォルダの中身)
+- [ライセンス](#ライセンス)
 
 ## 今のサイトでできること
 
@@ -157,6 +158,7 @@ library/
 ├── README.md          # このファイル
 ├── REQUIREMENTS.md    # 目標の仕様・未決要件（仕様の正本）
 ├── AGENTS.md          # AI に作業を頼むときの決まり（1ファイル1責務、日本語コメントなど）
+├── LICENSE            # ライセンス（MIT）
 ├── backend/           # API（main.py）、検索、本・版の CSV と取り込みツール
 ├── frontend/          # 画面（React / Vite）
 ├── terraform/         # AWS の設定
@@ -171,3 +173,7 @@ library/
 - [docs/editions_first_batch_draft.md](docs/editions_first_batch_draft.md)：最初の10作品の版
 
 作業のしかたの決まりは [AGENTS.md](AGENTS.md) にあります。仕様で迷ったら [REQUIREMENTS.md](REQUIREMENTS.md) を正とし、「未決要件」に載っていることは、決まるまで実装しません。
+
+## ライセンス
+
+[MIT License](LICENSE) です。著作権表示とライセンス文を残せば、商用・非商用を問わず、使う・改変する・配布することができます。
